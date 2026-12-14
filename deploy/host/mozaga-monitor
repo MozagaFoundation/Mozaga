@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+# Logs local node health; exits non-zero if the node is down, peerless or stalled.
+# Only reports; systemd handles restarts (Restart=on-failure).
+set -uo pipefail
+
+state=${MOZAGA_MONITOR_STATE:-/var/lib/mozaga/monitor.state}
+stall_after=${MOZAGA_MONITOR_STALL_SECONDS:-1800}
+service=${MOZAGA_SERVICE_NAME:-mozagad}
+
+log() { echo "[$(date -u +%FT%TZ)] $*"; }
+
+if ! systemctl is-active --quiet "$service"; then
+  log "ERROR: $service is not active"
+  exit 1
+fi
+if ! info=$(/usr/local/bin/mozaga-rpc chain_info 2>&1); then
+  log "ERROR: RPC unavailable: $info"
+  exit 1
+fi
+
+height=$(jq -r .height <<<"$info")
+peers=$(jq -r .peers <<<"$info")
+now=$(date +%s)
+read -r last_height last_change 2>/dev/null < "$state" || { last_height=-1; last_change=$now; }
+if [[ "$height" != "$last_height" ]]; then
+  last_change=$now
+fi
+printf '%s %s\n' "$height" "$last_change" > "$state"
+
+status=0
+if [[ "$peers" == 0 ]]; then
+  log "WARN: no peers"
+  status=1
+fi
+if (( now - last_change > stall_after )); then
+  log "WARN: height $height unchanged for $(( now - last_change ))s"
+  status=1
+fi
+log "height=$height peers=$peers tip=$(jq -r .tip <<<"$info" | cut -c1-16) mempool=$(jq -r .mempool_txs <<<"$info")"
+exit "$status"

@@ -1,0 +1,42 @@
+services:
+  mozagad:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    image: mozaga/mozagad:${MOZAGA_VERSION:-local}
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    read_only: true
+    tmpfs:
+      - /tmp
+    ports:
+      # RPC on host loopback only; use a TLS proxy for remote access.
+      - "127.0.0.1:${MOZAGA_RPC_HOST_PORT:-8545}:8545/tcp"
+      # If overriding the listen port, match the container side of this mapping.
+      - "${MOZAGA_P2P_PORT:-30303}:${MOZAGA_P2P_CONTAINER_PORT:-30303}/tcp"
+    environment:
+      MOZAGA_NETWORK: "${MOZAGA_NETWORK:-mainnet}"
+      MOZAGA_MODE: "${MOZAGA_MODE:-stateful}"
+      MOZAGA_AGGREGATE: "${MOZAGA_AGGREGATE:-false}"
+      MOZAGA_LISTEN: "${MOZAGA_LISTEN:-${MOZAGA_P2P_LISTEN:-0.0.0.0:${MOZAGA_P2P_CONTAINER_PORT:-30303}}}"
+      MOZAGA_RPC_BRIDGE: "true"
+      MOZAGA_RPC_API_KEY_FILE: /run/secrets/mozaga/rpc.api.key
+      MOZAGA_RPC_DEV_UNAUTHENTICATED: "false"
+      MOZAGA_RPC_CORS: "${MOZAGA_RPC_CORS:-}"
+      MOZAGA_ADVERTISE: "${MOZAGA_ADVERTISE:-}"
+      MOZAGA_PEERS: "${MOZAGA_PEERS:-}"
+      MOZAGA_PROXY: "${MOZAGA_PROXY:-}"
+      MOZAGA_MINE: "${MOZAGA_MINE:-false}"
+      MOZAGA_MINE_CARD_FILE: /run/secrets/mozaga/payout.card
+      MOZAGA_MINE_THREADS: "${MOZAGA_MINE_THREADS:-}"
+      MOZAGA_LOG: "${MOZAGA_LOG:-info}"
+    volumes:
+      - mozaga_data:/var/lib/mozaga
+      - "${MOZAGA_SECRETS_DIR:-../mozaga-secrets}:/run/secrets/mozaga:ro"
+    stop_grace_period: 30s
+
+volumes:
+  mozaga_data:

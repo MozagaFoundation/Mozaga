@@ -1,0 +1,244 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  RUSTFLAGS: -D warnings
+  CARGO_INCREMENTAL: "0"
+
+jobs:
+  fmt:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master
+        with:
+          toolchain: 1.95.0
+          components: rustfmt
+      - run: cargo fmt --all --check
+
+  clippy:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master
+        with:
+          toolchain: 1.95.0
+          components: clippy
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - run: cargo clippy --workspace --all-targets --locked -- -D warnings
+
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master
+        with:
+          toolchain: 1.95.0
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - run: cargo test --workspace --locked
+      - name: x86_64 AVX2 & AVX-512 SIMD coherence + determinism (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          RUSTFLAGS="-D warnings -C target-feature=+avx2" cargo test -p armored-poseidon -p mozaga-zk -p mozaga-zk-recursion --release --locked
+          RUSTFLAGS="-D warnings -C target-feature=+avx512f" cargo check --target x86_64-unknown-linux-gnu -p armored-poseidon -p mozaga-zk -p mozaga-zk-recursion --all-targets --locked
+      - name: Metal backend (Apple silicon only)
+        if: runner.os == 'macOS'
+        run: |
+          cargo check -p mozagad --features metal --locked
+          cargo test -p mozaga-zaga --features metal --locked
+
+  production-vectors:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master
+        with:
+          toolchain: 1.95.0
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - run: cargo test -p mozaga-zaga --release --locked -- --ignored production
+
+  # A release tag needs mainnet min_chain_work and checkpoints.
+  # Must match `make release-check`.
+  release-check:
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master
+        with:
+          toolchain: 1.95.0
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - run: cargo test -p mozaga-consensus --locked -- --ignored release_values_set
+
+  # Spend AIR soundness checks (crates/mozaga-zk/src/soundness), every shape.
+  # Must match `make zk-soundness`.
+  zk-soundness:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master
+        with:
+          toolchain: 1.95.0
+          components: clippy
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - run: cargo clippy -p mozaga-zk --all-targets --features soundness --locked -- -D warnings
+      - run: cargo test -p mozaga-zk --release --locked --features soundness -- --include-ignored soundness
+
+  supply-chain:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master
+        with:
+          toolchain: 1.95.0
+      - uses: taiki-e/install-action@b5eb9569a29786d1a546d194cfecdb4cb75a3814 # v2.90.14
+        with:
+          tool: cargo-deny,cargo-audit,cargo-vet
+      - run: cargo deny --locked check
+      - run: cargo audit --deny warnings
+      # New or updated deps need an audit or a reviewed exemption.
+      - name: cargo vet
+        run: cargo vet --locked
+
+  fuzz-build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - name: Check serialization versions in both lockfiles
+        run: |
+          python3 - <<'PY'
+          import tomllib
+          def versions(path):
+              with open(path, "rb") as lock:
+                  packages = tomllib.load(lock)["package"]
+              names = {"serde", "serde_core", "serde_derive", "serde_json"}
+              return {(p["name"], p["version"]) for p in packages if p["name"] in names}
+          diff = versions("Cargo.lock") ^ versions("fuzz/Cargo.lock")
+          if diff:
+              raise SystemExit(f"Align serialization versions in both lockfiles: {sorted(diff)}")
+          PY
+      # Stable builds the proof fixture; nightly (FUZZ_TOOLCHAIN in the Makefile)
+      # builds and runs the fuzz targets.
+      - uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master
+        with:
+          toolchain: 1.95.0
+      - uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master
+        with:
+          toolchain: nightly-2026-12-01
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: |
+            . -> target
+            fuzz -> target
+      - uses: taiki-e/install-action@b5eb9569a29786d1a546d194cfecdb4cb75a3814 # v2.90.14
+        with:
+          tool: cargo-fuzz@0.13.2
+      # Paths must match FUZZ_FIXTURE_SRC in the Makefile.
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: fuzz/fixtures/stark_proof.bin
+          key: fuzz-fixture-${{ hashFiles('Cargo.lock', 'armored-poseidon/**', 'crates/mozaga-zk/**', 'crates/mozaga-ledger/**', 'crates/mozaga-primitives/**', 'crates/mozaga-crypto/**') }}
+      # Restored fixture is older than the checkout; touch it so make won't rebuild.
+      - name: Trust a restored proof fixture
+        run: test ! -f fuzz/fixtures/stark_proof.bin || touch fuzz/fixtures/stark_proof.bin
+      - name: Every fuzz target for 30 seconds
+        run: make fuzz-smoke
+
+  reproducible:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3.12.0
+      - name: Two independent container builds must produce identical binaries
+        run: MOZAGA_VERIFY=1 ./scripts/reproducible-build.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: mozaga-linux-amd64
+          path: dist/linux-amd64/
+
+  devnet-smoke:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master
+        with:
+          toolchain: 1.95.0
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - name: Real binaries mine, sync, pay and receive on a devnet
+        run: ./scripts/devnet-smoke.sh
+
+  ops:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - name: ShellCheck
+        run: |
+          command -v shellcheck >/dev/null || { sudo apt-get update && sudo apt-get install -y shellcheck; }
+          make lint-shell
+      - name: Deploy bundle rendering
+        run: make deploy-test
+      - name: Offline release build checks
+        run: bash scripts/tests/reproducible-build.sh
+      - name: systemd units
+        run: |
+          sudo install -m 0755 deploy/systemd/mozagad-start deploy/host/mozaga-monitor /usr/local/bin/
+          systemd-analyze verify --man=no deploy/systemd/mozagad.service deploy/systemd/mozaga-monitor.service deploy/systemd/mozaga-monitor.timer
+      - name: Publication audit
+        run: make publish-audit
+
+  systemd-install:
+    runs-on: ubuntu-24.04
+    env:
+      MOZAGA_BUILD_COMMIT: ${{ github.sha }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master
+        with:
+          toolchain: 1.95.0
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - run: cargo build --release --locked -p mozagad -p mozaga-wallet-cli -p mozaga-keygen
+      - name: Install a devnet node under the hardened systemd unit and mine
+        run: MOZAGA_DISPOSABLE_HOST=1 MOZAGA_BIN_DIR=target/release deploy/tests/systemd-install-test.sh
+
+  lean4-formal-verification:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - name: Install pinned Lean 4 toolchain
+        run: |
+          TOOLCHAIN=$(tr -d '[:space:]' < lean-toolchain)
+          VERSION="${TOOLCHAIN#*:}"
+          curl -sSfL "https://github.com/leanprover/lean4/releases/download/${VERSION}/lean-${VERSION#v}-linux.tar.zst" -o lean.tar.zst
+          tar --use-compress-program=zstd -xf lean.tar.zst
+          echo "$PWD/lean-${VERSION#v}-linux/bin" >> "$GITHUB_PATH"
+      - name: Kernel-check all formal proofs (zero sorrys, zero custom axioms)
+        run: |
+          LEAN_FILES=(
+            armored-poseidon/formal/ArmoredPoseidon.lean
+            crates/mozaga-zk/formal/SpendAirExported.lean
+            crates/mozaga-zk/formal/MozagaSpend.lean
+            crates/mozaga-zk-recursion/formal/SmtTransition.lean
+            crates/mozaga-zk-recursion/formal/RecursiveVerifier.lean
+          )
+          if grep -En '^[[:space:]]*(axiom|admit)\b' "${LEAN_FILES[@]}"; then
+            echo "ERROR: found custom axiom/admit in Lean 4 formal proofs!" >&2
+            exit 1
+          fi
+          for f in "${LEAN_FILES[@]}"; do
+            echo "Kernel-checking $f (warnings as errors, rejects any sorry)..."
+            lean -DwarningAsError=true "$f"
+          done
+

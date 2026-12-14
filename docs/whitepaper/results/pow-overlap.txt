@@ -1,0 +1,31 @@
+    Finished `release` profile [optimized] target(s) in 0.15s
+     Running tests/pow_overlap_bench.rs (<target>/release/deps/pow_overlap_bench-faae6f0bd1e20b81)
+
+running 1 test
+one light hash on one thread: 47.1ms
+sequential: cache build 10.6s + 2048 hashes 13.5s = 24.1s
+overlapped: cache build 17.0s, hashes 15.2s, total 17.0s
+test epoch_hashing_overlaps_the_next_cache_build ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 52.67s
+
+real 53.07
+user 262.58
+sys 1.20
+           581500928  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               55819  page reclaims
+                 797  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   1  signals received
+                 866  voluntary context switches
+              322536  involuntary context switches
+          1046837231  instructions retired
+           327073341  cycles elapsed
+            51102176  peak memory footprint

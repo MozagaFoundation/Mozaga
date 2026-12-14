@@ -1,0 +1,20 @@
+[package]
+name = "mozaga-primitives"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+mozaga-crypto.workspace = true
+armored-poseidon.workspace = true
+p3-field.workspace = true
+p3-goldilocks.workspace = true
+num-bigint.workspace = true
+num-traits.workspace = true
+thiserror.workspace = true
+hex.workspace = true

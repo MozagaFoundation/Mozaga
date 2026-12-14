@@ -1,0 +1,42 @@
+[package]
+name = "mozaga-zk"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[features]
+# Constraint analysis and export for audits (crates/mozaga-zk/formal/).
+soundness = []
+
+[dependencies]
+mozaga-crypto.workspace = true
+mozaga-primitives.workspace = true
+mozaga-ledger.workspace = true
+armored-poseidon.workspace = true
+p3-air.workspace = true
+p3-field.workspace = true
+p3-goldilocks.workspace = true
+p3-matrix.workspace = true
+p3-uni-stark.workspace = true
+p3-fri.workspace = true
+p3-merkle-tree.workspace = true
+p3-commit.workspace = true
+p3-challenger.workspace = true
+p3-symmetric.workspace = true
+p3-dft.workspace = true
+p3-maybe-rayon = { workspace = true, features = ["parallel"] }
+rand_chacha.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+rand_core.workspace = true
+
+[[example]]
+name = "export_constraints"
+required-features = ["soundness"]
+
+[lints]
+workspace = true

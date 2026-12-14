@@ -1,0 +1,14 @@
+    Finished `release` profile [optimized + partial debuginfo] target(s) in 0.21s
+    Finished `release` profile [optimized + partial debuginfo] target(s) in 0.05s
+     Running `<target>/aarch64-apple-darwin/release/stark_proof -artifact_prefix=fuzz/artifacts/stark_proof/ fuzz/artifacts/stark_proof/oom-da39a3ee5e6b4b0d3255bfef95601890afd80709`
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 790952696
+INFO: Loaded 1 modules   (153824 inline 8-bit counters): 153824 [0x103a02850, 0x103a28130), 
+INFO: Loaded 1 PC tables (153824 PCs): 153824 [0x103a28130,0x103c80f30), 
+<target>/aarch64-apple-darwin/release/stark_proof: Running 1 inputs 1 time(s) each.
+Running: fuzz/artifacts/stark_proof/oom-da39a3ee5e6b4b0d3255bfef95601890afd80709
+Executed fuzz/artifacts/stark_proof/oom-da39a3ee5e6b4b0d3255bfef95601890afd80709 in 70 ms
+***
+*** NOTE: fuzzing was not performed, you have only
+***       executed the target code on a fixed set of inputs.
+***

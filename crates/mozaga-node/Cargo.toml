@@ -1,0 +1,38 @@
+[package]
+name = "mozaga-node"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+default = []
+metal = ["mozaga-zaga/metal"]
+
+[dependencies]
+mozaga-primitives.workspace = true
+mozaga-crypto.workspace = true
+mozaga-zaga.workspace = true
+mozaga-consensus.workspace = true
+mozaga-ledger.workspace = true
+mozaga-storage.workspace = true
+mozaga-mempool.workspace = true
+mozaga-zk.workspace = true
+mozaga-zk-recursion.workspace = true
+armored-poseidon.workspace = true
+mozaga-p2p.workspace = true
+mozaga-rpc.workspace = true
+mozaga-wallet.workspace = true
+tokio.workspace = true
+parking_lot.workspace = true
+rayon.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+hex.workspace = true
+num-bigint.workspace = true
+thiserror.workspace = true
+tracing.workspace = true

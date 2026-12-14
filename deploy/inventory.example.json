@@ -1,0 +1,11 @@
+{
+  "network": "mainnet",
+  "ssh_user": "mozaga-admin",
+  "nodes": [
+    { "name": "seed-1", "host": "203.0.113.10", "role": "seed", "ssh_host_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIExampleHostKeyReplaceWithYourOwn0000000" },
+    { "name": "seed-2", "host": "198.51.100.20", "role": "seed" },
+    { "name": "full-1", "host": "192.0.2.30", "role": "full", "mine": true, "mine_threads": 6, "public_rpc": true },
+    { "name": "full-2", "host": "192.0.2.31", "role": "full", "mine": true, "mine_threads": 6, "public_rpc": true, "rpc_listen": "10.20.0.31:18545", "rpc_load_balancers": ["10.20.0.0/28"] },
+    { "name": "home-1", "host": "10.0.0.5", "ssh_host": "home-1.lan", "role": "full", "advertise": "abcdefghijklmnopqrstuvwxyz234567abcdefghijklmnopqrstuvwx.onion:30303", "overlay_proxy": "127.0.0.1:9050" }
+  ]
+}

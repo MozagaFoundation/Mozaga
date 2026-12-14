@@ -1,0 +1,10 @@
+*
+!rust-toolchain.toml
+!Cargo.toml
+!Cargo.lock
+!armored-poseidon/
+!crates/
+!bin/
+!bootnodes/
+!docker/
+**/target/

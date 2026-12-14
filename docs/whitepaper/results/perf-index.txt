@@ -1,0 +1,18 @@
+== zk-bench-1 start 2026-12-10T15:13:43Z load: { 10.69 11.20 8.57 }
+== zk-bench-1 exit=0 end 2026-12-10T15:14:03Z
+== zk-bench-2 start 2026-12-10T15:14:03Z load: { 11.07 11.26 8.65 }
+== zk-bench-2 exit=0 end 2026-12-10T15:14:21Z
+== zk-bench-3 start 2026-12-10T15:14:21Z load: { 13.02 11.69 8.86 }
+== zk-bench-3 exit=0 end 2026-12-10T15:14:39Z
+== note-kem-scan start 2026-12-10T15:14:39Z load: { 14.73 12.19 9.11 }
+== note-kem-scan exit=0 end 2026-12-10T15:15:06Z
+== block-verify start 2026-12-10T15:15:06Z load: { 10.78 11.46 8.93 }
+== block-verify exit=0 end 2026-12-10T15:15:24Z
+== pow-overlap start 2026-12-10T15:15:24Z load: { 14.23 12.22 9.27 }
+== pow-overlap exit=0 end 2026-12-10T15:16:17Z
+== chain-growth-2m start 2026-12-10T15:16:18Z load: { 17.43 13.18 9.77 }
+== chain-growth-2m exit=0 end 2026-12-10T15:18:11Z
+== all done 2026-12-10T15:18:11Z
+== note-kem-scan repeated on an idle machine after the WAN run: the first run's 10-thread figures were 3.6x slower than two checks run just before (10.0 and 10.3 us per ML-KEM step)
+== note-kem-scan start 2026-12-10T17:25:59Z load: { 3.34 4.16 4.64 }
+== note-kem-scan exit=0 end 2026-12-10T17:26:24Z

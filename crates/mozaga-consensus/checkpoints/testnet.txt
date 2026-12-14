@@ -1,0 +1,4 @@
+# Release checkpoints for testnet: one "height block_hash_hex" per line, heights
+# strictly increasing, about every 2,000 blocks and at least a few weeks below
+# the tip at release time. Generate with `mozaga-wallet checkpoints` on several
+# independently operated nodes and compare (docs/PRE_PRODUCTION_REVERTS.md).

@@ -1,0 +1,60 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  xbar,
+  width=0.77\textwidth,
+  height=8.0cm,
+  bar width=3.9pt,
+  xmin=0, xmax=395,
+  xlabel={Security Floor / Bound ($\log_2$ ops; formal degree for CICO-1, $\omega = 2.0$ multivariate)},
+  ytick={1,2,3,4,5,6,7,8,9},
+  yticklabels={
+    {BHT (single-target)},
+    {NL Subsp.\ CICO-1 (formal)},
+    {GSR+Coll.\ CICO-1 (formal)},
+    {Interpolation (formal)},
+    {Classical Coll.},
+    {FGLM CICO-1 ($\omega{=}2$)},
+    {Aux-Var F4 CICO-1},
+    {Aux-Var F4 Sponge},
+    {FGLM Sponge ($\omega{=}2$)}
+  },
+  yticklabel style={font=\footnotesize},
+  xtick={0,64,128,192,256,320,384},
+  legend style={at={(0.5,-0.20)}, anchor=north, font=\footnotesize, draw=mzgrey!60, fill=white,
+                legend columns=1, /tikz/every even column/.append style={column sep=6pt}},
+  enlarge y limits=0.08,
+  clip=false,
+]
+  % Hardened Armored Poseidon (t=12, c=6, d=6, alpha=7, RF=12, RP=56)
+  \addplot[fill=mzblue!80, draw=mzblue] coordinates {
+    (128.0,1) (152.0,2) (160.4,3) (188.1,4) (192.0,5)
+    (314.6,6) (317.9,7) (368.6,8) (374.2,9)
+  };
+  % Standard Poseidon2 Goldilocks (t=12, c=4, d=4, alpha=7, RF=8, RP=22)
+  \addplot[fill=mzorange!75, draw=mzorange] coordinates {
+    (85.3,1) (50.9,2) (53.7,3) (81.4,4) (128.0,5)
+    (99.5,6) (102.5,7) (155.2,8) (160.2,9)
+  };
+  % Unarmored Poseidon2 31-bit baseline (t=24, c=8, d=8, alpha=3, RF=8, RP=23)
+  \addplot[fill=mzgrey!55, draw=mzgrey!90!black] coordinates {
+    (82.7,1) (46.2,2) (14.5,3) (47.5,4) (124.0,5)
+    (21.6,6) (21.1,7) (97.3,8) (95.9,9)
+  };
+
+  % Reference thresholds
+  \draw[dashed, thick, mzgreen!85!black] (axis cs:128,0.4) -- (axis cs:128,9.65);
+  \node[font=\footnotesize, text=mzgreen!85!black, anchor=south] at (axis cs:128,9.7) {\textbf{128b PQ}};
+
+  \draw[dotted, thick, red!75!black] (axis cs:192,0.4) -- (axis cs:192,9.65);
+  \node[font=\footnotesize, text=red!75!black, anchor=south] at (axis cs:192,9.7) {\textbf{192b Class.}};
+
+  \legend{{Hardened Armored Poseidon ($t{=}12, c{=}6, R_F{=}12, R_P{=}56$)},
+          {Poseidon2-GL64 ($t{=}12, c{=}4, R_F{=}8, R_P{=}22$)},
+          {Poseidon2-31b ($t{=}24, c{=}8, \alpha{=}3, R_F{=}8, R_P{=}23$)}}
+\end{axis}
+\end{tikzpicture}
+\caption{Executable 2026 cryptanalysis security margins from \code{evaluate\_params}, matching Table~\ref{tab:security-report}. Rows~2--4 report \emph{formal} polynomial-degree lower bounds on CICO-1 proxies (above literal $\mathbb{F}_p$-saturation at $\log_2(p-1)=64$, serving as a conservative margin beyond saturation against Gr\"obner/univariate solving; see \S\ref{sec:vulns}), while rows~6--9 report multivariate FGLM ($\omega=2.0$) and non-weighted auxiliary-variable Macaulay F4 bounds. Hardened Armored Poseidon clears all algebraic floors by $+24.0$ to $+182.2$ bits while matching the 128-bit single-target BHT collision ceiling at $c=6$ (zero headroom; multi-target and QROM caveats in \S\ref{sec:qrom}).}
+\label{fig:security-margins}
+\end{figure}

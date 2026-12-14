@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+# Builds the mozagad command line from /etc/mozaga/mozagad.env (see mozagad.env.example).
+set -euo pipefail
+
+etc=${MOZAGA_ETC_DIR:-/etc/mozaga}
+args=(
+  --network "${MOZAGA_NETWORK:?MOZAGA_NETWORK is required}"
+  --data-dir "${MOZAGA_DATA_DIR:-/var/lib/mozaga/data}"
+  --listen "${MOZAGA_LISTEN:-${MOZAGA_P2P_LISTEN:-0.0.0.0:30303}}"
+  --rpc-bind "${MOZAGA_RPC_BIND:-127.0.0.1:8545}"
+  --rpc-api-key-file "${MOZAGA_RPC_API_KEY_FILE:-$etc/rpc.api.key}"
+  --max-outbound "${MOZAGA_MAX_OUTBOUND:-8}"
+  --max-inbound "${MOZAGA_MAX_INBOUND:-64}"
+  --mempool-mb "${MOZAGA_MEMPOOL_MB:-512}"
+)
+
+if [[ -n "${MOZAGA_ADVERTISE:-}" ]]; then args+=(--advertise "$MOZAGA_ADVERTISE"); fi
+if [[ -r "${MOZAGA_SEEDS_FILE:-$etc/bootnodes.txt}" ]]; then
+  args+=(--seeds-file "${MOZAGA_SEEDS_FILE:-$etc/bootnodes.txt}")
+fi
+if [[ -r "${MOZAGA_PEERS_FILE:-$etc/peers.txt}" ]]; then
+  while read -r peer _; do
+    if [[ -n "$peer" && "$peer" != \#* ]]; then args+=(--peer "$peer"); fi
+  done < "${MOZAGA_PEERS_FILE:-$etc/peers.txt}"
+fi
+for cidr in ${MOZAGA_RPC_TRUSTED_PROXIES:-}; do args+=(--rpc-trusted-proxy "$cidr"); done
+if [[ -n "${MOZAGA_RPC_FORWARDED_HEADER:-}" ]]; then args+=(--rpc-forwarded-header "$MOZAGA_RPC_FORWARDED_HEADER"); fi
+if [[ "${MOZAGA_RPC_ADMIN:-false}" == true ]]; then args+=(--rpc-admin); fi
+if [[ -n "${MOZAGA_PROXY:-}" ]]; then args+=(--proxy "$MOZAGA_PROXY"); fi
+if [[ -n "${MOZAGA_OVERLAY_PROXY:-}" ]]; then args+=(--overlay-proxy "$MOZAGA_OVERLAY_PROXY"); fi
+if [[ "${MOZAGA_OVERLAY_ONLY:-false}" == true ]]; then args+=(--overlay-only); fi
+if [[ -n "${MOZAGA_MIN_FEE_PER_KIB:-}" ]]; then args+=(--min-fee-per-kib "$MOZAGA_MIN_FEE_PER_KIB"); fi
+
+if [[ "${MOZAGA_MINE:-false}" == true ]]; then
+  args+=(--mine --mine-card-file "${MOZAGA_MINE_CARD_FILE:-$etc/payout.card}")
+  if [[ -n "${MOZAGA_MINE_THREADS:-}" ]]; then args+=(--mine-threads "$MOZAGA_MINE_THREADS"); fi
+  if [[ -n "${MOZAGA_MINE_MIN_PEERS:-}" ]]; then args+=(--mine-min-peers "$MOZAGA_MINE_MIN_PEERS"); fi
+fi
+
+# shellcheck disable=SC2086 # MOZAGA_EXTRA_ARGS is a deliberate word list.
+exec "${MOZAGA_BIN:-/usr/local/bin/mozagad}" "${args[@]}" ${MOZAGA_EXTRA_ARGS:-}

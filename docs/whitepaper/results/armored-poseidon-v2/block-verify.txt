@@ -1,0 +1,8 @@
+56 proofs, 24026184 proof bytes, 10 threads
+| run | parallel ms | per proof ms (wall) | sequential ms | per proof ms (one at a time) |
+|---|---|---|---|---|
+| 1 | 673 | 12.0 | 3313 | 59.2 |
+| 2 | 666 | 11.9 | 3228 | 57.7 |
+| 3 | 666 | 11.9 | 3236 | 57.8 |
+| 4 | 650 | 11.6 | 3226 | 57.6 |
+| 5 | 669 | 11.9 | 3234 | 57.7 |

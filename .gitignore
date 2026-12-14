@@ -1,0 +1,67 @@
+# Build artifacts
+/target/
+/fuzz/target/
+/fuzz/corpus/
+/fuzz/artifacts/
+/fuzz/coverage/
+/fuzz/fixtures/
+.cargo-home/
+.rustup-home/
+dist/
+
+# Generated local files
+coverage/
+*.log
+
+# Node and wallet data
+.node*/
+data/
+logs*/
+*.redb
+*.db
+*.sqlite
+*.sqlite3
+wallet.state
+*seed-backup*
+
+# Local configuration and secrets
+/secrets/
+.env
+.env.*
+*.key
+*.pem
+*.keystore
+*.p12
+*.pfx
+*.jks
+*.seed
+*.mnemonic
+*.csr
+
+# Infra and deploy state
+**/terraform.tfvars
+**/*.auto.tfvars
+**/*.auto.tfvars.json
+**/*.tfplan
+**/*.tfstate
+**/*.tfstate.*
+**/.terraform/
+**/*.plan.txt
+deploy/**/generated/
+deploy/state/
+deploy/**/inventory*.json
+!deploy/inventory.example.json
+**/docker-config/
+
+# IDE
+.vscode/
+.idea/
+.cursor/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+~$*

@@ -1,0 +1,37 @@
+[package]
+name = "mozaga-zk-recursion"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+mozaga-crypto.workspace = true
+mozaga-primitives.workspace = true
+mozaga-consensus.workspace = true
+mozaga-ledger.workspace = true
+mozaga-zk.workspace = true
+armored-poseidon.workspace = true
+p3-air.workspace = true
+p3-field.workspace = true
+p3-goldilocks.workspace = true
+p3-matrix.workspace = true
+p3-uni-stark.workspace = true
+p3-fri.workspace = true
+p3-merkle-tree.workspace = true
+p3-commit.workspace = true
+p3-challenger.workspace = true
+p3-symmetric.workspace = true
+p3-dft.workspace = true
+p3-maybe-rayon = { workspace = true, features = ["parallel"] }
+rayon.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+rand_chacha.workspace = true
+rand_core.workspace = true
+
+[lints]
+workspace = true

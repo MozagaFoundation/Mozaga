@@ -1,0 +1,43 @@
+    Finished `release` profile [optimized] target(s) in 0.06s
+     Running unittests src/lib.rs (<target>/release/deps/mozaga_storage-67aacd0ea68d2d7b)
+
+running 1 test
+| Nullifiers | SMT entries | File bytes per nullifier | Insert one full block (110 nullifiers, committed): mean / max |
+|---|---|---|---|
+| 105500 | 257915 | 461 | 17.3 ms / 26.6 ms |
+| 1005500 | 2455027 | 516 | 34.7 ms / 44.4 ms |
+test growth::chain_growth has been running for over 60 seconds
+| 2005500 | 4897314 | 511 | 44.9 ms / 65.1 ms |
+
+compact transfer (2-in/2-out): 2095 bytes; header + coinbase: 2152 bytes per block
+permanent bytes per transfer, nullifiers included: 3117
+
+| Load | Transfers per year | Nullifiers per year | Permanent growth per year |
+|---|---|---|---|
+| 10% | 2890800 | 5781600 | 10.1 GB |
+| 50% | 14454000 | 28908000 | 46.2 GB |
+| 100% | 28908000 | 57816000 | 91.2 GB |
+test growth::chain_growth ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 24 filtered out; finished in 113.37s
+
+real 113.69
+user 83.97
+sys 21.65
+          1218265088  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               78948  page reclaims
+                   0  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   1  signals received
+              379140  voluntary context switches
+               72939  involuntary context switches
+           765857435  instructions retired
+           255142419  cycles elapsed
+            48513528  peak memory footprint

@@ -1,0 +1,24 @@
+cargo test -p mozaga-zaga --release --locked -- --ignored production
+    Finished `release` profile [optimized] target(s) in 0.04s
+     Running unittests src/lib.rs (<target>/release/deps/mozaga_zaga-0078b1b705da13fb)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.00s
+
+     Running tests/vectors.rs (<target>/release/deps/vectors-4067e5e76c48723b)
+
+running 1 test
+test production_matches_go ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 10.66s
+
+   Doc-tests mozaga_zaga
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+real 10.76
+user 10.62
+sys 0.06

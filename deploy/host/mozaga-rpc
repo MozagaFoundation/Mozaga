@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# mozaga-rpc <method> [params-json]
+# Calls the local node's JSON-RPC with its API key; prints `result` as JSON.
+# Key goes to curl on stdin, never on the command line.
+#
+#   mozaga-rpc chain_info
+#   mozaga-rpc chain_header '{"height":0}'
+set -euo pipefail
+
+method=${1:?usage: mozaga-rpc <method> [params-json]}
+params=${2:-null}
+key_file=${MOZAGA_RPC_API_KEY_FILE:-/etc/mozaga/rpc.api.key}
+url=${MOZAGA_RPC_URL:-http://127.0.0.1:8545/}
+
+body=$(jq -cn --arg m "$method" --argjson p "$params" '{jsonrpc:"2.0",id:1,method:$m,params:$p}')
+response=$(printf 'Authorization: Bearer %s\n' "$(tr -d '\r\n' < "$key_file")" |
+  curl -fsS -m "${MOZAGA_RPC_TIMEOUT:-15}" -H @- -H 'Content-Type: application/json' --data "$body" "$url")
+if ! jq -e 'has("result")' <<<"$response" >/dev/null; then
+  jq -c '.error // .' <<<"$response" >&2
+  exit 1
+fi
+jq -c '.result' <<<"$response"

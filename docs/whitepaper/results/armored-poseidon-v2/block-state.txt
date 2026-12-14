@@ -1,0 +1,7 @@
+=== Zero-Grinding PQ Armored Poseidon BlockStateAir & ChainProof Benchmark ===
+Recursive FRI: log_blowup=4, num_queries=80, query_pow_bits=0 (pure PQ queries)
+BlockStateAir (smoke 8 nf / 3 cm)     | log_h=10 | proven=159 bits | size= 710325 B | prove=  1500.4 ms | verify= 79.68 ms
+BlockStateAir (FULL 56-tx 112/112)    | log_h=15 | proven=159 bits | size= 835685 B | prove= 48949.2 ms | verify=101.31 ms
+ChainProof (h=1, after full 56-tx)    | steps=1 | encoded= 837002 B | verify=102.22 ms
+ChainProof (h=2, full 56-tx step)    | steps=2 | step_prove= 47658.5 ms | step_verify= 98.39 ms | encoded=1673088 B | chain_verify= 99.89 ms
+ChainProof (h=3, full 56-tx step)    | steps=3 | step_prove= 47166.7 ms | step_verify= 95.88 ms | encoded=2509462 B | chain_verify=111.79 ms

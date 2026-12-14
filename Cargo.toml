@@ -1,0 +1,130 @@
+[workspace]
+resolver = "3"
+members = ["crates/*", "bin/*", "armored-poseidon"]
+
+[workspace.package]
+version = "0.2.0"
+edition = "2024"
+rust-version = "1.95"
+license = "Apache-2.0"
+repository = "https://github.com/MozagaFoundation/Mozaga"
+publish = false
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_debug_implementations = "warn"
+unused_must_use = "deny"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+unwrap_used = "warn"
+expect_used = "warn"
+panic = "warn"
+indexing_slicing = "allow"
+
+[workspace.dependencies]
+mozaga-primitives = { path = "crates/mozaga-primitives" }
+mozaga-crypto = { path = "crates/mozaga-crypto" }
+mozaga-zaga = { path = "crates/mozaga-zaga" }
+mozaga-consensus = { path = "crates/mozaga-consensus" }
+mozaga-zk = { path = "crates/mozaga-zk" }
+mozaga-zk-recursion = { path = "crates/mozaga-zk-recursion" }
+mozaga-ledger = { path = "crates/mozaga-ledger" }
+mozaga-storage = { path = "crates/mozaga-storage" }
+mozaga-mempool = { path = "crates/mozaga-mempool" }
+mozaga-p2p = { path = "crates/mozaga-p2p" }
+mozaga-rpc = { path = "crates/mozaga-rpc" }
+mozaga-wallet = { path = "crates/mozaga-wallet" }
+mozaga-node = { path = "crates/mozaga-node" }
+armored-poseidon = { path = "armored-poseidon" }
+
+# Hashing, symmetric crypto, KDFs
+sha2 = "0.11"
+sha3 = "0.12"
+shake = "0.1"
+hkdf = "0.13"
+hmac = "0.13"
+aes-gcm = { version = "0.11", features = ["zeroize"] }
+argon2 = { version = "0.6", features = ["zeroize"] }
+x25519-dalek = { version = "3", features = ["static_secrets", "zeroize"] }
+
+# Post-quantum primitives (RustCrypto, pure Rust)
+ml-kem = { version = "0.3", features = ["zeroize", "getrandom"] }
+ml-dsa = { version = "0.1", features = ["zeroize"] }
+slh-dsa = { version = "0.2", features = ["zeroize"] }
+frodo-kem = { version = "0.1", default-features = false, features = ["frodo976shake", "std", "serde"] }
+classic-mceliece-rust = { version = "3.1", default-features = false, features = ["mceliece460896", "alloc", "zeroize"] }
+rand_core_06 = { package = "rand_core", version = "0.6", default-features = false }
+lms-signature = "=0.1.0-rc.2"
+
+# Secret hygiene and randomness
+zeroize = { version = "1", features = ["derive"] }
+subtle = "2"
+rand_core = "0.10"
+rand_chacha = "0.10"
+getrandom = { version = "0.4", features = ["sys_rng"] }
+
+# Big integers for exact consensus arithmetic
+num-bigint = "0.4"
+num-traits = "0.2"
+num-integer = "0.1"
+
+# STARK stack (Plonky3, transparent over Armored Poseidon)
+p3-air = "0.9.0-rc.2"
+p3-field = "0.9.0-rc.2"
+p3-goldilocks = "0.9.0-rc.2"
+p3-matrix = "0.9.0-rc.2"
+p3-uni-stark = "0.9.0-rc.2"
+p3-fri = "0.9.0-rc.2"
+p3-merkle-tree = "0.9.0-rc.2"
+p3-commit = "0.9.0-rc.2"
+p3-challenger = "0.9.0-rc.2"
+p3-symmetric = "0.9.0-rc.2"
+p3-dft = "0.9.0-rc.2"
+p3-maybe-rayon = "0.9.0-rc.2"
+
+# Storage, async, networking, serialization
+redb = "2"
+tokio = { version = "1", features = ["full"] }
+axum = { version = "0.8", default-features = false, features = ["http1", "json", "tokio"] }
+tower = { version = "0.5", features = ["limit", "timeout"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+hex = "0.4"
+base64 = "0.22"
+thiserror = "2"
+anyhow = "1"
+clap = { version = "4", features = ["derive", "env"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+parking_lot = "0.12"
+rayon = "1"
+
+# Testing
+proptest = "1"
+
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3
+
+[profile.dev.package.armored-poseidon]
+opt-level = 3
+
+[profile.dev.package.mozaga-zaga]
+opt-level = 3
+
+[profile.dev.package.mozaga-zk]
+opt-level = 3
+
+[profile.dev.package.mozaga-zk-recursion]
+opt-level = 3
+
+[profile.test]
+opt-level = 1
+
+[profile.release]
+codegen-units = 1
+lto = "thin"
+strip = "debuginfo"

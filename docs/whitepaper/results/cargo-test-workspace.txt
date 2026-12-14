@@ -1,0 +1,499 @@
+   Compiling mozaga-consensus v0.2.0 (<repo>/crates/mozaga-consensus)
+   Compiling mozaga-rpc v0.2.0 (<repo>/crates/mozaga-rpc)
+   Compiling mozaga-p2p v0.2.0 (<repo>/crates/mozaga-p2p)
+   Compiling mozaga-ledger v0.2.0 (<repo>/crates/mozaga-ledger)
+   Compiling mozaga-zk v0.2.0 (<repo>/crates/mozaga-zk)
+   Compiling mozaga-storage v0.2.0 (<repo>/crates/mozaga-storage)
+   Compiling mozaga-wallet v0.2.0 (<repo>/crates/mozaga-wallet)
+   Compiling mozaga-node v0.2.0 (<repo>/crates/mozaga-node)
+   Compiling mozaga-keygen v0.2.0 (<repo>/bin/mozaga-keygen)
+   Compiling mozagad v0.2.0 (<repo>/bin/mozagad)
+   Compiling mozaga-wallet-cli v0.2.0 (<repo>/bin/mozaga-wallet)
+    Finished `release` profile [optimized] target(s) in 48.90s
+     Running unittests src/lib.rs (<target>/release/deps/mozaga_consensus-afd37019805dd0ab)
+
+running 22 tests
+test difficulty::tests::parameter_bounds ... ok
+test emission::tests::extreme_inputs_do_not_overflow ... ok
+test emission::tests::launch_and_tail ... ok
+test emission::tests::ramp ... ok
+test emission::tests::treasury_split ... ok
+test difficulty::tests::half_life_halves ... ok
+test emission::tests::crossover_is_continuous ... ok
+test params::tests::release_values_set ... ignored, release only: make release-check
+test header::tests::checkpoints_pin_their_height_only ... ok
+test params::tests::checkpoint_files ... ok
+test params::tests::production_maturity_and_window ... ok
+test params::tests::treasury_keys_are_distinct_and_set ... ok
+test header::tests::valid_chain_and_rejections ... ok
+test header::tests::fast_blocks_raise_difficulty ... ok
+test seed::tests::source_heights ... ok
+test time::tests::median ... ok
+test weight::tests::limits ... ok
+test pow::tests::pinned_engine_survives_old_epochs ... ok
+test pow::tests::mine_and_verify_devnet_header ... ok
+test pow::tests::concurrent_misses_build_one_cache ... ok
+test emission::tests::tail_compounds_to_two_percent_a_year ... ok
+test difficulty::tests::outage_recovery ... ok
+
+test result: ok. 21 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+     Running tests/pow_overlap_bench.rs (<target>/release/deps/pow_overlap_bench-e4877addf5ce8e05)
+
+running 1 test
+test epoch_hashing_overlaps_the_next_cache_build ... ignored
+
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/vectors.rs (<target>/release/deps/vectors-a8a868df53f1f2bd)
+
+running 2 tests
+test seeds_match_go ... ok
+test difficulty_matches_go ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running unittests src/lib.rs (<target>/release/deps/mozaga_crypto-ca97c2960404c0e2)
+
+running 31 tests
+test hash::tests::sha3_512_abc ... ok
+test hash::tests::sha384_abc ... ok
+test hash::tests::tagged_hash_is_unambiguous ... ok
+test hash::tests::sha3_384_abc ... ok
+test hash::tests::shake256_abc_prefix ... ok
+test hash::tests::h48_is_shake_prefix ... ok
+test aead::tests::tamper_is_rejected ... ok
+test aead::tests::nist_gcm_case_13 ... ok
+test aead::tests::nist_gcm_case_14 ... ok
+test kdf::tests::hkdf_sha384_rfc5869_case1_inputs ... ok
+test hash::tests::h48_rejects_multi_block - should panic ... ok
+test kdf::tests::argon2id_rfc9106 ... ok
+test kem::tests::malformed_inputs_rejected ... ok
+test kem::tests::deterministic_keygen_and_encaps_are_pinned ... ok
+test kem::tests::sizes_match_standards ... ok
+test kem::tests::tampered_component_changes_key ... ok
+test registry::tests::ids_round_trip_and_are_unique ... ok
+test kem::tests::wrong_recipient_gets_unrelated_key ... ok
+test sig::tests::identity_keygen_is_deterministic ... ok
+test kem::tests::round_trip_and_view_tag ... ok
+test sig::tests::release_sign_verify_and_state ... ignored, LMS H10 key generation hashes ~9M blocks; run with --ignored
+test sig::tests::identity_sign_verify ... ok
+test sig::tests::identity_requires_both_components ... ok
+test sig::tests::reserve_advances_and_only_reserved_leaves_sign ... ok
+test note_kem::tests::malformed_inputs_rejected ... ok
+test note_kem::tests::sizes_match_the_parameter_set ... ok
+test note_kem::tests::deterministic_keygen_and_encaps_are_pinned ... ok
+test note_kem::tests::digest_commits_to_the_mceliece_key ... ok
+test note_kem::tests::wrong_recipient_gets_unrelated_key ... ok
+test note_kem::tests::tampered_component_changes_key ... ok
+test note_kem::tests::round_trip_and_view_tag ... ok
+
+test result: ok. 30 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.46s
+
+     Running unittests src/main.rs (<target>/release/deps/mozaga_keygen-830dc86c42d14933)
+
+running 3 tests
+test tests::sign_persists_before_the_signature_exists ... ignored, LMS H10 signing and key generation hash ~9M blocks; run with --ignored
+test tests::readable_release_keys_are_refused ... ok
+test tests::concurrent_signers_never_share_a_leaf ... ok
+
+test result: ok. 2 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.24s
+
+     Running unittests src/lib.rs (<target>/release/deps/mozaga_ledger-262ab00acc70a752)
+
+running 13 tests
+test smt::tests::node_codec ... ok
+test smt::tests::order_independent ... ok
+test tree::tests::decode_rejects_garbage ... ok
+test state::tests::reorg_revert_restores_nullifier_root ... ok
+test state::tests::compact_blocks_get_every_check_but_proofs ... ok
+test state::tests::rejects_tampered_blocks_without_touching_state ... ok
+test state::tests::chain_with_transfers_maturity_and_double_spend ... ok
+test tree::tests::frontier_matches_naive_tree ... ok
+test state::tests::treasury_accrues_and_is_claimed_on_schedule ... ok
+test state::tests::fixed_block_limits ... ok
+test state::tests::anchor_window_expires ... ok
+test smt::tests::insert_remove_and_reference ... ok
+test tree::tests::witnesses_track_root ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running unittests src/lib.rs (<target>/release/deps/mozaga_mempool-9c945c8a74711df5)
+
+running 7 tests
+test tests::effective_minimum_rises_when_nearly_full ... ok
+test tests::eviction_prefers_cheapest_and_refuses_when_outbid ... ok
+test tests::admits_and_rejects_duplicates_and_low_fees ... ok
+test tests::selection_orders_by_rate_and_respects_limits ... ok
+test tests::conflicts_need_a_real_bump ... ok
+test tests::confirmation_expiry_and_retain ... ok
+test tests::invariants_hold ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src/lib.rs (<target>/release/deps/mozaga_node-58ff970c36f8130f)
+
+running 9 tests
+test verify_cache::tests::hits_skip_verification_and_any_change_misses ... ok
+test verify_cache::tests::failures_are_not_cached_and_capacity_is_bounded ... ok
+test tests::stem_spends_outlive_the_id_set ... ok
+test tests::conflicting_stem_transactions_are_refused ... ok
+test tests::transactions_are_admitted_while_another_proof_verifies ... ok
+test rpc::tests::stem_phase_submission_is_indistinguishable ... ok
+test rpc::tests::peer_addresses_need_an_admin_listener ... ok
+test tests::deep_forks_wait_for_the_operator_to_select_a_chain ... ok
+test tests::mine_sync_pay_and_serve ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.22s
+
+     Running unittests src/lib.rs (<target>/release/deps/mozaga_p2p-b9dedfdee4364784)
+
+running 52 tests
+test addr::tests::full_group_does_not_cost_an_eviction ... ok
+test addr::tests::parse_and_encode ... ok
+test addr::tests::gossip_flood_cannot_evict_tried_addresses ... ok
+test addr::tests::book_limits_groups_and_evicts ... ok
+test addr::tests::samples_only_show_addresses_heard_on_the_same_kind_of_connection ... ok
+test budget::tests::refills_over_time ... ok
+test dandelion::tests::embargo_expires_and_lost_successor_reshuffles ... ok
+test dandelion::tests::held_transactions_wait_for_the_embargo ... ok
+test dandelion::tests::assignment_is_stable_within_an_epoch ... ok
+test dandelion::tests::local_transactions_are_stemmed_to_a_successor ... ok
+test addr::tests::saved_books_without_provenance_classify_by_address_type ... ok
+test network::sync::dispute_locator_spreads_over_history ... ok
+test tests::fee_filter_levels ... ok
+test tests::addresses_are_gossiped_only_over_the_network_they_came_from ... ok
+test tests::frames_reject_tamper_replay_and_oversize ... ok
+test tests::fee_filters_gate_relay ... ok
+test identity::tests::readable_key_files_are_refused ... ok
+test tests::full_peers_replies_are_cached ... ok
+test tests::handshake_rejects_wrong_network_and_self ... ok
+test tests::handshake_round_trip ... ok
+test tests::a_lighter_witness_cannot_stall_compact_sync ... ok
+test tests::invalid_header_gets_peer_banned ... ok
+test tests::header_requests_end_at_checkpoints ... ok
+test tests::history_below_the_window_syncs_without_proofs ... ok
+test tests::connections_without_a_handshake_slot_spend_no_rate_tokens ... ok
+test tests::blocks_are_rebuilt_from_the_pool ... ok
+test tests::many_stored_fraud_proofs_do_not_block_new_peers ... ok
+test tests::nodes_never_dial_their_own_addresses ... ok
+test tests::penalties_after_disconnect_still_ban ... ok
+test tests::pending_handshakes_count_against_per_ip_limits ... ok
+test tests::reassigned_requests_keep_the_other_announcers ... ok
+test tests::relayed_stems_are_held_not_fluffed_when_the_successor_is_full ... ok
+test tests::overlay_connections_see_a_separate_identity ... ok
+test tests::socks5_connect_with_isolation ... ok
+test tests::short_peers_replies_grow_with_the_book ... ok
+test tests::stored_evidence_reaches_new_peers ... ok
+test tests::overstated_history_is_disputed_by_a_heavier_witness ... ok
+test tests::undelivered_transactions_are_asked_from_other_announcers ... ok
+test tests::unproven_inbound_claims_do_not_choose_the_sync_peer ... ok
+test tests::claimed_work_without_headers_does_not_count ... ok
+test wire::tests::rejects_bad_tx_requests ... ok
+test wire::tests::rejects_oversized_lists ... ok
+test wire::tests::round_trips ... ok
+test tests::lying_block_servers_are_banned ... ok
+test tests::sync_skips_pruned_peers ... ok
+test tests::witnesses_confirm_only_with_the_next_header ... ok
+test tests::a_witness_resending_known_headers_cannot_hold_a_dispute_open ... ok
+test tests::handshake_detects_tampering ... ok
+test tests::a_lighter_witness_is_disputed_once_per_cooldown ... ok
+test tests::two_nodes_sync_relay_and_ban ... ok
+test tests::local_transactions_are_held_not_fluffed_without_successors ... ok
+test tests::a_slow_heavier_witness_is_not_cut_off ... ok
+
+test result: ok. 52 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 49.56s
+
+     Running unittests src/lib.rs (<target>/release/deps/mozaga_primitives-9b9a55cb0b76363d)
+
+running 15 tests
+test header::tests::rejects_non_canonical ... ok
+test header::tests::round_trip ... ok
+test compact::tests::oversized_proof_length_is_rejected ... ok
+test compact::tests::altered_proof_length_changes_the_txid ... ok
+test note::tests::message_lengths_fit_one_block ... ok
+test tx::tests::merkle_root_properties ... ok
+test compact::tests::compact_block_keeps_ids_and_weight ... ok
+test tx::tests::oversized_proof_length_is_rejected_before_allocation ... ok
+test tx::tests::block_round_trip ... ok
+test tx::tests::transfer_without_proof_is_about_two_kilobytes ... ok
+test tx::tests::tx_round_trip_and_weight ... ok
+test tx::tests::tx_shape_rules ... ok
+test tx::tests::txid_covers_body_and_proof_separately ... ok
+test tx::tests::merkle_paths_verify_only_their_leaf ... ok
+test evidence::tests::evidence_binds_to_its_block_only ... ok
+
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (<target>/release/deps/mozaga_rpc-03243e1548e82067)
+
+running 29 tests
+test client::tests::response_cap_fits_a_full_compact_range ... ok
+test client::tests::huge_chunk_size_is_rejected_without_overflow ... ok
+test client::tests::parses_length_and_chunked_bodies ... ok
+test config::tests::origins ... ok
+test config::tests::policy ... ok
+test config::tests::trusted_proxy_ranges_are_bounded ... ok
+test limit::tests::buckets_refill_and_cap ... ok
+test limit::tests::ipv6_clients_share_a_bucket_per_64 ... ok
+test client::tests::responses_decode_into_the_typed_result ... ok
+test limit::tests::shared_buckets_are_separate ... ok
+test net::tests::cidr_parsing_and_matching ... ok
+test net::tests::forwarding_only_from_trusted_proxies ... ok
+test tests::body_limit ... ok
+test tests::auth_failures ... ok
+test tests::healthz_is_unauthenticated_and_minimal ... ok
+test tests::only_the_configured_forwarding_header_is_honoured ... ok
+test tests::cors_exact_allow_list ... ok
+test tests::authenticated_call_round_trips ... ok
+test tests::forbidden_origins_are_rate_limited_like_unauthenticated_requests ... ok
+test tests::rate_limit_runs_before_auth_and_honours_only_trusted_proxies ... ok
+test tests::protocol_errors ... ok
+test tests::unauthenticated_requests_cannot_drain_the_global_bucket ... ok
+test tests::client_over_tcp ... ok
+test tests::admin_detail_only_on_admin_listeners ... ok
+test tests::connections_are_capped ... ok
+test tests::slow_request_bodies_time_out ... ok
+test tests::idle_keep_alive_connections_are_closed ... ok
+test tests::slow_request_heads_are_cut_off ... ok
+test tests::timed_out_calls_do_not_pile_up ... ok
+
+test result: ok. 29 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.51s
+
+     Running unittests src/lib.rs (<target>/release/deps/mozaga_storage-12826212bb05d6f7)
+
+running 25 tests
+test chain::tests::blocks_not_matching_their_tx_root_are_not_stored ... ok
+test chain::tests::full_evidence_store_keeps_heavy_and_main_chain_proofs ... ok
+test chain::tests::headers_ahead_of_the_clock_are_ignored_not_stored ... ok
+test chain::tests::forks_below_pruned_proofs_are_refused ... ok
+test chain::tests::evidence_store_is_bounded ... ok
+test chain::tests::invalid_proofs_leave_evidence_that_other_nodes_apply ... ok
+test chain::tests::headers_up_to_a_checkpoint_skip_proof_of_work ... ok
+test chain::tests::light_side_blocks_keep_only_their_header_unless_they_lead_somewhere ... ok
+test chain::tests::new_headers_below_a_stored_checkpoint_are_refused ... ok
+test chain::tests::compact_sync_below_the_window_then_full_blocks ... ok
+test chain::tests::rejects_bad_pow_orphans_and_invalid_bodies ... ok
+test chain::tests::fraud_proofs_against_future_or_light_blocks_are_ignored ... ok
+test chain::tests::mismatched_compact_blocks_are_not_marked_invalid ... ok
+test chain::tests::compact_batches_commit_once_and_fall_back_per_block ... ok
+test chain::tests::storage_failures_do_not_condemn_blocks ... ok
+test growth::chain_growth ... ignored, takes minutes and gigabytes of disk; run with --release --ignored
+test chain::tests::reorgs_above_pruned_blocks_and_none_across_them ... ok
+test chain::tests::reorgs_up_to_the_limit_connect ... ok
+test chain::tests::reorgs_deeper_than_the_window_are_refused ... ok
+test chain::tests::header_batches_across_seed_epochs ... ok
+test chain::tests::light_deep_fork_headers_are_ignored_before_proof_of_work ... ok
+test chain::tests::extend_reorg_and_reopen ... ok
+test chain::tests::deeper_reorgs_wait_for_the_operator_to_select_the_chain ... ok
+test chain::tests::pruning_drops_deep_proofs_and_survives_reopen ... ok
+test chain::tests::treasury_claim_survives_reopen ... ok
+
+test result: ok. 24 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.56s
+
+     Running unittests src/lib.rs (<target>/release/deps/mozaga_wallet-630e6e8ecea71141)
+
+running 42 tests
+test fees::tests::quiet_full_and_manipulated ... ok
+test tests::amounts_parse_exactly ... ok
+test tests::consolidation_window_leaves_no_dust ... ok
+test tests::consolidation_and_transfer_ids_do_not_mix ... ok
+test tests::dust_change_goes_to_the_fee ... ok
+test tests::dust_is_swept_into_free_input_slots ... ok
+test tests::card_zero_keeps_the_single_card_keys ... ok
+test tests::addresses_and_seed_backups ... ok
+test tests::fragmented_payments_merge_only_what_they_need ... ok
+test tests::devnet_treasury_belongs_to_the_published_seed ... ok
+test tests::future_timestamps_are_refused ... ok
+test tests::fabricated_blocks_are_refused ... ok
+test tests::fee_record_keeps_the_cheapest_rate_of_full_blocks ... ok
+test tests::keystore_round_trip_and_tamper ... ok
+test tests::altered_transactions_are_reported ... ok
+test tests::a_batch_failing_midway_applies_nothing ... ok
+test tests::node_text_is_sanitized ... ok
+test tests::genesis_of_another_network_is_refused ... ok
+test tests::notes_open_only_for_their_owner ... ok
+test tests::outdated_scan_state_is_rescanned ... ok
+test tests::consolidation_due_agrees_with_prepare ... ok
+test tests::key_cards_bind_their_address ... ok
+test tests::reorg_rolls_back_orphaned_notes ... ok
+test tests::checkpoints_pin_history_and_allow_assume_valid ... ok
+test tests::repeated_transfer_request_is_sent_once ... ok
+test tests::only_our_own_txs_hold_back_merges ... ok
+test tests::headers_verify_across_seed_epochs ... ok
+test tests::rollback_across_a_spend_restores_the_note ... ok
+test tests::root_mismatch_leaves_state_unchanged ... ok
+test tests::scan_state_round_trips_its_header_window ... ok
+test tests::spent_notes_are_pruned_after_the_horizon ... ok
+test tests::weak_or_huge_keystore_costs_are_refused ... ok
+test tests::scanning_maturity_spends_and_persistence ... ok
+test tests::zero_value_notes_are_not_kept ... ok
+test tests::sync_fetches_fixed_ranges_ahead_and_refuses_short_replies ... ok
+test tests::transfer_retried_after_a_restart_is_sent_once ... ok
+test tests::matured_coinbase_is_spendable_to_ourselves ... ok
+test tests::consolidation_merges_notes_into_one ... ok
+test tests::auto_consolidation_is_blocked_by_a_pending_spend ... ok
+test tests::transfer_is_proven_verified_and_received ... ok
+test tests::treasury_claims_are_found_and_spendable ... ok
+test tests::named_cards_receive_spend_and_persist ... ok
+
+test result: ok. 42 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 15.80s
+
+     Running unittests src/main.rs (<target>/release/deps/mozaga_wallet-0d5ce3a8debddd2b)
+
+running 4 tests
+test tests::remote_node_needs_explicit_opt_in ... ok
+test tests::secret_files_readable_by_others_are_refused ... ok
+test tests::short_password_files_cannot_create_wallets ... ok
+test tests::api_key_files_may_be_group_readable_but_other_secrets_not ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (<target>/release/deps/mozaga_zaga-291dbaf2c6b46c75)
+
+running 4 tests
+test config::tests::bounds_are_enforced ... ok
+test config::tests::presets_are_valid ... ok
+test target::tests::comparison_edges ... ok
+test target::tests::invalid_difficulty ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/vectors.rs (<target>/release/deps/vectors-32b8acac1dcb6e40)
+
+running 4 tests
+test production_matches_go ... ignored, builds the 256 MiB production cache; run with --ignored production
+test targets_and_work_match_go ... ok
+test mining_finds_a_valid_nonce ... ok
+test test_config_matches_go ... ok
+
+test result: ok. 3 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src/lib.rs (<target>/release/deps/mozaga_zk-98e830a3e33610cd)
+
+running 39 tests
+test codec::tests::layout ... ok
+test codec::tests::unused_types_are_refused ... ok
+test keccak::tests::round_constants_only_use_listed_positions ... ok
+test keccak::tests::sign_polys_decode_packed_bits ... ok
+test keccak::tests::round_function_matches_keccak_f ... ok
+test codec::tests::round_trip_and_rejections ... ok
+test schedule::tests::heights_and_counts ... ok
+test soundness::fips202::tests::round_constants_match_plonky3 ... ok
+test soundness::fips202::tests::matches_keccak_f ... ok
+test soundness::keccak_eq::parity_columns_are_fips202_column_parities ... ok
+test security::tests::every_shape_meets_target ... ok
+test soundness::keccak_eq::sign_polys_decode_packed_bits_symbolically ... ok
+test soundness::keccak_eq::keccak_schedule_and_constraints_are_shape_independent ... ok
+test security::tests::consensus_settings_are_unchanged ... ok
+test soundness::spec_model::tests::tags_match_primitives ... ok
+test soundness::keccak_eq::range_constraints_allow_exactly_0_to_3 ... ok
+test soundness::tests::program_matches_debug_builder ... ok
+test soundness::keccak_eq::transition_check_rejects_wrong_references ... ok
+test soundness::wiring::tests::bool_constraints_are_exactly_boolean ... ok
+test soundness::tests::every_constraint_has_a_family ... ok
+test tests::created_notes_open_as_inputs ... ok
+test soundness::keccak_eq::transitions_and_digests_are_the_fips202_round ... ok
+test soundness::export::tests::exported_forms_hold_on_honest_traces ... ok
+test tests::honest_traces_satisfy_every_shape ... ok
+test soundness::wiring::tests::wiring_check_rejects_missing_constraints ... ok
+test tests::tampering_is_caught_by_constraints ... ok
+test soundness::adversary::random_honest_witnesses_satisfy_and_match_the_statement ... ok
+test tests::value_range_rejects_out_of_range_top_limb ... ok
+test tests::witness_errors ... ok
+test trace::tests::sponge_block_matches_h48 ... ok
+test soundness::export::tests::export_is_fresh ... ok
+test soundness::wiring::tests::wiring_equals_the_spec_model_in_every_shape ... ok
+test soundness::coverage::every_cell_is_covered_in_every_shape ... ok
+test tests::transfer_round_trip_and_rejections ... ok
+test tests::proof_codec_round_trip_and_rejections ... ok
+test tests::proofs_do_not_verify_under_another_shape ... ok
+test tests::proof_encoding_is_pinned ... ok
+test soundness::adversary::every_forgery_is_rejected_by_its_family ... ok
+test soundness::adversary::forged_proofs_do_not_verify ... ok
+
+test result: ok. 39 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 30.62s
+
+     Running unittests src/main.rs (<target>/release/deps/mozagad-c193dfa82f8aba33)
+
+running 1 test
+test tests::api_key_files_open_to_other_users_are_refused ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests mozaga_consensus
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests mozaga_crypto
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests mozaga_ledger
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests mozaga_mempool
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests mozaga_node
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests mozaga_p2p
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests mozaga_primitives
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests mozaga_rpc
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests mozaga_storage
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests mozaga_wallet
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests mozaga_zaga
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests mozaga_zk
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+real 158.72
+user 707.50
+sys 17.83
+exit=0

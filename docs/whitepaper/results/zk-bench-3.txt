@@ -1,0 +1,30 @@
+| shape | rows | proven bits | proof bytes | prove ms | verify ms |
+|---|---|---|---|---|---|
+| 1-in/1-out | 1024 | 128 | 857557 | 1083 | 14.5 |
+| 1-in/2-out | 1024 | 128 | 858661 | 731 | 14.3 |
+| 2-in/1-out | 2048 | 128 | 883901 | 1839 | 14.7 |
+| 2-in/2-out | 2048 | 128 | 886205 | 1446 | 14.5 |
+| 3-in/1-out | 4096 | 128 | 895421 | 3001 | 18.8 |
+| 3-in/2-out | 4096 | 128 | 896141 | 3042 | 15.4 |
+| 4-in/1-out | 4096 | 128 | 895037 | 3555 | 15.0 |
+| 4-in/2-out | 4096 | 128 | 898781 | 2748 | 15.5 |
+real 17.71
+user 120.40
+sys 4.16
+          5769428992  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              548349  page reclaims
+                   0  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   1  voluntary context switches
+              459692  involuntary context switches
+       1677609992706  instructions retired
+        421234389715  cycles elapsed
+          5770564120  peak memory footprint

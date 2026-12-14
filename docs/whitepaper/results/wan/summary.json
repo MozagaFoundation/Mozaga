@@ -1,0 +1,235 @@
+{
+ "nodes": 12,
+ "edges": 16,
+ "miners": [
+  0,
+  6
+ ],
+ "pow_ms_per_hop": 47.1,
+ "profiles": {
+  "lan": {
+   "window_s": 1569,
+   "blocks_mined": 38,
+   "competing_heights": 0,
+   "stale_mined": 0,
+   "empty": {
+    "blocks": 36,
+    "mean_txs": 0,
+    "t50_ms_median": 53.0,
+    "t90_ms_median": 79.0,
+    "t100_ms_median": 82.0,
+    "t100_ms_p90": 92.0,
+    "t100_ms_max": 96.0,
+    "t100_ms_median_with_prod_pow": 247.0
+   },
+   "txs": {
+    "blocks": 2,
+    "mean_txs": 4,
+    "t50_ms_median": 101.0,
+    "t90_ms_median": 144.0,
+    "t100_ms_median": 147.0,
+    "t100_ms_p90": 201.0,
+    "t100_ms_max": 215.0,
+    "t100_ms_median_with_prod_pow": 288.0
+   },
+   "per_hop_ms_median": {
+    "1": 20.0,
+    "2": 48.0,
+    "3": 64.0,
+    "4": 82.0
+   },
+   "handshake_ms": {
+    "n": 18,
+    "median": 90.0,
+    "p90": 113.0,
+    "max": 114.0
+   },
+   "txs_sent": 8,
+   "tx_pool_s": {
+    "n": 8,
+    "median_to_half_of_pools": 22.4,
+    "max": 44.1,
+    "first_to_last_pool_median": 3.0
+   },
+   "submit_to_block_s": {
+    "median": 68.5,
+    "max": 92.0
+   },
+   "wallet_send_s_median": 6.7,
+   "sync": {
+    "height": 207,
+    "seconds": 1.003,
+    "ok": true
+   },
+   "upload_kib_s_per_node": 6.3
+  },
+  "regional": {
+   "window_s": 1566,
+   "blocks_mined": 22,
+   "competing_heights": 0,
+   "stale_mined": 0,
+   "empty": {
+    "blocks": 21,
+    "mean_txs": 0,
+    "t50_ms_median": 252.0,
+    "t90_ms_median": 339.0,
+    "t100_ms_median": 358.0,
+    "t100_ms_p90": 372.0,
+    "t100_ms_max": 378.0,
+    "t100_ms_median_with_prod_pow": 528.0
+   },
+   "txs": {
+    "blocks": 1,
+    "mean_txs": 8,
+    "t50_ms_median": 250.0,
+    "t90_ms_median": 335.0,
+    "t100_ms_median": 380.0,
+    "t100_ms_p90": 380.0,
+    "t100_ms_max": 380.0,
+    "t100_ms_median_with_prod_pow": 521.0
+   },
+   "per_hop_ms_median": {
+    "1": 97.0,
+    "2": 175.0,
+    "3": 257.0,
+    "4": 340.0
+   },
+   "handshake_ms": {
+    "n": 18,
+    "median": 133.0,
+    "p90": 148.0,
+    "max": 163.0
+   },
+   "txs_sent": 8,
+   "tx_pool_s": {
+    "n": 8,
+    "median_to_half_of_pools": 9.9,
+    "max": 64.6,
+    "first_to_last_pool_median": 3.78
+   },
+   "submit_to_block_s": {
+    "median": 147.7,
+    "max": 171.5
+   },
+   "wallet_send_s_median": 6.4,
+   "sync": {
+    "height": 228,
+    "seconds": 4.011,
+    "ok": true
+   },
+   "upload_kib_s_per_node": 6.1
+  },
+  "global": {
+   "window_s": 1573,
+   "blocks_mined": 30,
+   "competing_heights": 0,
+   "stale_mined": 0,
+   "empty": {
+    "blocks": 29,
+    "mean_txs": 0,
+    "t50_ms_median": 537.0,
+    "t90_ms_median": 829.0,
+    "t100_ms_median": 846.0,
+    "t100_ms_p90": 1278.0,
+    "t100_ms_max": 1291.0,
+    "t100_ms_median_with_prod_pow": 1004.0
+   },
+   "txs": {
+    "blocks": 1,
+    "mean_txs": 8,
+    "t50_ms_median": 821.0,
+    "t90_ms_median": 1183.0,
+    "t100_ms_median": 1378.0,
+    "t100_ms_p90": 1378.0,
+    "t100_ms_max": 1378.0,
+    "t100_ms_median_with_prod_pow": 1567.0
+   },
+   "per_hop_ms_median": {
+    "1": 221.0,
+    "2": 588.0,
+    "3": 779.0,
+    "4": 1060.0
+   },
+   "handshake_ms": {
+    "n": 18,
+    "median": 264.0,
+    "p90": 393.0,
+    "max": 490.0
+   },
+   "txs_sent": 8,
+   "tx_pool_s": {
+    "n": 8,
+    "median_to_half_of_pools": 3.5,
+    "max": 4.3,
+    "first_to_last_pool_median": 4.31
+   },
+   "submit_to_block_s": {
+    "median": 113.2,
+    "max": 136.4
+   },
+   "wallet_send_s_median": 6.5,
+   "sync": {
+    "height": 258,
+    "seconds": 11.079,
+    "ok": true
+   },
+   "upload_kib_s_per_node": 5.3
+  },
+  "constrained": {
+   "window_s": 1583,
+   "blocks_mined": 26,
+   "competing_heights": 0,
+   "stale_mined": 0,
+   "empty": {
+    "blocks": 24,
+    "mean_txs": 0,
+    "t50_ms_median": 942.0,
+    "t90_ms_median": 1393.0,
+    "t100_ms_median": 1450.0,
+    "t100_ms_p90": 2184.0,
+    "t100_ms_max": 2252.0,
+    "t100_ms_median_with_prod_pow": 1609.0
+   },
+   "txs": {
+    "blocks": 2,
+    "mean_txs": 4,
+    "t50_ms_median": 1203.0,
+    "t90_ms_median": 1687.0,
+    "t100_ms_median": 1702.0,
+    "t100_ms_p90": 1902.0,
+    "t100_ms_max": 1951.0,
+    "t100_ms_median_with_prod_pow": 1867.0
+   },
+   "per_hop_ms_median": {
+    "1": 474.0,
+    "2": 939.0,
+    "3": 1404.0,
+    "4": 1890.0
+   },
+   "handshake_ms": {
+    "n": 18,
+    "median": 464.0,
+    "p90": 715.0,
+    "max": 721.0
+   },
+   "txs_sent": 8,
+   "tx_pool_s": {
+    "n": 8,
+    "median_to_half_of_pools": 60.6,
+    "max": 68.3,
+    "first_to_last_pool_median": 7.29
+   },
+   "submit_to_block_s": {
+    "median": 83.3,
+    "max": 105.4
+   },
+   "wallet_send_s_median": 6.3,
+   "sync": {
+    "height": 285,
+    "seconds": 22.137,
+    "ok": true
+   },
+   "upload_kib_s_per_node": 6.6
+  }
+ }
+}

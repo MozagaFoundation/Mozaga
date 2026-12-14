@@ -1,0 +1,30 @@
+[package]
+name = "mozaga-wallet"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+mozaga-crypto.workspace = true
+mozaga-primitives.workspace = true
+mozaga-consensus.workspace = true
+mozaga-ledger.workspace = true
+mozaga-zk.workspace = true
+mozaga-rpc.workspace = true
+base64.workspace = true
+hex.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+zeroize.workspace = true
+parking_lot.workspace = true
+tokio.workspace = true
+
+[dev-dependencies]
+mozaga-zaga.workspace = true
+num-bigint.workspace = true

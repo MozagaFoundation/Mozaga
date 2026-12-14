@@ -1,0 +1,7 @@
+Lean version: Lean (version 4.16.0, arm64-apple-darwin23.6.0, commit 128a1e6b0a82, Release)
+OK [49 public theorems, 0 sorry, 0 warnings]: armored-poseidon/formal/ArmoredPoseidon.lean
+OK [16 public theorems, 0 sorry, 0 warnings]: crates/mozaga-zk/formal/MozagaSpend.lean
+OK [1 public theorems, 0 sorry, 0 warnings]: crates/mozaga-zk/formal/SpendAirExported.lean
+OK [13 public theorems, 0 sorry, 0 warnings]: crates/mozaga-zk-recursion/formal/SmtTransition.lean
+OK [12 public theorems, 0 sorry, 0 warnings]: crates/mozaga-zk-recursion/formal/RecursiveVerifier.lean
+TOTAL: 91 kernel-verified public Lean 4.16.0 theorems across 5 files (0 errors, 0 warnings, 0 sorry, 0 custom axioms).

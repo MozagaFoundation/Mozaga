@@ -1,0 +1,17 @@
+[package]
+name = "mozaga-mempool"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+mozaga-primitives.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true

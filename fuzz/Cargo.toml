@@ -1,0 +1,68 @@
+[package]
+name = "mozaga-fuzz"
+version = "0.0.0"
+edition = "2024"
+license = "Apache-2.0"
+publish = false
+
+[package.metadata]
+cargo-fuzz = true
+
+# Its own workspace: the fuzz crate needs nightly and never ships.
+[workspace]
+members = ["."]
+
+[dependencies]
+libfuzzer-sys = "0.4"
+mozaga-crypto = { path = "../crates/mozaga-crypto" }
+mozaga-ledger = { path = "../crates/mozaga-ledger" }
+mozaga-p2p = { path = "../crates/mozaga-p2p" }
+mozaga-primitives = { path = "../crates/mozaga-primitives" }
+mozaga-rpc = { path = "../crates/mozaga-rpc" }
+mozaga-wallet = { path = "../crates/mozaga-wallet" }
+mozaga-zk = { path = "../crates/mozaga-zk" }
+
+[profile.release]
+debug = 1
+
+[[bin]]
+name = "wire_message"
+path = "fuzz_targets/wire_message.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "consensus_codec"
+path = "fuzz_targets/consensus_codec.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "handshake_keys"
+path = "fuzz_targets/handshake_keys.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "addresses"
+path = "fuzz_targets/addresses.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "wallet_inputs"
+path = "fuzz_targets/wallet_inputs.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "stark_proof"
+path = "fuzz_targets/stark_proof.rs"
+test = false
+doc = false
+bench = false

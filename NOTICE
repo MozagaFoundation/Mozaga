@@ -1,0 +1,76 @@
+Mozaga v2
+Copyright 2026 MOZAGA FOUNDATION
+
+This product includes software developed by MOZAGA FOUNDATION, a private interest
+foundation in Panama (https://mozaga.org, contact: m.fajardo@mozaga.org),
+licensed under the Apache License, Version 2.0.
+
+================================================================================
+Third-Party Software Notices and Attributions
+================================================================================
+
+Mozaga v2 links against open-source Rust crates distributed under Apache-2.0 and
+other compatible permissive licenses. All transitive dependencies are pinned in
+Cargo.lock and enforced via cargo-deny (deny.toml).
+
+Major third-party components under non-Apache-2.0-only permissive licenses:
+
+- Tokio ecosystem (tokio, mio, bytes, tracing, tracing-subscriber)
+  License: MIT
+  https://github.com/tokio-rs/tokio
+
+- Axum, Hyper, and Tower HTTP/RPC stack (axum, hyper, hyper-util, tower, http-body)
+  License: MIT
+  https://github.com/tokio-rs/axum, https://github.com/hyperium/hyper
+
+- matchit (URL router used by axum)
+  License: MIT AND BSD-3-Clause
+  https://github.com/ibraheemdev/matchit
+
+- classic-mceliece-rust (Classic McEliece 460896 post-quantum KEM)
+  License: MIT
+  https://github.com/Colfenor/classic-mceliece-rust
+
+- dalek cryptography (x25519-dalek, curve25519-dalek, subtle)
+  License: BSD-3-Clause
+  https://github.com/dalek-cryptography
+
+- fiat-crypto (transitive via curve25519-dalek)
+  License: MIT OR Apache-2.0 OR BSD-1-Clause (used under Apache-2.0 / MIT)
+  https://github.com/mit-plv/fiat-crypto
+
+- Plonky3 (p3-air, p3-fri, p3-goldilocks, p3-uni-stark, p3-merkle-tree, etc.)
+  License: MIT OR Apache-2.0
+  https://github.com/Plonky3/Plonky3
+
+- RustCrypto & post-quantum crates (ml-kem, ml-dsa, slh-dsa, frodo-kem,
+  lms-signature, sha2, sha3, shake, hkdf, hmac, aes-gcm, argon2, zeroize)
+  License: MIT OR Apache-2.0 (or Apache-2.0)
+  https://github.com/RustCrypto
+
+- tiny-keccak (transitive via p3-keccak)
+  License: CC0-1.0
+  https://github.com/debris/tiny-keccak
+
+- memchr and aho-corasick
+  License: Unlicense OR MIT
+  https://github.com/BurntSushi/memchr
+
+- zerocopy and zerocopy-derive
+  License: BSD-2-Clause OR Apache-2.0 OR MIT (used under Apache-2.0 / MIT)
+  https://github.com/google/zerocopy
+
+- unicode-ident (build/proc-macro dependency)
+  License: (MIT OR Apache-2.0) AND Unicode-3.0
+  https://github.com/dtolnay/unicode-ident
+
+- r-efi (platform-specific transitive dependency via getrandom)
+  License: MIT OR Apache-2.0 OR LGPL-2.1-or-later (used under Apache-2.0 / MIT)
+  https://github.com/r-efi/r-efi
+
+Fuzzing-only dependency (fuzz/ workspace, not linked into or distributed with
+release binaries):
+
+- libfuzzer-sys
+  License: (MIT OR Apache-2.0) AND NCSA
+  https://github.com/rust-fuzz/libfuzzer

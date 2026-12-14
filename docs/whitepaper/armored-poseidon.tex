@@ -1,0 +1,671 @@
+% Armored Poseidon Whitepaper — Mozaga v2 Technical Specification & Evaluation
+% Build: tectonic armored-poseidon.tex   (from docs/whitepaper/)
+\documentclass[10pt,a4paper]{article}
+
+\usepackage{fontspec}
+\usepackage[margin=2.05cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,longtable,array,tabularx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,shapes.misc,decorations.pathreplacing}
+\usepackage{pgfplots}
+\usepgfplotslibrary{groupplots}
+\pgfplotsset{compat=1.18}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdfauthor={Manuel Aarón Fajardo García, Mozaga Foundation},
+  pdftitle={Armored Poseidon: Hardening Algebraic Hashing and Zero-Grinding Post-Quantum STARKs Against 2026 Cryptanalysis}
+}
+
+\setlist{itemsep=1.5pt,topsep=3pt,leftmargin=1.6em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\LTpre}{4pt}
+\setlength{\LTpost}{4pt}
+\renewcommand{\arraystretch}{1.14}
+\setcounter{tocdepth}{2}
+\setlength{\emergencystretch}{3em}
+
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Fp}{\mathbb{F}_p}
+\newcommand{\markS}{\textbf{[S]}}
+\newcommand{\markM}{\textbf{[M]}}
+\newcommand{\markE}{\textbf{[E]}}
+
+\definecolor{mzblue}{HTML}{1F4E79}
+\definecolor{mzorange}{HTML}{C55A11}
+\definecolor{mzgreen}{HTML}{38761D}
+\definecolor{mzgrey}{HTML}{7F7F7F}
+
+\pgfplotsset{
+  every axis/.append style={font=\small, grid=major, grid style={gray!22},
+                            legend cell align=left},
+}
+
+\captionsetup{font=small, labelfont=bf, skip=5pt}
+
+\title{\vspace{-1.0cm}\textbf{Armored Poseidon: Hardening Algebraic Hashing and Zero-Grinding\\
+Post-Quantum STARKs Against 2026 Cryptanalysis}\\[4pt]
+\large Design, Empirical Cryptanalysis, Machine-Checked Lean~4 Proofs, and Blockchain Evaluation}
+\author{by Manuel Aar\'on Fajardo Garc\'ia, Mozaga Foundation\\[2pt]
+\small \code{armored-poseidon} / Mozaga v2 Reference Implementation}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+\vspace{-0.4cm}
+
+\begin{abstract}
+\noindent
+Algebraic hash functions from the Poseidon family underpin modern STARK and SNARK systems, yet a concentrated wave of 2026 cryptanalytic breakthroughs---including resultant-based algebraic CICO attacks (ePrint 2026/150), the Skipping Class antisymmetric invariant attack (ePrint 2026/306), Top Gun degree annihilation (ePrint 2026/1254), Slipway finite subspace trails (ePrint 2026/1579), Smart Subspace Restriction with GSR and bidirectional collapsing (ePrint 2026/1692), Nonlinear Subspace Trails (ePrint 2026/1792), and two distinct trailing-zero sponge collision advisories (\code{CVE-2026-32129} in \code{soroban-poseidon} and \code{GHSA-3g92-f9ch-qjcm} in Plonky3 \code{PaddingFreeSponge})---exposed structural flaws across standard Poseidon and Poseidon2 deployments. Because Mozaga v2 previously rejected unarmored Poseidon2 in favor of Keccak-$f[1600]$ inside its spend STARKs, transactions paid a severe bandwidth penalty ($\approx 884$\,KB per 2-in/2-out transfer, $47.17$\,MiB per 56-transaction block) and succinct block-state verification remained impractical.
+
+We present \textbf{Armored Poseidon} (hardened v2 specification), a Goldilocks-field ($p = 2^{64}-2^{32}+1$) algebraic permutation and SAFE capacity-6 sponge engineered to eliminate structural 2026 failure modes while maintaining wide algebraic margins under conservative cryptanalytic models. Armored Poseidon pairs $t=12$, $r=6$, $c=6$, $d=6$, $\alpha=7$, $R_F=12$ (with mandatory pre-round external diffusion), and $R_P=56$ ($68$ rounds) with a full distinct-row-scaled exact $12\times 12$ circulant MDS matrix $M_E = \mathrm{diag}(3,4,\dots,14)\cdot\mathrm{Circ}(c_0)$ (branch number $13$, zero cyclic-shift row symmetry, all $225{,}346$ unique minors verified, GRS-irreducible through power $48$, branchless source-level \code{u128} reduction), a minimal zero-opposite-pair positive-integer internal matrix $M_I = \mathrm{diag}(1,\dots,11,21)+\mathbf{1}\mathbf{1}^T$ (GRS-irreducible through power $48$, Appendix~B.6 verified, zero negated diagonal pairs), matrix-bound SHAKE256 round constants (\code{RC-V2}), injective SAFE $10^*$ padding across all four modes (including arbitrary byte slices), zero extra constraint budget ($E_c = 0$) Merkle compression, and a SAFE-IV overwrite-rate duplex Fiat--Shamir challenger. Accounting explicitly for weighted-DRL Algebraic FreeLunch~\cite{bariant23}---where the partial-SPN Gr\"obner basis itself is near-free and attack complexity shifts to FGLM ($\omega=2.0$: $314.6$--$374.2$ bits) and formal (unreduced) algebraic degree floors ($152.0$--$160.4$ bits on CICO-1 proxies; sponge target is CICO-6)---Armored Poseidon clears every algebraic floor by $+24.0$ to $+182.2$ bits while hitting the $128.0$-bit single-target BHT boundary ($122.7$ bits across $2^{16}$ blocks, $118.0$ bits across $2^{30}$ nodes; explicit zero-headroom accounting at $c=6$). Round-reduced finite-field interpolation, a non-tautological overdetermined ($m=3, n=2$) Macaulay semi-regularity test paired with a symmetric-constant $P_3\otimes M_4$ negative control, a two-partial-round $M_I$-exercising overdetermined ($m=4, n=3$) Bariant Macaulay test paired with both a coupled invertible Appendix~B.6-failing $M_I$ negative control and a diagonal-$M_I$ control (plus weighted-DRL coupling check), and an internal $M_I$ branch-number-4 / Krylov audit confirm zero unexpected rank drops or degree falls. All \textbf{91 zero-\code{sorry} Lean~4 theorems} across all five formal modules (including full rank-4 Skipping Class kernel triviality across all three block placements, zero opposite diagonal pairs in $M_I$, exact 64-bit branchless \code{u128} reduction safety, exact $\bmod\,p$ capacity-length injectivity, and 23-tag pairwise disjointness) are locally kernel-verified under \textbf{Lean~4.16.0} (\code{-DwarningAsError=true}) and synced against live Rust constants and standalone JSON KAT vectors via \code{lean\_sync.rs}.
+
+To eliminate Grover-halved Proof-of-Work grinding exposure, Mozaga v2 enforces \textbf{zero-grinding FRI query schedules} while rigorously separating three distinct soundness metrics: \textbf{classical proven Johnson-bound soundness} ($129$ bits Spend at $52$ queries, $159$ bits \code{BlockStateAir} at $80$ queries, zero grinding penalty), \textbf{QROM Fiat--Shamir query bounds} under Chiesa--Manohar--Spooner~\cite{chiesa19} / Don et al.~\cite{don19} ($O(Q^2\varepsilon_{\mathrm{rbr}}) \Rightarrow 64.5$ bits Spend, $79.5$ bits \code{BlockStateAir}), and the \textbf{quantum BHT Merkle ceiling} ($128.0$ bits single-target, capping post-quantum \code{BlockStateAir} binding at $128$ bits rather than $159$). On identical Apple~M5 hardware, migrating from Keccak-k3 (24-bit grinding, $116$ grinding-adjusted bits) to hardened Armored Poseidon reduces spend proof sizes by \textbf{2.02$\times$--2.12$\times$} (861--899\,KB down to 405--444\,KB), shrinks trace heights by \textbf{8$\times$--16$\times$} (1{,}024--4{,}096 down to 128--512 rows), cuts spend peak RSS memory to \textbf{314.4\,MiB}, speeds up proving by \textbf{1.07$\times$--2.29$\times$} (2-in/2-out: 1{,}714\,ms to 1{,}302\,ms, with controlled grinding ablations), cuts 56-proof full-block payloads from $47.17$\,MiB to $22.91$\,MiB, and enables full 56-transaction \code{BlockStateAir} proofs ($112$ nullifiers + $112$ commitments, with in-circuit \code{TxAggStatement} batch binding: $835.7$\,KB, $48.9$\,s prove at $3.62$\,GiB peak RSS, $101.3$\,ms verify), trading off higher spend verification latency ($15.0$\,ms to $65.3$\,ms; $666$\,ms parallel per block) and $81.6\%$ block-interval utilization near the $\log h = 15 \to 16$ scaling boundary. Appendix~\ref{app:landscape} situates Mozaga v2 within a ten-project comparative review of post-quantum privacy coins as of December 2026.
+\end{abstract}
+
+\vspace{-0.2cm}
+{\small\tableofcontents}
+
+\section{Introduction and Design Motivation}
+\label{sec:intro}
+
+Post-quantum shielded currencies face an acute architectural tension between cryptographic conservatism and algebraic efficiency. Because every confidential transfer must prove membership in a global note-commitment tree, derive unlinkable nullifiers, and enforce value conservation in zero knowledge without elliptic-curve pairings or discrete-logarithm commitments, a hash-based STARK~\cite{stark18,fri18} must execute dozens to hundreds of hash permutations inside its Algebraic Intermediate Representation (AIR). Using a standardized bit-oriented sponge such as Keccak-$f[1600]$~\cite{fips202} eliminates arithmetic-hash cryptanalytic risk, but imposes extreme trace widths (over 1{,}100 columns per round) and large FRI proofs.
+
+In its initial December 2026 specification~\cite{mozaga-wp}, Mozaga v2 adopted exactly that conservative posture: all note commitments, nullifiers, and spend STARKs executed Keccak-$f[1600]$ over Goldilocks (\code{k3} schedule, 1{,}355 AIR columns, degree 16, 1{,}024--4{,}096 trace rows), deliberately rejecting off-the-shelf Poseidon2~\cite{poseidon2}. That caution proved prescient. Between January and August 2026, a rapid sequence of cryptanalytic papers~\cite{eprint2026-150,eprint2026-306,eprint2026-1254,eprint2026-1579,eprint2026-1692,eprint2026-1792} and two trailing-zero sponge collision disclosures~\cite{cve-2026-32129,ghsa-3g92} invalidated core engineering assumptions behind both Poseidon~\cite{poseidon1} and Poseidon2---especially sparse block-tensor external matrices ($P_{t/4}\otimes M_4$), low-degree cubic S-boxes ($\alpha=3$), aggressive partial-round counts, unconstrained matrix--constant couplings, truncated-permutation compression ($E_c > 0$), and unpadded sponges.
+
+Yet retaining Keccak inside every transaction exacted three systemic costs on Mozaga:
+\begin{enumerate}
+  \item \textbf{Proof bandwidth}: each 2-in/2-out transfer carried an $\approx 884$\,KB proof (47.17\,MiB for a 56-transfer block), bounding throughput near $\approx 1$\,TPS and inflating 20{,}000-block history-window storage to $\approx 921$\,GiB.
+  \item \textbf{Prover latency and grinding exposure}: 24-row-per-permutation Keccak traces required 2{,}048--4{,}096 rows and 24-bit FRI query PoW grinding (which loses half its effective bits to Grover's algorithm, reducing $128$ classical ROM bits to $116$ grinding-adjusted bits), pushing laptop proving to 1.7--3.0\,s.
+  \item \textbf{Succinct-state barrier}: verifying Merkle openings and nullifier SMT insertions inside a Keccak-based block-state AIR was computationally prohibitive, deferring succinct block-state (\code{BlockStateAir}) and chain-state (\code{ChainProof}) proofs indefinitely.
+\end{enumerate}
+
+\textbf{Design thesis.} Rather than choosing between unarmored Poseidon2 (fast but broken by 2026 attacks) and Keccak-only STARKs (conservative but bandwidth-bound and non-recursive), Mozaga v2 introduces \textbf{Armored Poseidon} (\code{armored-poseidon/}) inside a strict \textbf{dual-hash boundary}: Armored Poseidon serves all in-circuit algebraic hashing, commitment trees, nullifier sparse Merkle trees (SMTs), FRI Merkle commitments, and block-state STARKs, while FIPS-standardized SHA-384, SHAKE256, and SHA-3 remain on block headers, transaction identifiers, wallet key derivation, hybrid PQ KEM combiners, and Zaga proof-of-work.
+
+\textbf{Source markers and measurement discipline.} Following Mozaga's evaluation convention, every quantitative figure is marked \markS{} for a protocol constant fixed in consensus code, \markM{} for a direct empirical measurement recorded on the reference Apple~M5 host (10 cores: 4P+6E, 24\,GiB RAM, macOS~26.2, \code{rustc 1.95.0}), or \markE{} for a derived quantity computed from \markS{} and \markM{} values. We use SI decimal kilobytes/megabytes ($1\,\text{KB} = 10^3\,\text{B}$, $1\,\text{MB} = 10^6\,\text{B}$) for proof payloads and IEC binary units ($1\,\text{MiB} = 2^{20}\,\text{B}$, $1\,\text{GiB} = 2^{30}\,\text{B}$) for block caps, storage windows, and resident memory. Archived Keccak-k3 baselines stem from the pre-migration Keccak-k3 snapshot (Dec~10, 2026, \code{docs/whitepaper/results/}); fresh hardened Armored Poseidon measurements and standalone JSON KAT vectors (\code{kat-vectors.json}) stem from the Mozaga~v2 (\code{v0.2.0}) hardened Armored Poseidon release (Dec~13, 2026, \code{docs/whitepaper/results/armored-poseidon-v2/}).
+
+\section{Mathematical Specification of Hardened Armored Poseidon}
+\label{sec:spec}
+
+Armored Poseidon is implemented in \code{armored-poseidon/} with \code{\#![forbid(unsafe\_code)]} and deterministic scalar, SIMD (\code{PackedGoldilocks}), and AIR backends.
+
+\subsection{Prime Field, State Geometry, and Round Schedule}
+
+The permutation operates over the 64-bit Goldilocks prime field $\Fp$ with modulus~\markS{}:
+\[
+  p = 2^{64} - 2^{32} + 1 = \code{0xFFFF\_FFFF\_0000\_0001} = 18{,}446{,}744{,}069{,}414{,}584{,}321.
+\]
+Let $\varepsilon = 2^{32} - 1$. Then $2^{64} \equiv \varepsilon \pmod{p}$ and $2^{96} \equiv -1 \pmod{p}$, enabling exact branch-minimal 128-bit reduction verified in Lean~4 (\code{reduce\_goldilocks\_u128\_eq\_mod}). Because $p - 1 = 2^{32}\cdot 3 \cdot 5 \cdot 17 \cdot 257 \cdot 65537$, both $\alpha=3$ and $\alpha=5$ divide $p-1$ and are non-invertible; the smallest bijective power map is $\alpha = 7$ ($\gcd(7, p-1) = 1$, inverse exponent $d^{-1}$ satisfying $7\cdot d^{-1} \equiv 1 \pmod{p-1}$).
+
+Canonical parameters (\code{armored-poseidon/src/lib.rs}) are fixed as~\markS{}:
+\begin{itemize}
+  \item \textbf{State width}: $t = 12$ field elements (768 bits).
+  \item \textbf{Sponge partition}: rate $r = 6$ elements (384 bits), capacity $c = 6$ elements (384 bits), digest $d = 6$ canonical elements (48 bytes).
+  \item \textbf{Generic collision \& indifferentiability bounds}: $c\log_2 p / 2 = 192.0$ bits classical; Brassard--H\o yer--Tapp (BHT)~\cite{bht98} quantum collision and one-way/random-function quantum sponge indifferentiability~\cite{czajkowski19} bound $c\log_2 p / 3 = 128.0$ bits (zero headroom; two-sided permutation caveat and multi-target BHT trajectory analyzed in \S\ref{sec:qrom}); Grover preimage bound $192.0$ bits.
+  \item \textbf{Extra constraint budget}: $E_c = t - (c + d) = 12 - (6 + 6) = 0$.
+  \item \textbf{Round counts}: $R_F = 12$ full (external) rounds ($R_f = R_F/2 = 6$ initial + 6 terminal) and $R_P = 56$ partial (internal) rounds, totaling $R = 68$ rounds (increased from an earlier $R_P = 48$ draft to provide $+32.4$ bits of GSR/collapsing headroom and $+24.0$ bits of strict univariate CICO-1 nonlinear-subspace headroom above 128 bits).
+\end{itemize}
+
+Given input state $s^{(0)} \in \Fp^{12}$, the permutation $\Pi_{\mathrm{AP}} : \Fp^{12} \to \Fp^{12}$ executes four phases (Figure~\ref{fig:permutation}a; \code{armored-poseidon/src/permutation.rs}):
+\begin{enumerate}
+  \item \textbf{Mandatory pre-round external diffusion}: $s \leftarrow M_E \cdot s^{(0)}$.
+  \item \textbf{Initial external full rounds} ($r = 0, \dots, 5$): for all $i \in \{0,\dots,11\}$, $s_i \leftarrow (s_i + \mathrm{RC}^{\mathrm{init}}_{r,i})^7$, then $s \leftarrow M_E \cdot s$.
+  \item \textbf{Internal partial rounds} ($r = 0, \dots, 55$): lane~0 only applies $s_0 \leftarrow (s_0 + \mathrm{RC}^{\mathrm{int}}_{r})^7$ (lanes $1,\dots,11$ are identity), then $s \leftarrow M_I \cdot s$.
+  \item \textbf{Terminal external full rounds} ($r = 0, \dots, 5$): for all $i \in \{0,\dots,11\}$, $s_i \leftarrow (s_i + \mathrm{RC}^{\mathrm{term}}_{r,i})^7$, then $s \leftarrow M_E \cdot s$.
+\end{enumerate}
+Each $x^7$ S-box evaluates in four field multiplications ($x^2, x^3, x^6, x^7$).
+
+\input{armored-poseidon-figures/permutation}
+
+\subsection{Armored Linear Layers (\texorpdfstring{$M_E$ and $M_I$}{M\_E and M\_I})}
+\label{sec:matrices}
+
+\textbf{External matrix $M_E$.} Poseidon2 replaced full MDS external matrices with block-circulant tensor products $P_{t/4}\otimes M_4$ to reduce native multiplications, inadvertently introducing antisymmetric eigenvectors exploited by Skipping Class~\cite{eprint2026-306}. An initial Armored Poseidon draft scaled only row~0 of Plonky2/Plonky3's small-integer circulant MDS matrix $C = \mathrm{Circ}([1, 1, 2, 1, 8, 9, 10, 7, 5, 9, 4, 10])$ via $\mathrm{diag}(4,1,\dots,1)\cdot C$. While that single-row scaling broke the all-ones eigenvector, rows $1..11$ remained exact cyclic shifts of one another---a residual symmetry that could assist future algebraic invariant searches.
+
+Hardened Armored Poseidon eliminates cyclic-shift row symmetry completely via \emph{full pairwise-distinct consecutive small-integer row scaling} (\code{armored-poseidon/src/matrices.rs}):
+\[
+  C = \mathrm{Circ}\bigl([1, 1, 2, 1, 8, 9, 10, 7, 5, 9, 4, 10]\bigr), \qquad
+  M_E = \mathrm{diag}(3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14) \cdot C.
+\]
+Deterministic nothing-up-my-sleeve (NUMS) search confirms that starting integer $s = 3$ (\code{EXTERNAL\_ROW\_}\allowbreak\code{SCALE\_START = 3}) is the \emph{lexicographically smallest} consecutive tuple $(s, s+1, \dots, s+11)$ whose matrix satisfies full GRS irreducibility ($s=1$ and $s=2$ both fail irreducibility at power $i=1$). Because every row scale $k_i = i+3 \in \{3,\dots,14\}$ is nonzero modulo $p$, scaling preserves exact MDS status while delivering four provable structural properties:
+\begin{itemize}
+  \item \textbf{Exact MDS \& maximal branch number $\mathcal{B}(M_E) = 13$}: \code{verify\_external\_mds\_exhaustive()} verifies all $225{,}346$ unique circulant minors (covering all $\sum_{k=1}^{12}\binom{12}{k}^2 = 2{,}704{,}155$ square submatrices) are nonzero over $\Fp$. For every nonzero $x$, $\mathrm{wt}(x) + \mathrm{wt}(M_E x) \ge 13$.
+  \item \textbf{Zero cyclic-shift row symmetry}: row sums are strictly increasing ($k_i \cdot 67 \in \{201, 268, \dots, 938\}$), so no pair of distinct rows $(r_i, r_j)$ is a cyclic rotation of one another (verified in Lean~4 by \code{M\_E\_no\_cyclic\_shift\_rows}).
+  \item \textbf{Full GRS irreducibility}: the characteristic polynomial $\chi_{M_E^i}(Z)$ is irreducible of degree 12 over $\Fp$ for every $1 \le i \le 4t = 48$, eliminating all non-trivial $M_E^i$-invariant linear subspaces.
+  \item \textbf{Branchless source-level \code{u128} accumulation}: $\max_i \sum_j M_{E,ij} = 14 \cdot 67 = 938$, so $\sum_j M_{E,ij} x_j \le 938(p-1) < 2^{74} \ll 2^{128}$, allowing one unreduced \code{u128} dot product and a single branchless arithmetic-masked Goldilocks reduction per lane (zero source-level data-dependent borrow/carry branches; exact 64-bit safety and $\bmod\,p$ equivalence proven in Lean~4 via \code{reduce\_goldilocks\_u128\_u64\_exact}; full hardware side-channel immunity additionally requires inspecting emitted target assembly and auditing \code{p3-goldilocks}).
+\end{itemize}
+
+\textbf{Internal matrix $M_I$ and structural audit.} Partial rounds apply the Poseidon2-style diagonal-plus-rank-1 matrix $M_I = \mathrm{diag}(v) + \mathbf{1}\mathbf{1}^T$ (requiring one lane sum and 12 tiny 5-bit positive-integer multiplications), where:
+\[
+  v = \bigl[1,\; 2,\; 3,\; 4,\; 5,\; 6,\; 7,\; 8,\; 9,\; 10,\; 11,\; 21\bigr] \pmod{p}.
+\]
+Because any pure arithmetic progression $(s, s+1, \dots, s+11)$ merely shifts the eigenvalues of $\mathrm{diag}(0..11)+\mathbf{1}\mathbf{1}^T$ by $s$ and fails GRS irreducibility at power $i=1$, we fix the minimal positive prefix $(1,\dots,11)$ and search deterministically for the smallest $x \ge 12$ passing GRS~$1..48$ and Appendix~B.6: every $x \in \{12,\dots,20\}$ fails, making $x = 21$ canonically nothing-up-my-sleeve minimal (checked by \code{internal\_diag\_1\_to\_11\_and\_21\_is\_nums\_minimal\_and\_zero\_opposite\_pairs}). Unlike Plonky3's inherited small-rational diagonal (which carried five negated opposite pairs $\pm 2, \pm\tfrac{1}{2}, \pm 3, \pm 4, \pm\tfrac{1}{4}$ and 64-bit modular fractions), every entry of $v$ lies in $[1, 21] \ll p/2$, guaranteeing \textbf{zero opposite pairs} ($v_i + v_j \not\equiv 0$ and $(v_i+1)+(v_j+1)\not\equiv 0 \pmod p$ for all $i, j$, machine-checked in Lean~4 by \code{M\_I\_zero\_opposite\_diag\_pairs}). The verifiers \code{verify\_internal\_layer\_b6()} and \code{audit\_internal\_layer\_structure()} further confirm: (i)~$\det(M_I) \ne 0$ with exact inverse $M_I^{-1}$ checked in Lean~4; (ii)~$\chi_{M_I^i}(Z)$ is irreducible of degree 12 for all $1 \le i \le 48$; and (iii)~all Appendix~B.6 nonsingularity conditions of~\cite{eprint2026-1792} (Schur complement, Krylov balancing core, and full-rank observability matrix $\mathcal{O}_{12}$) hold over $\Fp$. For full transparency, we still audit the intrinsic branch number of diagonal-plus-rank-1 internal layers: $\mathcal{B}(M_I) = 4$ (not MDS), attained by any 2-sparse zero-sum difference $\delta = e_i - e_j$ ($i \neq j$), since $\mathbf{1}^T\delta = 0 \Rightarrow M_I\delta = v_i e_i - v_j e_j$ has weight $2$. Crucially, because all 12 diagonal entries are pairwise distinct and $\chi_{M_I}(Z)$ is irreducible, no $\delta = e_i - e_j$ is an eigenvector: Experiment~2c (\S\ref{sec:empirical}) verifies that the Krylov orbit $\{\delta, M_I\delta, \dots, M_I^{11}\delta\}$ spans the full $12$-dimensional space (rank $12/12$ on all 66 pairs vs $1/12$ on a coupled repeated-diagonal B.6-failing control) and that the surrounding MDS external layer maps $\delta$ immediately to Hamming weight $11/12$ ($\mathcal{B}(M_E) = 13$).
+
+\subsection{Matrix-Bound Round Constants (\code{RC-V2})}
+
+Poseidon and standard Poseidon2 generate round constants via a Grain LFSR~\cite{poseidon1} that commits only to $(p, t, R_F, R_P)$ and never to the linear layers. To defeat adaptive matrix--constant coupling~\cite{eprint2026-1579}, Armored Poseidon derives every round constant via SHAKE256 rejection sampling bound to the full row-major encodings of both $M_E$ and $M_I$ (\code{armored-poseidon/src/constants.rs}):
+\[
+  h_T = \mathrm{SHAKE256}\Bigl(\code{len}(D) \,\|\, D \,\|\, p \,\|\, t \,\|\, \alpha \,\|\, R_F \,\|\, R_P \,\|\, \mathrm{rowmajor}(M_E) \,\|\, \mathrm{rowmajor}(M_I)\Bigr)[0..32],
+\]
+with domain $D = \code{"MZ-ARMORED-POSEIDON-RC-V2"}$ (yielding pinned digest $h_T = \code{5eca1cb05006\dots}$). Each constant $\mathrm{RC}(\text{phase}, r, \ell)$ is sampled by feeding $(h_T, \text{phase} \in \{0,1,2\}, r, \ell, \text{ctr})$ into SHAKE256 and taking the first 64-bit little-endian integer strictly below $p$ (rejection probability $\approx 2^{-32}$, zero modulo bias). Total constants: $6\times 12 + 56 + 6\times 12 = 200$ field elements.
+
+\subsection{SAFE Capacity-6 Sponge, Compression, and Duplex Challenger}
+
+Armored Poseidon replaces Plonky3's \code{PaddingFreeSponge} and \code{TruncatedPermutation} with a SAFE-style~\cite{safe23} capacity-6 sponge (\code{armored-poseidon/src/sponge.rs}, Figure~\ref{fig:permutation}b). Every sponge call initializes state lanes $0..5$ to zero and capacity lanes $6..11$ to:
+\[
+  s[6..12] = \bigl(\mathrm{tag\_lo},\; \mathrm{tag\_hi},\; \mathrm{mode},\; \mathrm{len\_hint},\; 0,\; 0\bigr),
+\]
+where each 8-byte \code{DomainTag} splits injectively into two 32-bit limbs ($\mathrm{tag\_lo}, \mathrm{tag\_hi} < 2^{32} \ll p$). Eighteen pairwise-distinct domain tags partition every protocol role (\code{MZ4-AK}, \code{MZ4-PK}, \code{MZ4-NI}, \code{MZ4-CM}, \code{MZ4-NF}, \code{MZ4-ND}, \code{MZ4-CB}, \code{MZ4-TR}, \code{MZ4-BIND}, \code{MZ4-SMTL}, \code{MZ4-SMTN}, \code{MZ4-TXAG}, \code{MZ4-BLKS}, \code{MZ4-CHIV}, \code{MZ4-HDR}, \code{MZ4-LEAF}, \code{MZ4-NODE}, \code{MZ4-BYTE}), and four disjoint mode constants prevent cross-mode collisions:
+\begin{itemize}
+  \item \code{MODE\_FIXED\_FIELDS = 1}: known-length field vectors; exact length committed in capacity lane~9; partial final block padded with $1,0,\dots$ (empty input adds $1$ to lane~0; exact multiples of 6 omit an extra block because lane~9 uniquely disambiguates lengths).
+  \item \code{MODE\_STREAM\_10STAR = 2}: streaming field inputs via Plonky3's \code{CryptographicHasher}; mandatory $10^*$ sentinel appended after the last element (forcing an extra permutation when $\mathrm{len} \bmod 6 = 0$).
+  \item \code{MODE\_BYTES\_56BIT = 3}: arbitrary byte slices packed into 7-byte ($56$-bit, strictly $< p$) little-endian limbs with exact byte length in lane~9 and $10^*$ finalization.
+  \item \code{MODE\_DUPLEX\_FS = 4}: Fiat--Shamir duplex challenger (\code{armored-poseidon/src/challenger.rs}) wrapping Plonky3's \textbf{overwrite-rate} \code{DuplexChallenger} with a SAFE capacity-6 IV (version~1 in lane~9, five pairwise-distinct 8-byte \code{TranscriptDomain} tags \code{SPEND}, \code{MERGE}, \code{STATE}, \code{CHAIN}, \code{TEST} disjoint from all 18 sponge tags, and an initial permutation of the IV). Distinct from additive SAFE duplexing, each absorb step overwrites $s[0..n]$ with the $n$ observed elements, zeroes $s[n..r]$, and injects the absorbed count into capacity lane~6 ($s_6 \leftarrow s_6 + n$) before permuting, preventing trailing-zero transcript collisions.
+\end{itemize}
+
+\textbf{Zero-budget Merkle compression ($E_c = 0$).} Rather than compressing two 6-word digests with a single truncated or Davies--Meyer permutation (which introduces $E_c = 6$ extra degrees of freedom exploited by nonlinear subspace trails; quantified in \S\ref{sec:empirical}), \code{ArmoredPoseidonCompress} absorbs all 12 words in two rate-6 blocks via \code{hash\_fixed\_fields} under \code{DomainTag::MMCS\_NODE} (or \code{NOTE\_ND} / \code{SMT\_NODE}), executing two permutations with full 384-bit capacity and $E_c = 0$. Cross-ISA determinism is pinned by four regression vectors in \code{vulnerabilities\_2026.rs} (e.g., first challenger squeeze \code{11548360389154274793}).
+
+\section{Structural Comparison and Related Arithmetization-Oriented Hash Families}
+\label{sec:comparison}
+
+\subsection{Poseidon (v1) vs Poseidon2 vs Hardened Armored Poseidon}
+
+Table~\ref{tab:poseidon-diff} summarizes every architectural, algebraic, and protocol-level difference between original Poseidon~\cite{poseidon1}, Poseidon2~\cite{poseidon2} (as deployed in Plonky3 over 31-bit and 64-bit Goldilocks fields), and Hardened Armored Poseidon.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{2.45cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X @{}}
+\toprule
+\textbf{Dimension} & \textbf{Poseidon (v1)}~\cite{poseidon1} & \textbf{Poseidon2}~\cite{poseidon2} (Plonky3) & \textbf{Hardened Armored Poseidon} \\
+\midrule
+Prime field \& S-box & Prime $\Fp$ (BN254/BLS12 or 64-bit); $\alpha \in \{3,5,7\}$ & 31-bit (BabyBear/KoalaBear, $\alpha=3$) or Goldilocks ($\alpha=7$) & Goldilocks $p=2^{64}-2^{32}+1$; $\alpha=7$ ($\gcd(7,p-1)=1$, bijective) \\
+State $(t, r, c, d)$ & Typical $t \in \{3..12\}$, $c$ for 128-bit classical ($c=4$ on 64-bit) & 31-bit: $(24,16,8,8)$; GL64: $(12,8,4,4)$ ($85.3$-bit PQ BHT) & $(12, 6, 6, 6)$: 384-bit capacity, \textbf{192-bit classical / 128-bit PQ} \\
+Rounds $(R_F, R_P)$ & Typically $R_F=8$, $R_P \in [22, 60]$ (field-dependent) & 31-bit: $(8, 23)$; GL64 $t=12$: $(8, 22)$ & \textbf{$R_F = 12$ (6+6), $R_P = 56$} (68 total; $2.55\times$ interp.\ floor) \\
+Initial linear layer & None (round~0 starts directly with AddRC + S-box) & Present ($M_E$ before round~0) to stop 1-round skip & \textbf{Mandatory $M_E$ before round~0} (full diffusion before first S-box) \\
+External matrix $M_E$ & Full Cauchy MDS ($t\times t$); dense $O(t^2)$ native cost & Sparse tensor $P_{t/4}\otimes M_4$ (not MDS for $t \ge 8$; branch $< t+1$) & \textbf{Exact 12$\times$12 MDS} $\mathrm{diag}(3..14)\cdot C$; $\mathcal{B}=13$, zero cyclic rows \\
+GRS irreducibility & Checked for weak Cauchy instances; some vulnerable trails & $P_{t/4}\otimes M_4$ has $(X,-X,0)$ antisymmetric eigenvectors & \textbf{$\chi_{M_E^i}(Z)$ and $\chi_{M_I^i}(Z)$ irreducible} for all $1 \le i \le 48$ \\
+Internal matrix $M_I$ & Same full Cauchy MDS $M$ as full rounds (slow in native) & Fast $\mathrm{diag}(v)+\mathbf{1}\mathbf{1}^T$; B.6 checks often omitted & Fast NUMS $\mathrm{diag}(1..11,21)+\mathbf{1}\mathbf{1}^T$ (\textbf{0 opp.\ pairs, verified B.6}) \\
+Round constants & Grain LFSR parameterized by $(p,t,R_F,R_P)$ only (unbound) & Grain LFSR / heuristic constants; not committed to $M_E, M_I$ & \textbf{SHAKE256 rejection sampling bound to $(p,t,\alpha,R_F,R_P,M_E,M_I)$} \\
+Sponge padding & Domain tag in capacity; implementations vary (\code{CVE-2026-32129}) & \code{PaddingFreeSponge} (\code{GHSA-3g92-f9ch-qjcm}; fixed in 0.6) & \textbf{SAFE capacity-6 IV} + mandatory injective $10^*$ (modes 1--3) \\
+Merkle compression & Capacity-preserving sponge or $2\to 1$ truncation ($E_c \ge 0$) & \code{TruncatedPermutation} ($E_c = t - d > 0$; $E_c=8$ or $4$) & \textbf{2-perm capacity-6 sponge} (\code{ArmoredPoseidonCompress}, \textbf{$E_c = 0$}) \\
+Fiat--Shamir duplex & Ad-hoc sponge/duplex; no standardized absorb count & \code{DuplexChallenger} over unarmored perm; trailing-zero risk & \textbf{SAFE-IV Overwrite Duplex} (\code{MODE\_DUPLEX\_FS=4}, pre-perm.\ IV, $s_6 \mathrel{+}= n$) \\
+AIR layout \& degree & High cost per partial round (dense $M$); $\deg = \alpha$ & 1 row/perm, $\approx 150$--$200$ cols (GL64), $\deg 3$--$7$ & 3 layouts: \code{perm\_air} (412 cols, $\deg 3$), \code{perm2\_air} (212), \code{round\_air} (30) \\
+Formal verification & Paper proofs; limited machine-checked bounds & No kernel-checked matrix/padding/AIR proofs in upstream & \textbf{49 Lean~4.16 theorems} in \code{ArmoredPoseidon.lean} (+42 in Spend/Rec.; 91 total) \\
+2026 attacks (V1--V8) & Exposed to V2--V6 (if low $R_F/R_P$ or unbound RC), V7--V8 & \textbf{Fails V1--V8} (31-bit \& GL64 baselines fail \code{SecurityReport}) & \textbf{Passes all V1--V8} (automated red-team + empirical degree/Macaulay) \\
+\bottomrule
+\end{tabularx}
+\caption{Side-by-side structural and security comparison of Poseidon (v1), Poseidon2 (Plonky3 baselines), and Hardened Armored Poseidon.}
+\label{tab:poseidon-diff}
+\end{table}
+
+\subsection{Related Work on Arithmetization-Oriented (AO) Hash Families}
+\label{sec:related-ao}
+
+Beyond the Poseidon family, several arithmetization-oriented (AO) permutations target prime fields and STARK proving systems: \textbf{Rescue-Prime}~\cite{rescue-prime20} (alternating $x^\alpha$ and $x^{1/\alpha}$ full rounds), \textbf{Griffin}~\cite{griffin23} and \textbf{Anemoi}~\cite{anemoi23} (Horst/Flystel constructions mixing power maps with low-degree nonlinear feedback), and lookup-based Goldilocks hashes such as \textbf{Reinforced Concrete}~\cite{reinforced-concrete22}, \textbf{Tip5}~\cite{tip5-23}, and \textbf{Monolith}~\cite{monolith23} (using split-and-lookup byte/limb S-boxes to break algebraic structure and achieve sub-microsecond native speed).
+
+Table~\ref{tab:ao-related} contrasts these families over Goldilocks ($p = 2^{64}-2^{32}+1$) against Mozaga's architectural constraints. Lookup-based designs like Tip5 and Monolith offer faster native hashing and naturally resist pure algebraic attacks via non-algebraic lookup bricks, but require in-circuit lookup arguments (e.g., LogUp / grand-product permutation columns) inside every AIR that invokes the hash. Because Mozaga v2 targets a minimal, formally exportable degree-3 Plonky3 AIR (\code{SpendAirExported.lean}) with zero lookup-argument auxiliary phases and strict Johnson-bound FRI soundness without extra permutation-argument soundness losses, a pure power-map permutation with conservative round margins remains cleaner to verify end-to-end. Compared to Rescue-Prime (which requires $2\times$ full-round S-boxes and high-degree inverse-map evaluation natively), Armored Poseidon retains partial-round efficiency while closing every 2026 Poseidon1/2 exploit; we note Monolith and Tip5 as compelling future candidates if Mozaga later adopts a formally verified LogUp subsystem.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{2.35cm} >{\raggedright\arraybackslash}p{2.55cm} >{\raggedright\arraybackslash}p{2.35cm} >{\raggedright\arraybackslash}X @{}}
+\toprule
+\textbf{AO Hash Family} & \textbf{Nonlinear Layer} & \textbf{AIR Mechanism} & \textbf{Trade-Off vs Armored Poseidon over Goldilocks} \\
+\midrule
+\textbf{Rescue-Prime}~\cite{rescue-prime20} & Full-round $x^\alpha$ \& $x^{1/\alpha}$ & Pure polynomial ($\deg \alpha$) & High native cost ($x^{1/\alpha}$ exponentiation every step); more full-round AIR columns per hash. \\
+\textbf{Anemoi / Griffin}~\cite{anemoi23,griffin23} & Flystel / Horst ($x^{1/\alpha}$ + quad.) & Pure polynomial ($\deg 3$--$5$) & Younger cryptanalytic history; non-uniform nonlinear structure complicates generic partial-SPN proofs. \\
+\textbf{Reinforced Concrete}~\cite{reinforced-concrete22} & Bars (decomp.\ + S-box lookup) & Plookup / LogUp required & Designed primarily for 255-bit SNARKs; requires lookup tables and decomposition constraints in AIR. \\
+\textbf{Tip5}~\cite{tip5-23} & Split-and-lookup (8-bit table) + $x^7$ & LogUp lookup + poly & Very fast native Goldilocks hashing; requires LogUp permutation trace \& lookup soundness in every AIR. \\
+\textbf{Monolith}~\cite{monolith23} & Lookup Bars + concrete bricks & LogUp lookup + poly & Sub-$\mu$s native Goldilocks speed, strong algebraic resistance; requires lookup-argument verifier in AIR. \\
+\textbf{Armored Poseidon} & Partial-SPN $x^7$, exact MDS $M_E$ & Pure deg-3 poly (no lookups) & Simple, zero-lookup AIR easily exported to Lean~4; higher native cost ($\approx 3.0\,\mu$s/perm) due to $R_P=56$. \\
+\bottomrule
+\end{tabularx}
+\caption{Positioning Armored Poseidon within the arithmetization-oriented (AO) hash landscape over Goldilocks.}
+\label{tab:ao-related}
+\end{table}
+
+\section{Cryptanalysis Against 2026 Vulnerabilities (V1--V8) and QROM Analysis}
+\label{sec:vulns}
+
+Every 2026 attack class is encoded both analytically in \code{armored-poseidon/src/security.rs} (\code{evaluate\_params}) and empirically in the 13-test red-team suite \code{armored-poseidon/tests/vulnerabilities\_2026.rs}, which first reproduces each exploit on the unarmored baseline and then verifies immunity on Armored Poseidon. Crucially, to maintain scientific precision, we explicitly separate vulnerabilities that are \textbf{Structurally Eliminated (Proven)} from algebraic attacks that are \textbf{Heuristically Bounded (Awaiting External Cryptanalysis)}.
+
+\subsection{Structurally Eliminated Vulnerabilities (V1, V3 Coupling, V7, V8)}
+
+\textbf{V1: Skipping Class (Merz \& Rodr\'iguez Garc\'ia, ePrint 2026/306~\cite{eprint2026-306}) --- \emph{Structurally Eliminated}.}
+Poseidon2 instantiates its external linear layer for width $t = 4k$ ($k \ge 2$) as $M_E^{\mathrm{P2}} = P_k \otimes M_4$, where $P_k = I_k + \mathbf{1}_k \mathbf{1}_k^T$. Because $P_k$ maps any antisymmetric block vector $(X, -X, 0, \dots, 0)$ to itself and odd S-boxes preserve $(-x)^\alpha = -x^\alpha$ and $0^\alpha = 0$, the subspace $\mathcal{V}_{\mathrm{skip}} = \{(X, -X, 0)\}$ propagates through full rounds intact. Armored Poseidon replaces $P_3\otimes M_4$ with exact $12\times 12$ MDS $M_E = \mathrm{diag}(3,\dots,14)\cdot C$ ($\mathcal{B}(M_E) = 13$, $c = d = 6 \ge t/4$). Lean~4.16.0 proves full column rank~4 (\code{skipping\_class\_kernel\_trivial\_placement\_0/1/2} and \code{left\_inv4\_implies\_trivial\_kernel}), establishing $\mathcal{V}_{\mathrm{skip}}^{(j)} \cap M_E^{-1}(\mathcal{V}_{\mathrm{skip}}^{(j)}) = \{0\}$ across all three block placements ($[X,-X,0]$, $[X,0,-X]$, $[0,X,-X]$)---strictly stronger than basis non-membership---while empirical degree-growth experiments (\S\ref{sec:empirical}) confirm full degree $49$ across all 12 lanes.
+
+\textbf{V3: Slipway Finite Subspace Trails \& Matrix--Constant Coupling (Vitto, ePrint 2026/1579~\cite{eprint2026-1579}) --- \emph{Coupling Eliminated; Invariants Proven up to $4t=48$}.}
+Vitto showed that linear layers with invariant subspaces or adaptively coupled round constants ($M\cdot\varepsilon = -c$) allow attackers to access finite subspace trails bypassing partial S-boxes. Following Vitto~\S6.3, Armored Poseidon fixes NUMS matrices $M_E, M_I$ first, proves both $\chi_{M_E^i}(Z)$ and $\chi_{M_I^i}(Z)$ irreducible of degree 12 for all $1 \le i \le 4t = 48$ (no non-trivial invariant subspaces of period $\le 48$), and derives all 200 round constants by committing both matrices into SHAKE256 (\code{RC-V2}). Adaptive coupling reduces to a SHAKE256 fixed point; \code{test\_v3\_slipway\_*} verifies that a 1-bit flip in $M_E$ or $M_I$ randomizes 100\% of round constants.
+
+\textbf{V7 \& V8: Trailing-Zero Sponge Collisions (\code{CVE-2026-32129} \& \code{GHSA-3g92-f9ch-qjcm}) and Duplex Ambiguity --- \emph{Structurally Eliminated}.}
+Two distinct 2026 advisories demonstrated practical trailing-zero sponge collisions: \code{CVE-2026-32129} (\code{GHSA-g2p6-hh5v-7hfm}, CVSS 8.7 HIGH, March 12, 2026~\cite{cve-2026-32129}) in \code{soroban-poseidon < 25.0.1}, where implicit zero-padding allowed $\mathrm{hash}([x]) = \mathrm{hash}([x,0])$, and \code{GHSA-3g92-f9ch-qjcm} (April 16, 2026, Wagner--Khovratovich--Mennink~\cite{ghsa-3g92}) in Plonky3 \code{p3-symmetric}'s \code{PaddingFreeSponge <= 0.5.2} (later patched with \code{Pad10Sponge} in Plonky3 $\ge 0.6$). The same ambiguity affects naive duplex Fiat--Shamir challengers. Armored Poseidon proves injectivity across \emph{all four} sponge modes in kernel-verified Lean~4.16.0: \code{fixed\_fields\_encoding\_injective\_mod\_p} (mode~1, exact Goldilocks $\bmod\,p$ capacity lane~9 length binding for $\mathrm{len}<p$), \code{pad10star\_injective} (mode~2, mandatory $10^*$ sentinel), end-to-end byte-slice \code{bytes\_slice\_encoding\_injective\_mod\_p} and \code{bytes\_mode\_separates\_trailing\_zero} (mode~3, 7-byte little-endian 56-bit packing + exact $\bmod\,p$ byte-length binding + $10^*$, formally ruling out \code{[0x42]} colliding with \code{[0x42, 0x00]}), \code{duplex\_absorb\_injective} (mode~4 single-chunk absorb count $s_6 \leftarrow s_6 + n$), plus pairwise disjointness of all 23 protocol tags (18 sponge \code{DomainTag}s + 5 8-byte \code{TranscriptDomain}s via \code{all\_23\_protocol\_tags\_pairwise\_distinct}) and all 4 modes.
+
+\subsection{Heuristically Bounded Algebraic Attacks (V2, V4, V5, V6)}
+
+\textbf{V2: Top Gun Degree Annihilation (Sanso \& Vitto, ePrint 2026/1254~\cite{eprint2026-1254}).}
+Low-degree S-boxes ($\alpha=3$) with $R_F/2 \in \{3,4\}$ allow input relations that cancel leading monomials before entering partial rounds ($3^4 = 81$). Armored Poseidon enforces $\alpha = 7$, mandatory pre-round $M_E$, and $R_F/2 = 6$, pushing prefix degree to $7^6 = 117{,}649$ ($2^{16.84}$, vs $2^{6.34}$ on 31-bit Poseidon2 and $2^{11.23}$ on GL64 Poseidon2).
+
+\textbf{V4: Smart Subspace Restriction --- GSR and Bidirectional Collapsing (Bhati, Tariq, \& Ashur, ePrint 2026/1692~\cite{eprint2026-1692}).}
+SSR combines Generalized Subspace Restriction with $(k+1)$-wise and bidirectional collapsing to absorb up to 3 full rounds and $t - 2k$ partial rounds in a CICO-$k$ attack. On Poseidon2-GL64 ($R_F=8, R_P=22$), worst-case CICO-1 leaves $(5, 12)$ residual rounds ($\approx 53.7$ formal bits); on Poseidon2-31b ($t=24, R_F=8, R_P=23$), it leaves $(5, 1)$ rounds ($\mathbf{14.5}$ bits). Raising Armored Poseidon to $R_F = 12, R_P = 56$ leaves $(R_F^{\mathrm{eff}}, R_P^{\mathrm{eff}}) = (9, 46)$ residual rounds---55 full-degree steps ($7^{55} > 2^{154}$, proven in Lean~4)---yielding a formal univariate Graeffe/FFT algebraic degree floor (exponent $1.0$) of $\log_2(7^{55}) + \log_2(64) = \mathbf{160.40}$ formal bits ($+32.4$ bits above 128).
+
+\textbf{V5: Nonlinear Subspace Trails (Li, Liu, \& Wang, ePrint 2026/1792~\cite{eprint2026-1792}).}
+Nonlinear subspace trails double the number of bypassed partial rounds from $E_c$ to $2E_c$, slashing truncated-compression Poseidon2 to $41.2$ bits (31-bit, $E_c=8$) or $112.3$ bits (GL64, $E_c=4$). Armored Poseidon enforces $E_c = 12 - (6+6) = 0$ (zero bypassed rounds in sponge and Merkle compression) and passes all Appendix~B.6 nonsingularity checks on $M_I$. Even in an artificial CICO-1 game ($c=d=1 \Rightarrow E_c = 10$), conservatively granting the attacker a full $R_F/2 = 6$ initial prefix skip alongside $2E_c = 20$ partial skips leaves $R_F/2 = 6$ terminal full rounds, $R_P - 2E_c = 36$ partial rounds, and $E_c = 10$ degree-$\alpha$ nonlinear subspace constraints---giving formal B\'ezout ideal degree $\alpha^{R_F/2 + R_P - E_c} = 7^{52}$; note that V4's $t{-}2$ GSR partial skips and V5's $2E_c$ nonlinear-subspace skips consume the same $t{-}2$ free input lanes and therefore cannot be stacked additively. We report \emph{both} the formal exponent-$1.0$ univariate degree floor ($\log_2(7^{52}) + \log_2(64) = \mathbf{151.98}$ formal bits, $+24.0$ bits above 128) and multivariate Gr\"obner ($\omega=2.0$: $\mathbf{291.96}$ bits).
+
+\textbf{V6: Algebraic FreeLunch, FGLM, Resultant CICO, and Auxiliary-Variable F4/F5 (ePrint 2023/537~\cite{bariant23}; ePrint 2026/150~\cite{eprint2026-150}; Ethproofs Call \#8~\cite{koschatko26}).}
+Bariant et al.'s \emph{Algebraic FreeLunch}~\cite{bariant23} proved a decisive fact for partial-SPN ciphers: under an appropriate weighted-DRL monomial ordering, the triangular partial-round polynomial system is \emph{already a Gr\"obner basis} (or nearly free to compute), shifting the true algebraic attack bottleneck away from F4/F5 entirely and onto \textbf{change-of-ordering (FGLM / sparse Wiedemann)} and \textbf{univariate polynomial root-finding / resultant elimination}~\cite{eprint2026-150,koschatko26}. Consequently, we evaluate \emph{both}: (i)~the FreeLunch post-Gr\"obner bottlenecks---FGLM ($n\cdot D_I^\omega$ at $\omega=2.0$: $\mathbf{374.2}$ bits sponge, ideal-degree proxy $\mathbf{314.6}$ bits CICO-1) alongside formal exponent-$1.0$ univariate degree floors in V4/V5 ($\mathbf{160.4}$ formal bits GSR+collapsing, $\mathbf{152.0}$ formal bits NL-subspace CICO-1) and USENIX'21 formal interpolation ($\mathbf{188.1}$ formal bits, $R_P=56$ vs floor $22$); and (ii)~for reference only, dense non-weighted auxiliary-variable Macaulay bounds minimized over round groupings $b \ge 1$ ($\mathbf{368.6}$ bits sponge, $\mathbf{317.9}$ bits CICO-1; whereas Poseidon2-GL64 drops to $102.5$ bits and Poseidon2-31b to $21.1$ bits).
+
+\textbf{Formal algebraic degree vs $\Fp$ saturation (CICO-1 proxy vs CICO-6 target).}
+Over Goldilocks ($p \approx 2^{64}$), Fermat's Little Theorem ($x^p \equiv x$) caps every literal univariate map $\Fp \to \Fp$ at degree $p - 1 < 2^{64}$, and literal univariate CICO-1 admits trivial $O(p) \approx 2^{64}$ brute force. Accordingly, the $152.0$--$188.1$-bit univariate numbers in Table~\ref{tab:security-report} must be interpreted strictly as \textbf{formal (unreduced / extension-field) algebraic degree lower bounds} ($\log_2 D_{\mathrm{formal}}$) measuring structural round-margin growth---not literal $\Fp$ CICO-1 brute-force complexities. The actual sponge security target of Armored Poseidon is \textbf{CICO-6} ($c = d = 6$, brute force $2^{384}$ classical / $2^{192}$ Grover), where multivariate polynomial degree grows far past $p - 1$ without univariate Fermat collapse.
+
+\textbf{Classical Differential, Linear, and Zero-Sum Bounds.}
+Beyond algebraic cryptanalysis, Armored Poseidon clears standard symmetric-key distinguishers by wide margins. Because $M_E$ is exact $12\times 12$ MDS ($\mathcal{B}(M_E) = 13$), every consecutive pair of full rounds guarantees at least $13$ active S-boxes, yielding $\ge 6\times 13 = 78$ active S-boxes across the $R_F = 12$ full rounds alone (ignoring all 56 partial rounds). Over $\Fp$, the power map $x \mapsto x^7$ has maximum differential probability $\mathrm{DP}_{\max} \le (\alpha - 1)/p = 6/p \approx 2^{-61.4}$ and squared linear correlation $\mathrm{LP}_{\max} \le (\alpha - 1)^2/p = 36/p \approx 2^{-58.8}$, bounding differential and linear trail probabilities far below $2^{-4{,}000}$. Similarly, algebraic degree grows by $\alpha = 7$ per round forward ($\lceil\log_7(p-1)\rceil = 23$ rounds to reach maximum degree $p - 1$) and by $\alpha^{-1} \bmod (p-1)$ backward, leaving no practical zero-sum or rebound partition across the 68-round permutation.
+
+\subsection{Three-Tier Soundness: Classical Johnson, QROM CMS19/DFMS19, and BHT Ceiling}
+\label{sec:qrom}
+
+A peer-review-grade post-quantum STARK cannot conflate classical interactive soundness, QROM Fiat--Shamir security, and quantum Merkle binding into a single bit count. Both \code{mozaga-zk/src/security.rs} (\code{SoundnessProfile}) and \code{mozaga-zk-recursion/src/config.rs} (\code{RecursiveSoundnessProfile}) explicitly expose three distinct quantities:
+\begin{enumerate}
+  \item \textbf{Classical proven Johnson-bound soundness (zero query PoW grinding)}: Hardened Mozaga v2 sets \code{QUERY\_POW\_BITS = 0} (Spend STARK: $52$ queries at blowup $2^5 \Rightarrow \mathbf{129}$ classical proven Johnson list-decoding bits, $49$ unique-decoding bits across all 8 shapes) and \code{REC\_QUERY\_POW\_BITS = 0} (\code{BlockStateAir}: $80$ queries at blowup $2^4 \Rightarrow \mathbf{159}$ classical proven Johnson bits, $143$ bits classical union-bound across $2^{16}$ blocks). We also report a diagnostic \code{grinding\_adjusted\_bits} $= \mathrm{base} + w/2$ ($129$ vs $120$ for $16$-bit PoW and $116$ for $24$-bit PoW). Crucially, \code{base + w/2} is \emph{not} a standalone QROM theorem (under formal CMS19, Grover accelerates the entire query phase to $(\mathrm{base}+w)/2$); rather, it captures \textbf{concrete oracle-cost asymmetry}: grinding the final query seed costs a single hash evaluation per Grover iteration, whereas re-rolling an IOP commitment requires a full FFT and Merkle tree, making query-phase PoW strictly weaker per concrete quantum gate/depth (Zalka parallel Grover) than additional FRI queries.
+  \item \textbf{QROM Fiat--Shamir query bound (CMS19~\cite{chiesa19} / DFMS19~\cite{don19})}: In the Quantum Random Oracle Model, known generic reductions for compiling a round-by-round (RBR) sound IOP via Fiat--Shamir incur a quadratic query-loss bound of the form $O(Q^2 \varepsilon_{\mathrm{rbr}})$ (with an implicit polynomial prefactor in the number of IOP rounds and domain parameters inside the big-$O$), implying a leading-order provable query floor of $\frac{1}{2}\log_2(1/\varepsilon_{\mathrm{rbr}})$: \textbf{$64.5$ bits} for \code{SpendAir} and \textbf{$79.5$ bits} for \code{BlockStateAir} (vs $64.0$ bits on $128$-bit grinding schedules). This matches the prevailing NIST Level-1 / ethSTARK convention (where conjectured post-quantum soundness tracks $\varepsilon_{\mathrm{rbr}}$ over $\F_{p^5}$ challenges while avoiding grinding); attaining a strict $Q = 2^{128}$ CMS19-provable QROM query bound would require $\varepsilon_{\mathrm{rbr}} \le 2^{-256}$ ($\approx 2\times$ FRI queries and proof size), which we deliberately flag as an explicit parameter trade-off rather than disguising classical proven bits as QROM-proven bits.
+  \item \textbf{Quantum Merkle collision \& sponge indifferentiability ceiling (BHT~\cite{bht98,czajkowski19})}: Under the Brassard--H\o yer--Tapp (BHT)~\cite{bht98} quantum collision bound and the one-way / random-function quantum sponge indifferentiability bound $O(q^3/2^c)$ of Czajkowski et al.~\cite{czajkowski19} (noting that full \emph{two-sided} quantum permutation indifferentiability with $\Pi^{-1}$ oracle access is subtler and carries stricter query exponents in the subsequent QROM literature), a capacity-$c$ digest of $384$ bits ($c = d = 6$ Goldilocks elements) caps single-target quantum Merkle binding at \textbf{exactly $128.0$ bits}---capping \code{BlockStateAir}'s post-quantum Merkle binding at $128$ bits (not $159$). Multi-target quantum collisions across $T$ distinct Merkle roots/nodes lose $\frac{1}{3}\log_2 T$ bits: \textbf{$122.7$ bits} across $2^{16}$ blocks ($\approx 45$ days), \textbf{$120.6$ bits} across 10 years ($\approx 2^{22.3}$ blocks), and \textbf{$118.0$ bits} across $2^{30}$ historical Merkle nodes (checked in \code{RecursiveVerifier.lean}). Widening to $(t,r,c,d)=(16,8,8,6)$ ($512$-bit capacity $\Rightarrow 170.7$-bit single-target / $160.7$-bit $2^{30}$-node BHT) eliminates this ceiling at $\approx 33\%$ wider AIR cost and is preserved as the clean PoseidonV5 upgrade lever.
+\end{enumerate}
+
+\subsection{Quantitative Security Margin Summary}
+
+Table~\ref{tab:security-report} and Figure~\ref{fig:security-margins} present the exact outputs of \code{armored\_poseidon::security::evaluate\_params} comparing unarmored Poseidon2 baselines against Hardened Armored Poseidon.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabularx}{\textwidth}{@{}lrrrr>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Attack / Security Metric} & \textbf{Floor} & \textbf{P2-31b} & \textbf{P2-GL64} & \textbf{V4-v2} & \textbf{Assurance Class \& Defense} \\
+ & (bits) & {\footnotesize $t{=}24,\alpha{=}3$} & {\footnotesize $t{=}12,\alpha{=}7$} & {\footnotesize $R_F{=}12,R_P{=}56$} & \\
+\midrule
+Extra constraint budget $E_c$ & $0$ & $8$ & $4$ & $\mathbf{0}$ & \textbf{Proven}: $c{=}d{=}6$, 2-perm compress \\
+Classical collision ($c\log_2 p/2$) & $192.0$ & $124.0$ & $128.0$ & $\mathbf{192.0}$ & Generic ($384$-bit capacity/digest) \\
+Quantum BHT (1 / $2^{16}$ blk) & $128.0$ & $82.7/77.3$ & $85.3/80.0$ & $\mathbf{128.0/122.7}$ & Generic ($c{=}6$; 0b single-target margin) \\
+Interpolation (USENIX'21, formal) & $128.0$ & $47.5$ & $81.4$ & $\mathbf{188.1}$ & Heuristic (formal deg.; $R_P{=}56$ vs $22$) \\
+GSR+Collapsing CICO-1 (formal) & $128.0$ & $14.5$ & $53.7$ & $\mathbf{160.4}$ & Heuristic (formal deg., res.\ $(9,46)$) \\
+NL Subspace, CICO-1 (formal/multi) & $128.0$ & $46.2/82.4$ & $50.9/89.8$ & $\mathbf{152.0/292.0}$ & Heuristic (formal proxy / $\omega{=}2$) \\
+NL Subspace, Sponge (formal/multi) & $128/192$ & $25.6/41.2$ & $62.1/112.3$ & $\mathbf{191.3/370.6}$ & Heuristic ($E_c{=}0$ + B.6 $M_I$) \\
+FGLM FreeLunch CICO-1 / Spg & $128/192$ & $21.6/95.9$ & $99.5/160.2$ & $\mathbf{314.6/374.2}$ & Heuristic ($\omega{=}2$, ideal-deg.\ proxy) \\
+Aux-Var F4/F5 CICO-1 / Spg & $128/192$ & $21.1/97.3$ & $102.5/155.2$ & $\mathbf{317.9/368.6}$ & Heuristic ($\omega{=}2$, dense-system ref.) \\
+Top Gun Prefix $\log_2(\alpha^{R_F/2})$ & $\ge 16$ & $6.3$ & $11.2$ & $\mathbf{16.8}$ & Heuristic ($\alpha{=}7, R_F/2{=}6$, init $M_E$) \\
+Skipping Class eliminated (V1) & Yes & No & No & \textbf{Yes} & \textbf{Proven}: rank-4 kernel triviality \\
+Slipway GRS + RC binding (V3) & Yes & No & No & \textbf{Yes} & \textbf{Proven}: GRS $1..48$ + SHAKE256 \\
+\code{CVE-2026-32129}/\code{GHSA-3g92} & Yes & No & No & \textbf{Yes} & \textbf{Proven}: Lean~4.16 modes 1--4 \\
+\midrule
+\code{passes\_all\_2026\_bounds} & \textbf{true} & \code{false} & \code{false} & \textbf{\code{true}} & 13/13 red-team tests pass \\
+\bottomrule
+\end{tabularx}
+\caption{Executable 2026 security evaluation (\code{armored-poseidon/src/security.rs}) comparing Poseidon2-31b ($t{=}24,c{=}8,d{=}8,\alpha{=}3,R_F{=}8,R_P{=}23$), Poseidon2-GL64 ($t{=}12,c{=}4,d{=}4,\alpha{=}7,R_F{=}8,R_P{=}22$), and Hardened Armored Poseidon ($t{=}12,c{=}6,d{=}6,\alpha{=}7,R_F{=}12,R_P{=}56$)~\markS{}.}
+\label{tab:security-report}
+\end{table}
+
+\input{armored-poseidon-figures/security-margins}
+
+\section{Empirical Round-Reduced Cryptanalysis and Compression Trade-Off}
+\label{sec:empirical}
+
+Analytical security models for AO hashes are only trustworthy if the concrete matrices and round constants behave semi-regularly without unexpected degree drops or rank deficiencies. We built a deterministic finite-field cryptanalysis and microbenchmark harness (\code{armored-poseidon/examples/cryptanalysis\_bench.rs}, archived in \code{docs/whitepaper/results/armored-poseidon-v2/cryptanalysis-bench.txt}) executing three experiments over Goldilocks $\Fp$:
+
+\textbf{Experiment 1: Exact univariate degree growth.} Evaluating round-reduced Armored Poseidon along a 1-dimensional CICO input line via exact finite differences over $\Fp$ across 14 round configurations from $(R_{F0}, R_P, R_{F1}) = (0,1,0)$ (expected degree $7$) through $(0,4,0)$, $(1,3,0)$, $(2,2,0)$, $(1,2,1)$, and $(2,1,1)$ (expected degree $7^4 = 2{,}401$): \textbf{all 12/12 output lanes hit exact full theoretical degree in every configuration with zero cancellations}. On the Skipping Class antisymmetric line $[t,-t,0]$ over $(2,0,0)$, baseline $P_3\otimes M_4$ collapses to degree $0$ on the zero block, whereas Armored Poseidon hits exact degree $49$ across all 12 lanes.
+
+\textbf{Experiment 2a: Full-round overdetermined ($m=3 > n=2$) Macaulay rank vs symmetric-constant negative control.} A square $2\times 2$ regular sequence satisfies $D_{\mathrm{reg}} = 2d - 1$ automatically by B\'ezout's theorem, so testing semi-regularity meaningfully requires an \emph{overdetermined} system ($m > n$). We extract three degree-7 output polynomials ($m=3$) in two variables ($n=2$, lanes~0--1 of a 1-round full Armored Poseidon permutation with planted unique root $(x^*, y^*)=(7,13)$) and compare exact Gaussian Macaulay ranks over $\Fp$ for $d = 7,\dots,18$ against both the overdetermined semi-regular Hilbert series $H(z) = (1-z^7)^3/(1-z)^2$ and a \textbf{negative control} constructed identically over Poseidon2's $P_3\otimes M_4$ Skipping-Class slice $[x, y, 0, 0, -x, -y, 0,\dots,0]$ with nonzero antisymmetric block constants $(\mathrm{rc}[0..4], -\mathrm{rc}[0..4], 0)$. Armored Poseidon matches the semi-regular quotient dimension identically through $d=13$ ($\dim(R_{\le d}/I_{\le d}) = 33, 36, 37, 36, 33, 28, 21$), exhibits its first quotient drop at exact $D_{\mathrm{reg}} = 10$ ($37 \to 36$, full row rank $30/30$), shows the exact $3$ Koszul syzygies at $d=14$ (rank $105/108$), and isolates the unique planted root ($\dim = 1$, rank $189/190$) at $d=18$. By contrast, the $P_3\otimes M_4$ negative control suffers catastrophic rank collapse at every degree (rank $1$ vs $3$ at $d=7$, $10$ vs $30$ at $d=10$, and $78$ vs $189$ at $d=18$).
+
+\textbf{Experiment 2b: Partial-round $M_I$-exercising overdetermined ($m=4 > n=3$) Bariant Macaulay test \& coupled B.6 control.} To test the partial-SPN internal linear layer $M_I$ directly between consecutive S-boxes, we build an exact overdetermined Bariant auxiliary-variable system for $(R_{F0}, R_P, R_{F1}) = (0, 2, 1)$ in $n = 3$ variables $(x, z_1, z_2)$ ($z_1, z_2$ capturing the two partial S-boxes separated by two $M_I$ applications, followed by terminal full round $M_E$, yielding $m = 4$ degree-7 equations with planted unique root $x^* = 7$). Under Bariant's weighted-DRL ordering ($w(x)=1, w(z_1)=7, w(z_2)=49$), Armored Poseidon maintains full coupling ($z_1^7$ nonzero in $f_1$, weighted degrees $[7,49,343,343]$). In unweighted Macaulay matrices over Goldilocks $\Fp$, Armored Poseidon matches the overdetermined semi-regular Hilbert series $H(z) = (1-z^7)^4/(1-z)^3$ identically at every degree $d = 7,\dots,13$ ($\dim(R_{\le d}/I_{\le d}) = 116, 149, 180, 206, 224, 231, 224$), hits exact $D_{\mathrm{reg}} = 13$ (first drop $231 \to 224$), exhibits \textbf{zero homogeneous degree falls} for $d < 13$ (top-degree homogeneous Macaulay rank $4/4, 12/12, 24/24, 40/40, 60/60, 84/84$), spans all $\binom{15}{2} = 105$ degree-13 monomials at $D_{\mathrm{reg}} = 13$, and exhibits the exact $\binom{4}{2} = 6$ Koszul syzygies at $d = 14$ (rank $474/480$). By contrast, \emph{both} a \textbf{coupled, invertible Appendix~B.6-failing control} ($M_I^{\mathrm{B6\text{-}bad}} = \mathrm{diag}(v') + \mathbf{1}\mathbf{1}^T$ with $\det \neq 0$ and full rank-1 mixing intact, flipping only $v'_0 = -1 \Rightarrow M_{I,0,0} = 0$, failing \code{verify\_internal\_layer\_b6}) and an uncoupled diagonal control ($M_I^{\mathrm{diag}} = \mathrm{diag}(v)$) lose $z_1^7$ coupling in $f_1$ and suffer an immediate degree-$7 \to 6$ homogeneous degree fall at $d = 7$ (homogeneous rank $3/4$, persisting through $84/112$ at $d = 13$). We explicitly note the scope boundary: this pure-Rust harness validates unweighted semi-regularity and FreeLunch coupling on 1-input $(0,2,1)$ systems; multi-variable round-reduced CICO FGLM and resultant benchmarks beyond $(0,2,1)$ require external \code{msolve}/Magma solvers.
+
+\textbf{Experiment 2c: Internal matrix $M_I$ branch-number and opposite-pair audit.} Explicit finite-field verification confirms $\mathcal{B}(M_I) = 4$ (witness $\delta = e_1 - e_2$, $\mathrm{wt}_{\mathrm{in}} = 2, \mathrm{wt}_{\mathrm{out}} = 2$) and counts \textbf{$0$ opposite pairs} in $v = [1,\dots,11,21]$ (all 12 entries positive 5-bit integers, machine-checked by \code{M\_I\_zero\_opposite\_diag\_pairs}), while verifying that Armored Poseidon's Krylov span $\{\delta, M_I\delta, \dots, M_I^{11}\delta\}$ achieves full rank $12/12$---versus rank $1/12$ (an exact eigenvalue-2 eigenvector) on a coupled, invertible repeated-diagonal Appendix~B.6-failing control ($v'_2 = v'_1 = 2$, $\det \neq 0$)---and that $M_E\delta$ jumps to Hamming weight $11/12$ ($\mathcal{B}(M_E) = 13$). To facilitate independent third-party cryptanalysis and re-implementation, standalone JSON Known-Answer Test (KAT) vectors covering \code{RC-V2}, $\Pi_{\mathrm{AP}}$, all four sponge modes, and \code{ArmoredPoseidonCompress} are published in \code{docs/whitepaper/results/armored-poseidon-v2/kat-vectors.json} and pinned via \code{armored-poseidon/tests/lean\_sync.rs}.
+
+\textbf{Experiment 3: Raw throughput and Merkle compression trade-off (2-perm sponge vs 1-perm Davies--Meyer).} Table~\ref{tab:raw-throughput} reports single-core native throughput on Apple~M5 with branchless source-level \code{reduce\_goldilocks\_u128}. Profiling also uncovered a concrete engineering bug in our earlier packed implementation: on Apple Silicon \code{aarch64}, Plonky3's \code{PackedGoldilocks::WIDTH == 1} (no NEON vectorization for 64-bit Goldilocks), and \code{permute\_packed} previously fell back to a generic field-multiplication loop performing $\approx 300$ modular reductions per $M_E$ ($11{,}316.9$\,ns/perm); routing packed lanes through single-reduction branchless \code{u128} accumulation cut packed latency by \textbf{3.61$\times$} to $3{,}131.2$\,ns/perm with \code{\#![forbid(unsafe\_code)]}. Genuine multi-lane SIMD evaluation (\code{WIDTH = 4/8} on x86\_64 AVX2 / AVX-512, where Keccak also lacks ARMv8 hardware SHA-3 instructions) remains important future hardware benchmarking (\S\ref{sec:metrics}).
+
+Table~\ref{tab:raw-throughput} also quantifies an explicit design trade-off for 2-to-1 Merkle compression: replacing canonical 2-permutation capacity-6 sponge compression (\code{ArmoredPoseidonCompress}, $E_c = 0$, $6{,}217.5$\,ns) with a 1-permutation Davies--Meyer feed-forward compression $\Pi_{\mathrm{AP}}(L \| R) + (L \| R)$ truncated to $6$ words halves compression latency ($3{,}095.1$\,ns), but opens $E_c = t - d = 6$ extra degrees of freedom---exposing up to $2E_c = 12$ partial rounds to nonlinear subspace trails~\cite{eprint2026-1792} and weakening sponge indifferentiability. Mozaga deliberately pays the $2\times$ compression latency premium to keep $E_c = 0$ invariant everywhere.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.8pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Primitive / Compression Mode (Apple M5, 1 core)~\markM{}} & \textbf{Rounds} & $\mathbf{E_c}$ & \textbf{Latency (ns)} & \textbf{Throughput (ops/s)} \\
+\midrule
+Armored Poseidon permutation (scalar branchless \code{u128}) & 68 (12+56) & 0 & $3{,}138.6$ & $318{,}613$ \\
+Armored Poseidon permutation (\code{PackedGoldilocks}, \code{W=1}) & 68 (12+56) & 0 & $3{,}131.2$ & $319{,}367$ \\
+Poseidon2 baseline ($P_3\otimes M_4$, scalar, unarmored) & 30 (8+22) & 4 & $1{,}540.6$ & $649{,}110$ \\
+V4 2-perm capacity-6 Merkle compress (\textbf{canonical}) & 136 ($2\times 68$) & \textbf{0} & $6{,}217.5$ & $160{,}836$ \\
+V4 1-perm Davies--Meyer compress (\textbf{rejected}) & 68 ($1\times 68$) & 6 & $3{,}095.1$ & $323{,}093$ \\
+SHA3-384 (Keccak-$f[1600]$, $96\text{\,B}\to 48\text{\,B}$, HW SHA-3) & 24 & --- & $279.0$ & $3{,}584{,}497$ \\
+\bottomrule
+\end{tabular}
+\caption{Native single-core permutation and 2-to-1 Merkle compression throughput on Apple~M5 with branchless source-level \code{reduce\_goldilocks\_u128} and zero-opposite-pair NUMS $M_I$ (\code{cryptanalysis-bench.txt}). Armored Poseidon is $2.04\times$ slower per permutation than unarmored 30-round Poseidon2 and $22.3\times$ slower per 2-to-1 compression than hardware-accelerated SHA3-384 on ARMv8.}
+\label{tab:raw-throughput}
+\end{table}
+
+\section{Arithmetization (AIR) and Machine-Checked Lean~4 Formalization}
+\label{sec:air-formal}
+
+\subsection{Three Degree-Bounded AIR Layouts}
+
+Because $x^7$ has algebraic degree 7, naive AIR evaluation would force an $8\times$ quotient blowup. Armored Poseidon decomposes every S-box into two degree-3 constraints using one auxiliary column $y$ per S-box (\code{armored-poseidon/src/air.rs}):
+\[
+  y = x^3, \qquad z = y^2 \cdot x \quad\Longleftrightarrow\quad z = x^7 \quad (\text{max degree } 3).
+\]
+Both soundness and completeness of this decomposition over $\Fp$ are machine-checked in Lean~4 (\code{sbox7\_deg3\_air\_sound}, \code{sbox7\_deg3\_air\_complete}). Three AIR geometries serve distinct circuit budgets:
+\begin{itemize}
+  \item \textbf{\code{perm\_air} (1 row/permutation, 412 columns, max degree 3)}: allocates 12 input columns, $6\times 24 = 144$ columns for the 6 initial full rounds, $56\times 2 = 112$ columns for the 56 partial rounds (only $y_0$ and $s_{0,\text{post}}$; lanes $1..11$ remain implicit degree-1 linear combinations), and $6\times 24 = 144$ columns for the 6 terminal full rounds. Used inside \code{SpendAir} ($412 + 109 = 521$ columns) and \code{BlockStateAir} ($412 + 397 = 809$ columns), keeping Spend traces at 128--512 rows.
+  \item \textbf{\code{perm2\_air} (2 rows/permutation, 212 columns, max degree 4)}: splits the 68 rounds across two consecutive rows (Half~0: initial $M_E$, 6 full, partial $0..27$; Half~1: partial $28..55$, 6 terminal), halving commitment width for narrow verifiers.
+  \item \textbf{\code{round\_air} (68 rows/permutation, 30 columns + 16 periodic selectors, max degree 4)}: folds all rounds into 30 state/auxiliary/digest columns (vs 1{,}144 columns for Keccak) for ultra-narrow proving environments.
+\end{itemize}
+
+\subsection{Machine-Checked Lean~4 Formalization and Rust Sync Guard}
+
+All five Lean~4 modules---containing \textbf{90 hand-written + 1 auto-exported = 91 zero-\code{sorry} theorems} (zero custom axioms)---have been \textbf{locally kernel-verified} under \textbf{Lean~4.16.0} (\code{arm64-apple-darwin23.6.0}, commit \code{128a1e6b0a82}) with \code{lean -DwarningAsError=true} (zero errors, zero warnings; full verification log archived in \code{docs/whitepaper/results/armored-poseidon-v2/lean-verify.txt}). Furthermore, an automated Rust-to-Lean synchronization test (\code{armored-poseidon/tests/lean\_sync.rs}) parses \code{ArmoredPoseidon.lean} directly during \code{cargo test} and asserts exact equality of $p$, $t$, $r$, $c$, $d$, $\alpha$, $R_F$, $R_P$, all 144 entries of $M_E$, all 144 entries of $M_I$, all 18 \code{DomainTag} and all 5 8-byte \code{TranscriptDomain} capacity encodings (23 tags total), and the published JSON KAT vectors (\code{kat-vectors.json}) against live Rust consensus constants, preventing silent formal/code drift. Table~\ref{tab:lean} catalogs the verified properties and explicitly delineates the remaining verification boundary.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{4.35cm} r >{\raggedright\arraybackslash}X @{}}
+\toprule
+\textbf{Formal Module} & \textbf{Thms} & \textbf{Representative Kernel-Verified Theorems (Lean 4.16.0, 0 \code{sorry})} \\
+\midrule
+\code{armored-poseidon/formal/}\\\code{ArmoredPoseidon.lean} & 49 & \code{goldilocks\_sbox7\_coprime}, \code{sbox7\_deg3\_air\_sound/complete}, \code{M\_E\_invertible\_left/right}, \code{M\_E\_no\_cyclic\_shift\_rows}, \code{M\_I\_invertible\_left/right}, \code{M\_I\_zero\_opposite\_diag\_pairs}, \code{skipping\_class\_kernel\_trivial\_placement\_0/1/2} + \code{left\_inv4\_implies\_trivial\_kernel} ($\mathcal{V}_{\mathrm{skip}}^{(j)}\cap M_E^{-1}(\mathcal{V}_{\mathrm{skip}}^{(j)})=\{0\}$), \code{reduce\_goldilocks\_u128\_u64\_exact} (64-bit borrow/carry safety + $\bmod\,p$ for all $x<2^{128}$), \code{residual\_degree\_exceeds\_128\_bits} ($7^{55}{>}2^{154}$), \code{fixed\_fields\_encoding\_injective\_mod\_p} (mode~1), \code{pad10star\_injective} (mode~2), \code{bytes\_slice\_encoding\_injective\_mod\_p} + \code{bytes\_mode\_separates\_trailing\_zero} (mode~3), \code{duplex\_absorb\_injective} (mode~4 single-chunk), \code{all\_23\_protocol\_tags\_pairwise\_distinct} \\
+\code{crates/mozaga-zk/formal/}\\\code{MozagaSpend.lean} & 16 & \code{spend\_value\_lt\_max} ($< 2^{60}$), \code{sum\_inputs\_lt\_p}, \code{balance\_conservation\_exact} (no $\bmod\,p$ inflation), \code{spend\_air\_balance\_sound}, \code{merkle\_mux\_sound}, \code{spend\_and\_smt\_ivs\_pairwise\_distinct}, \code{spend\_air\_width\_bounds} (521/412/deg~3) \\
+\code{crates/mozaga-zk-recursion/}\\\code{formal/SmtTransition.lean} & 13 & \code{strictlySorted\_nodup}, \code{sort\_byte\_witness\_sound}, \code{smt\_split\_divergence\_implies\_ne}, \code{block\_minted\_exact}, \code{block\_treasury\_exact}, \code{block\_coinbase\_exact}, \code{ten\_state\_fsm\_exclusive}, \code{canonical\_goldilocks\_u64\_injective} \\
+\code{crates/mozaga-zk-recursion/}\\\code{formal/RecursiveVerifier.lean} & 12 & \code{fri\_fold\_unique}, \code{pow\_grinding\_sound}, \code{merge\_fee\_exact}, \code{ext5Mul\_comm}, \code{recursive\_composition\_margin\_158} (classical union bound: $158-16\ge 142$), \code{quantum\_merkle\_bht\_single\_target\_c6} ($384/3=128$), \code{quantum\_merkle\_bht\_multitarget\_2p16\_c6} ($(384-16)/3=122$), \code{chain\_proof\_induction\_sound} \\
+\code{SpendAirExported.lean} & 1 & Machine-exported polynomial constraints from \code{make zk-export} (\code{shape\_2x2.json}: 708 constraints including 200 \code{poseidonSbox} + 200 \code{poseidonRound}); kernel-checked under Lean~4.16.0 and paired with tamper tests in \code{soundness/poseidon\_eq.rs}. \\
+\bottomrule
+\end{tabularx}
+\caption{Inventory of locally kernel-verified Lean~4.16.0 formal artifacts (90 hand-written + 1 auto-exported = 91 zero-\code{sorry}, zero-warning theorems across all five files; archived in \code{lean-verify.txt}).}
+\label{tab:lean}
+\end{table}
+
+\textbf{Formal verification scope.} Every theorem in Table~\ref{tab:lean} passed the Lean~4.16.0 kernel locally with \code{-DwarningAsError=true} and zero custom axioms, and \code{armored-poseidon/tests/lean\_sync.rs} locks the Lean specification to live Rust constants. These modules prove mathematical invariants, rank-4 Skipping Class kernel triviality across all three block placements, exact 64-bit machine-word \code{u128} reduction safety, algebraic gadgets, end-to-end byte/field/single-chunk-duplex injectivity, 23-tag disjointness, exact arithmetic conservation, and classical/BHT soundness arithmetic. Exhaustive verification of the $225{,}346$ circulant MDS minors, GRS irreducibility powers $1..48$, and Appendix~B.6 nonsingularity executes in Rust (\code{armored-poseidon/src/matrices.rs}), and full Rust-to-Lean compiler extraction of Plonky3 or \code{mozaga-zk-recursion} remains out of scope.
+
+\section{Blockchain Integration Across Mozaga v2}
+\label{sec:integration}
+
+Armored Poseidon is registered in \code{mozaga-crypto/src/registry.rs} as algorithm \code{0x40} (variant \code{Plonky3Goldilocks\allowbreak{}ArmoredPoseidon}) under \code{PROTOCOL\_VERSION = 10}, \code{TX\_VERSION = 5}, and \code{HEADER\_VERSION = 3}~\markS{}. As depicted in Figure~\ref{fig:dual-hash}, Mozaga v2 enforces a strict \textbf{dual-hash boundary}:
+
+\begin{itemize}
+  \item \textbf{Armored Poseidon algebraic domain}: shielded note key derivation (\code{MZ4-AK}, \code{MZ4-PK}), note inner/commitment/nullifier/binding hashes (\code{MZ4-NI/CM/NF/BIND}), depth-32 note commitment tree (\code{MZ4-ND}), persistent nullifier Sparse Merkle Tree (\code{MZ4-SMTL/N} in \code{mozaga-ledger/src/smt.rs}), Spend STARK (\code{SpendAir}: 521 columns, degree~3, \code{HidingFriPcs} over $\F_{p^5}$ challenges $\approx 319$ bits, blowup $2^5 = 32$, 52 queries, \textbf{0-bit PoW grinding}, 5 random hiding codewords $\ge$ extension degree 5, 4-element = 256-bit per-leaf salt, satisfying statistical zero-knowledge $\mathrm{rows} \ge 128 > 52 + 2 = 54$ OOD+FRI openings across all 8 shapes: \textbf{129 classical proven Johnson list-decoding bits}, $49$ unique-decoding bits, $64.5$-bit CMS19 QROM query bound, $128$-bit BHT Merkle cap), FRI MMCS (\code{MZ4-LEAF/NODE}) and overwrite-rate duplex challenger (\code{SPEND}), and succinct block state (\code{BlockStateAir}: 809 columns, 12-state FSM, 54 public values, degree~3, binding inserted nullifiers, transaction/matured commitments, and \code{total\_fees} in-circuit to \code{TxAggStatement::digest()}, non-hiding \code{TwoAdicFriPcs}, blowup $2^4 = 16$, 80 queries, \textbf{0-bit PoW grinding}: \textbf{159 classical proven Johnson bits}, $79.5$-bit CMS19 QROM query bound, \textbf{$128$-bit single-target / $122.7$-bit $2^{16}$-block / $118.0$-bit $2^{30}$-node BHT Merkle cap}; chained inside header-anchored \code{ChainProof} rolling windows).
+  \item \textbf{SHA-384 / SHAKE256 / PQ hybrid domain}: block headers (\code{MZ2-HEADER}), transaction IDs and block transaction Merkle roots (tagged SHA-384), wallet key derivation (SHAKE256 + Argon2id), hybrid post-quantum note encryption (ML-KEM-1024 + Classic McEliece 460896 combined via SHA3-384), P2P triple-KEM handshakes (X25519 + ML-KEM-1024 + FrodoKEM-976), composite node/release signatures (ML-DSA-87 + SLH-DSA; LMS + SLH-DSA), Zaga memory-hard PoW (SHA3-384/512), and Armored Poseidon's own round-constant derivation (SHAKE256).
+\end{itemize}
+
+This separation ensures that even if a future algebraic attack weakens Armored Poseidon, wallet seed derivation, note confidentiality, P2P transport secrecy, consensus PoW, and block-header commitments remain completely insulated on NIST-standardized primitives. Conversely, because spend authority, commitments, nullifiers, and STARK soundness rely exclusively on hash functions (zero elliptic curves or structured lattices in the monetary integrity path), the November 2026 lattice cryptanalysis results~\cite{anthropic-lat1,cirg26} have zero impact on Mozaga's supply soundness.
+
+\input{armored-poseidon-figures/dual-hash-arch}
+
+\section{Empirical Impact on Blockchain Performance and Controlled Ablations}
+\label{sec:metrics}
+
+All measurements below compare the archived Keccak-k3 baseline (pre-migration snapshot, Dec~10, 2026, \code{docs/whitepaper/results/}) against fresh release benchmarks of Hardened Armored Poseidon ($R_P = 56$, full distinct row-scaled $M_E$, \code{QUERY\_POW\_BITS = 0}, \code{REC\_QUERY\_POW\_BITS = 0}; \code{docs/whitepaper/}\allowbreak\code{results/armored-poseidon-v2/}) executed on the exact same Apple~M5 host (10 cores, 24\,GiB RAM, macOS~26.2, \code{rustc 1.95.0}).
+
+\subsection{Spend Proofs Across All Eight Transaction Shapes}
+
+Table~\ref{tab:spend-bench} and Figure~\ref{fig:bench-comparison} report the median of three full runs of \code{zk\_bench} across all eight canonical shapes ($1\times 1$ through $4\times 2$).
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+ & \multicolumn{4}{c}{\textbf{Keccak-k3 (24b PoW, 116b gr.-adj.)~\markM{}}} & \multicolumn{4}{c}{\textbf{Hardened V4 (0b PoW, 129b class.)~\markM{}}} & \multicolumn{2}{c}{\textbf{Delta}} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}\cmidrule(lr){10-11}
+\textbf{Shape} & \textbf{Rows} & \textbf{Bytes} & \textbf{Prove} & \textbf{Verify} & \textbf{Rows} & \textbf{Bytes} & \textbf{Prove} & \textbf{Verify} & \textbf{Size} & \textbf{Prove} \\
+ & & (med.) & (ms) & (ms) & & (med.) & (ms) & (ms) & ($\times$) & ($\times$) \\
+\midrule
+1-in/1-out & 1{,}024 & 860{,}821 & 1{,}083 & 14.2 & 128 & 405{,}101 & 671 & 59.6 & $2.12\times\downarrow$ & $1.61\times\uparrow$ \\
+1-in/2-out & 1{,}024 & 859{,}573 & 1{,}450 & 14.4 & 128 & 404{,}717 & 665 & 60.6 & $2.12\times\downarrow$ & $2.18\times\uparrow$ \\
+2-in/1-out & 2{,}048 & 881{,}933 & 1{,}839 & 14.7 & 256 & 429{,}285 & 1{,}316 & 64.5 & $2.05\times\downarrow$ & $1.40\times\uparrow$ \\
+\textbf{2-in/2-out} & \textbf{2{,}048} & \textbf{883{,}709} & \textbf{1{,}714} & \textbf{15.0} & \textbf{256} & \textbf{431{,}493} & \textbf{1{,}302} & \textbf{65.3} & $\mathbf{2.05\times\downarrow}$ & $\mathbf{1.32\times\uparrow}$ \\
+3-in/1-out & 4{,}096 & 896{,}621 & 3{,}001 & 14.9 & 256 & 430{,}053 & 1{,}308 & 63.5 & $2.08\times\downarrow$ & $2.29\times\uparrow$ \\
+3-in/2-out & 4{,}096 & 896{,}141 & 2{,}635 & 15.1 & 256 & 430{,}053 & 1{,}310 & 65.3 & $2.08\times\downarrow$ & $2.01\times\uparrow$ \\
+4-in/1-out & 4{,}096 & 895{,}325 & 2{,}858 & 15.0 & 512 & 443{,}669 & 2{,}659 & 65.3 & $2.02\times\downarrow$ & $1.07\times\uparrow$ \\
+4-in/2-out & 4{,}096 & 898{,}781 & 3{,}021 & 15.5 & 512 & 443{,}477 & 2{,}584 & 65.6 & $2.03\times\downarrow$ & $1.17\times\uparrow$ \\
+\bottomrule
+\end{tabular}
+\caption{Spend STARK comparison across all 8 transaction shapes on Apple~M5 (medians of 3 runs). Hardened Armored Poseidon eliminates Grover grinding loss ($129$ classical proven bits, $64.5$-bit CMS19 QROM query bound, $128$-bit BHT Merkle cap) while cutting proof sizes $2.02\times$--$2.12\times$ and speeding up proving $1.07\times$--$2.29\times$ across every shape.}
+\label{tab:spend-bench}
+\end{table}
+
+\input{armored-poseidon-figures/bench-comparison}
+
+\subsection{Controlled FRI Grinding Ablation (Unconfounding PoW Effects)}
+
+Because Keccak-k3 used 24-bit PoW grinding (accelerated in hardware on Apple~M5) whereas Hardened Armored Poseidon uses 0-bit grinding, a naive end-to-end comparison conflates hash/AIR gains with PoW grinding differences. Table~\ref{tab:grinding-ablation} (\code{grinding\_ablation.rs}, median of 3 runs) isolates grinding across three Armored Poseidon schedules at $\log_2(\text{blowup})=5$: \code{PQ-0} (consensus: $q=52$, $\text{pow}=0$, $129$ classical/grinding-adjusted bits, $64.5$-bit CMS19 QROM), \code{V1-16} ($q=45$, $\text{pow}=16$, $120$ grinding-adjusted bits), and \code{K3-24} ($q=42$, $\text{pow}=24$, $116$ grinding-adjusted bits).
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.0pt}
+\begin{tabular}{@{}llrrrrrrrr@{}}
+\toprule
+\textbf{Shape} & \textbf{FRI Schedule} & \textbf{Q} & \textbf{PoW} & \textbf{Cl.\ b} & \textbf{Gr.-Adj.} & \textbf{CMS19} & \textbf{Proof B} & \textbf{Prove (ms)} & \textbf{Verify (ms)} \\
+\midrule
+1-in/1-out & \textbf{PQ-0 (consensus)} & 52 & 0 & 129 & \textbf{129} & \textbf{64.5} & $404{,}861$ & $665.2$ & $61.22$ \\
+1-in/1-out & V1-16 (16b PoW) & 45 & 16 & 128 & 120 & 64.0 & $359{,}517$ & $656.9$ & $57.25$ \\
+1-in/1-out & K3-24 (24b PoW) & 42 & 24 & 128 & 116 & 64.0 & $339{,}789$ & $3{,}510.6$ & $55.29$ \\
+\midrule
+2-in/2-out & \textbf{PQ-0 (consensus)} & 52 & 0 & 129 & \textbf{129} & \textbf{64.5} & $431{,}349$ & $\mathbf{1{,}261.4}$ & $63.38$ \\
+2-in/2-out & V1-16 (16b PoW) & 45 & 16 & 128 & 120 & 64.0 & $378{,}229$ & $1{,}312.2$ & $57.97$ \\
+2-in/2-out & K3-24 (24b PoW) & 42 & 24 & 128 & 116 & 64.0 & $357{,}733$ & $2{,}963.8$ & $56.88$ \\
+\midrule
+4-in/2-out & \textbf{PQ-0 (consensus)} & 52 & 0 & 129 & \textbf{129} & \textbf{64.5} & $440{,}357$ & $\mathbf{2{,}492.8}$ & $63.67$ \\
+4-in/2-out & V1-16 (16b PoW) & 45 & 16 & 128 & 120 & 64.0 & $394{,}933$ & $2{,}522.6$ & $59.68$ \\
+4-in/2-out & K3-24 (24b PoW) & 42 & 24 & 128 & 116 & 64.0 & $371{,}797$ & $15{,}033.5$ & $58.88$ \\
+\bottomrule
+\end{tabular}
+\caption{Controlled FRI PoW-grinding ablation on Hardened Armored Poseidon (Apple~M5, median of 3 runs, \code{zk-grinding-ablation.txt})~\markM{}. Under single-Grover CMS19 ($O(Q^2\cdot 2^{-(\mathrm{base}+\mathrm{pow})}) \Rightarrow \mathrm{Cl.\,b}/2$), \code{PQ-0} leads both in CMS19 ($64.5$ vs $64.0$) and in the oracle-cost-asymmetry grinding diagnostic \code{Gr.-Adj.} ($129$ vs $120$/$116$), removes grinding variance, and is \emph{faster} to prove than 16-bit or 24-bit grinding on 2x2 and 4x2 transfers at a $+53$\,KB proof-size trade-off.}
+\label{tab:grinding-ablation}
+\end{table}
+
+The ablation reveals two critical engineering facts: (i)~moving from 16-bit grinding to zero-grinding \code{PQ-0} eliminates single-hash query grinding exposure (\code{Gr.-Adj.} diagnostic $120 \to 129$, CMS19 QROM $64.0 \to 64.5$ bits) while \emph{improving} 2x2 and 4x2 proving latency ($1{,}312 \to 1{,}261$\,ms; $2{,}523 \to 2{,}493$\,ms) and eliminating random PoW search variance, costing only $+53.1$\,KB in proof size ($378 \to 431$\,KB); and (ii)~24-bit grinding over pure-software 68-round Armored Poseidon is disastrous ($2.96$--$15.0$\,s), demonstrating why zero-grinding query schedules are simultaneously stronger against low-cost grinding oracles and more predictable for algebraic hashes.
+
+\subsection{Full-Block Verification, Peak RSS Memory, and Full 56-Tx Block-State Proofs}
+
+Table~\ref{tab:block-rec} captures system-level blockchain metrics from \code{block\_verify\_bench} (56 distinct 2-in/2-out proofs, 5 runs), exact maximum resident set sizes measured via \code{/usr/bin/time -l} (\code{memory-rss.txt}), and the upgraded \code{block\_state\_bench} (\code{mozaga-zk-recursion}), which benchmarks both the 8-nullifier smoke case and a \textbf{full 1-TPS 56-transaction block} ($112$ nullifier SMT insertions + $112$ commitment-tree appends) across three consecutive blocks ($h = 1, 2, 3$).
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.3pt}
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}X r r >{\raggedright\arraybackslash}p{3.6cm} @{}}
+\toprule
+\textbf{System-Level Blockchain Metric} & \textbf{Keccak-k3} & \textbf{Hardened V4} & \textbf{Impact} \\
+\midrule
+AIR width / constraint degree~\markS{} & 1{,}355 cols / deg 16 & 521 cols / deg 3 & $2.60\times$ narrower \\
+FRI queries / PoW (Gr.-Adj./CMS19/BHT)~\markS{} & 42 q / 24b (116/64.0/128) & 52 q / 0b (\textbf{129/64.5/128}) & Zero Grover grinding loss \\
+56-proof full-block payload~\markM{} & 49.46\,MB (47.17\,MiB) & 24.03\,MB (22.91\,MiB) & \textbf{$-51.4\%$ ($2.06\times$ smaller)} \\
+Full-block parallel verify (10 threads)~\markM{} & 178\,ms (3.2\,ms/pf) & 666\,ms (11.9\,ms/pf) & $3.74\times$ slower ($1.11\%$ of 60\,s) \\
+Full-block sequential verify (1 thread)~\markM{} & 807\,ms (14.4\,ms/pf) & 3{,}234\,ms (57.7\,ms/pf) & $4.01\times$ slower \\
+Peak RSS: Spend prove (\code{zk\_bench})~\markM{} & $\approx 5.8$\,GiB {\footnotesize (Dec~10)} & \textbf{314.4\,MiB} & \textbf{$\approx 18.9\times$ less RAM} \\
+Peak RSS: 56-proof parallel verify~\markM{} & --- & \textbf{161.0\,MiB} & Lightweight validator footprint \\
+History window (20{,}000 full blocks)~\markE{} & $\approx 921$\,GiB & $\approx 447$\,GiB & \textbf{$-474$\,GiB saved} \\
+Max 2$\times$2 txs in 48\,MiB block cap~\markE{} & 56 ($\approx 0.93$\,TPS) & $\approx 116$ ($\approx 1.93$\,TPS) & \textbf{$2.07\times$ capacity headroom} \\
+\midrule
+\code{BlockStateAir} (smoke 8 nf / 3 cm, $\log h{=}10$)~\markM{} & Infeasible & 710.3\,KB / 1.50\,s / 79.7\,ms & 159b cl.\ / 79.5b QROM / 128b BHT \\
+\code{BlockStateAir} (\textbf{FULL 56-tx} 112/112, $\log h{=}15$)~\markM{} & Infeasible & \textbf{835.7\,KB / 48.9\,s / 101.3\,ms} & \textbf{81.6\% of 60\,s block; 3.62\,GiB RSS} \\
+\code{ChainProof} ($h{=}1 / 2 / 3$ full 56-tx steps)~\markM{} & Infeasible & 0.84 / 1.67 / 2.51\,MB & Verify \textbf{102 / 100 / 112\,ms} (par.) \\
+\bottomrule
+\end{tabularx}
+\caption{System-level blockchain impact: Keccak-k3 baseline (Dec~10) vs Hardened Armored Poseidon (Dec~13, zero-grinding FRI) on Apple~M5. Peak RSS measured via \code{/usr/bin/time -l} / \code{getrusage} (\code{memory-rss.txt}); Block-state sizes and timings from \code{block-state.txt}.}
+\label{tab:block-rec}
+\end{table}
+
+\textbf{Full-block state proving, scaling cliff, and honest \code{ChainProof} scope.} Benchmarking a realistic full 56-transaction block ($112$ nullifier SMT insertions + $112$ commitment-tree appends, $32{,}768$ trace rows, $809$ columns, including in-circuit \code{TxAggStatement} digest reconstruction and batch accumulators) confirms that a single laptop-class Apple~M5 proves an entire 1-TPS block's state transition in \textbf{47.2--48.9\,s} using only \textbf{3.62\,GiB peak RSS} ($3{,}704.7$\,MiB)---yielding an $835.7$\,KB proof ($159$ classical proven bits, $79.5$-bit CMS19 QROM query bound, $128.0$-bit single-target / $122.7$-bit $2^{16}$-block BHT Merkle cap) that verifies in $95.9$--$101.3$\,ms. However, \textbf{48.9\,s represents 81.6\% of the 60\,s block interval}, leaving only $11.1$\,s for network propagation, transaction validation, and block-template assembly on laptop-class hardware. Crucially, because trace height is a power of two ($\log h = 15 \Rightarrow 32{,}768$ rows, accommodating $\approx 60$ typical $2\times 2$ transfers), exceeding $\approx 60$ transactions per block triggers a discrete power-of-two \textbf{scaling cliff} to $\log h = 16$ ($65{,}536$ rows, $\approx 100$\,s prove latency and $\approx 7.2$\,GiB RSS on Apple~M5), which would exceed a single-node 60\,s block budget without dedicated multi-socket / GPU provers or parallel sub-block proving.
+
+We also emphasize an important architectural distinction regarding \code{ChainProof}: as currently implemented in \code{chain\_air.rs}, \code{ChainProof} carries a bounded rolling window of contiguous verified \code{BlockStateProof} STARKs (up to \code{MAX\_CHAIN\_PROOF\_STEPS = 64}) verified in parallel via \code{rayon} (hence encoded size scales linearly---$0.84, 1.67, 2.51$\,MB for $h=1,2,3$---while parallel wall-clock verification remains nearly flat at $102.2, 99.9, 111.8$\,ms). True constant-size recursive-verifier folding (embedding a STARK verifier inside \code{chain\_air.rs} / \code{merge\_air.rs} for $O(1)$-size unbounded IVC) remains next-stage engineering work.
+
+\subsection{Honest Analysis of Trade-Offs and Hardware Evaluation Boundaries}
+
+Hardened Armored Poseidon makes five explicit engineering trade-offs:
+\begin{enumerate}
+  \item \textbf{Verifier latency increase ($4.3\times$ per spend proof; $3.7\times$ parallel block)}: single-proof verification rises from $15.0$\,ms (Keccak-k3) to $65.3$\,ms (Armored Poseidon), and parallel 56-proof block verification rises from $178$\,ms to $666$\,ms ($1.11\%$ of the $60$\,s block interval). This reflects 52 zero-grinding FRI queries opening hiding Merkle trees with 2-permutation 68-round \code{ArmoredPoseidonCompress} ($5{,}958$\,ns vs hardware-accelerated SHA3-384 at $287$\,ns).
+  \item \textbf{Proof-size premium for zero-grinding soundness}: removing 16-bit PoW grinding and adding 8 partial rounds increases 2-in/2-out proofs from $372$\,KB to $431.5$\,KB ($+16\%$), still cutting Keccak-k3's $883.7$\,KB proof size by $2.05\times$ ($-51.4\%$ full-block bandwidth).
+  \item \textbf{QROM CMS19 query floor and $c=6$ BHT ceiling}: keeping $t=12, c=6$ and 52/80 queries leaves $64.5$/$79.5$-bit CMS19 QROM query bounds and hits the $128.0$-bit single-target ($122.7$-bit $2^{16}$-block, $118.0$-bit $2^{30}$-node) BHT Merkle ceiling with zero multi-target headroom (\S\ref{sec:qrom}); raising $t=12 \to 16$ ($c=8$) would widen the AIR by $\approx 33\%$.
+  \item \textbf{Single-platform hardware scope (Apple Silicon \code{WIDTH == 1})}: all benchmarks were collected on Apple~M5 (\code{aarch64}), where ARMv8 hardware SHA-3 accelerates Keccak while Plonky3's \code{PackedGoldilocks::WIDTH == 1} provides zero SIMD width for Armored Poseidon. Evaluating multi-lane x86\_64 AVX2 (\code{WIDTH = 4}) and AVX-512 (\code{WIDTH = 8}) servers---where Armored Poseidon gains vectorization while Keccak lacks hardware SHA-3 instructions---is explicit future hardware evaluation.
+  \item \textbf{Cryptanalytic maturity vs Keccak}: Keccak has 18+ years of public scrutiny; Armored Poseidon is a new parameterization awaiting independent third-party cryptanalysis (including external \code{msolve}/Magma multi-variable round-reduced CICO testing), mitigated via wide algebraic margins ($R_P=56$), zero-opposite-pair NUMS $M_I$, full- and partial-round overdetermined semi-regularity validation, standalone JSON KAT vectors, 91 kernel-verified Lean~4.16.0 proofs, branchless source-level \code{u128} reduction, and the dual-hash boundary.
+\end{enumerate}
+
+\section{Limitations, Open Work, and Conclusion}
+\label{sec:conclusion}
+
+\subsection{Limitations and Pre-Launch Work}
+\label{sec:limitations}
+
+Transparency requires stating four remaining boundaries before mainnet deployment:
+\begin{itemize}
+  \item \textbf{Independent cryptanalysis}: while Hardened Armored Poseidon closes V1, V3 coupling, and V7--V8 structurally and clears V2, V4, V5, and V6 with $+24$ to $+182$ bits of formal algebraic margin (validated via overdetermined Macaulay semi-regularity, coupled B.6 negative controls, and $M_I$ audits), it requires independent third-party cryptanalysis (including external \code{msolve}/Magma multi-variable CICO benchmarks) alongside an audit of the Spend and Block-State STARK circuits.
+  \item \textbf{Rust extraction gap}: all 91 Lean~4 theorems across all five files pass the Lean~4.16.0 kernel (\code{-DwarningAsError=true}) and are locked to Rust constants (including all 23 protocol tags) and KAT vectors via \code{lean\_sync.rs}; MDS minors, GRS powers, and full Rust-to-Lean compiler extraction of Plonky3 and \code{mozaga-zk-recursion} remain outside the Lean kernel.
+  \item \textbf{Constant-size recursive IVC folding and $\log h = 16$ scaling}: \code{ChainProof} currently verifies contiguous \code{BlockStateProof} windows in parallel; embedding an in-circuit STARK verifier for $O(1)$-size unbounded chain IVC, batching spend proofs via \code{merge\_air.rs}, and benchmarking x86\_64 AVX2/AVX-512 provers for blocks above 60 txs ($\log h = 16$) remain next-stage work.
+  \item \textbf{Capacity-$8$ and higher-query QROM contingencies}: if future standards demand multi-target quantum collision headroom beyond $c\log_2 p/3 = 128.0$ (single-target) / $122.7$ ($2^{16}$-block) / $118.0$ ($2^{30}$-node) or a strict CMS19 $Q=2^{128}$ QROM query bound, widening to $(t,r,c,d)=(16,8,8,6)$ and scaling FRI queries provides a clean PoseidonV5 upgrade path.
+\end{itemize}
+
+\subsection{Conclusion}
+
+The 2026 wave of algebraic and sponge attacks showed that speed-optimized Poseidon2 deployments cannot be treated as drop-in replacements for standardized hashes in high-value monetary circuits, while single-hash query PoW grinding introduces avoidable oracle-cost asymmetry and proving variance. Yet abandoning algebraic hashes altogether forces post-quantum shielded blockchains into megabyte-scale transactions, multi-gigabyte spend-prover RAM footprints, and blocks succinct block-state verification.
+
+Hardened Armored Poseidon resolves this dilemma for Mozaga v2. By deploying an exact full-distinct-row-scaled $12\times 12$ circulant MDS external matrix $M_E = \mathrm{diag}(3,\dots,14)\cdot C$ ($\mathcal{B}=13$, zero cyclic row symmetry, GRS-irreducible to power $48$, branchless source-level \code{u128} reduction), a minimal zero-opposite-pair positive-integer internal matrix $M_I = \mathrm{diag}(1,\dots,11,21)+\mathbf{1}\mathbf{1}^T$ (GRS-irreducible to power $48$, Appendix~B.6 verified), raising rounds to $(R_F, R_P) = (12, 56)$ over Goldilocks ($\alpha=7$), binding SHAKE256 \code{RC-V2} constants to both matrices, enforcing injective SAFE capacity-6 modes and $E_c=0$ compression, enforcing zero-grinding FRI schedules with explicit three-tier soundness accounting (129/159 classical proven Johnson bits, 64.5/79.5 CMS19 QROM query bits, 128.0-bit single-target / 122.7-bit $2^{16}$-block / 118.0-bit $2^{30}$-node BHT Merkle cap), validating full- and partial-round overdetermined semi-regularity empirically against coupled B.6 negative controls alongside 91 locally kernel-verified Lean~4.16.0 theorems, Mozaga closes all eight 2026 vulnerability classes while cutting spend proof sizes by $2.02\times$--$2.12\times$ (to $405$--$444$\,KB), cutting spend peak RSS to $314.4$\,MiB, speeding up proving by up to $2.29\times$, shrinking full-block payloads from $47.17$\,MiB to $22.91$\,MiB, and proving full 56-transaction block-state transitions in $48.9$\,s at $3.62$\,GiB RSS---all within a strict dual-hash boundary isolating non-circuit cryptography on FIPS standards. Appendix~\ref{app:landscape} situates Mozaga v2 against nine peer privacy and post-quantum blockchains as of December 2026.
+
+\section*{Author Contributions and AI Disclosure}
+
+\begin{itemize}
+  \item \textbf{Conceptualization, Architecture, Methodology, and Software}: Manuel Aar\'on Fajardo Garc\'ia designed the Mozaga v2 protocol and Hardened Armored Poseidon, implemented the reference software, executed all benchmarks and verifications, and takes sole responsibility for all cryptographic and empirical claims.
+  \item \textbf{AI-Assisted Engineering and Drafting}: Large language models were used as development and editorial tools under the author's supervision:
+  \begin{itemize}
+    \item \emph{Claude Opus~5.5}: blockchain consensus and P2P code review and test-suite assistance.
+    \item \emph{Gemini Neon}: Armored Poseidon review, cryptanalysis test-harness and Lean~4 proof-drafting assistance, and manuscript structure and drafting assistance.
+  \end{itemize}
+\end{itemize}
+
+All AI-assisted code, cryptanalytic experiments, and formal theorems were independently compiled, executed, and mechanically checked (via \code{cargo test}, \code{lean\_sync.rs}, and the Lean~4.16.0 kernel with \code{-DwarningAsError=true}) by the author. AI assistance does not substitute for independent third-party human cryptanalysis (\S\ref{sec:limitations}).
+
+\begin{thebibliography}{99}
+\footnotesize
+\setlength{\itemsep}{2pt}
+  \bibitem{poseidon1} L.~Grassi, D.~Khovratovich, C.~Rechberger, A.~Roy, and M.~Schofnegger. ``Poseidon: A New Hash Function for Zero-Knowledge Proof Systems.'' In \emph{USENIX Security Symposium}, 2021.
+  \bibitem{poseidon2} L.~Grassi, D.~Khovratovich, and M.~Schofnegger. ``Poseidon2: A Faster Version of the Poseidon Hash Function.'' In \emph{AFRICACRYPT}, 2023.
+  \bibitem{bariant23} A.~Bariant, A.~Boeuf, A.~Lemoine, I.~Manterola Ayala, M.~\O ygarden, L.~Perrin, and H.~Raddum. ``The Algebraic FreeLunch: Efficient Gr\"obner Basis Attacks Against Arithmetization-Oriented Primitives.'' Cryptology ePrint Archive, Report 2023/537, 2023.
+  \bibitem{eprint2026-150} A.~Bak, A.~Bariant, A.~Boeuf, M.~Hostettler, and G.~Jazeron. ``Claiming Bounties on Small Scale Poseidon and Poseidon2 Instances Using Resultant-Based Algebraic Attacks.'' Cryptology ePrint Archive, Report 2026/150, Jan./Feb.\ 2026. \url{https://eprint.iacr.org/2026/150}.
+  \bibitem{koschatko26} D.~Koschatko. ``Poseidon Cryptanalysis Initiative Status Update.'' Ethproofs Call \#8, March 2026.
+  \bibitem{eprint2026-306} S.-P.~Merz and \`A.~Rodr\'iguez Garc\'ia. ``Skipping Class: Algebraic Attacks Exploiting Weak Matrices and Operation Modes of Poseidon2(b).'' Cryptology ePrint Archive, Report 2026/306, February 2026. \url{https://eprint.iacr.org/2026/306}.
+  \bibitem{eprint2026-1254} A.~Sanso and G.~Vitto. ``Top Gun: Degree Annihilation Attacks on Poseidon.'' Cryptology ePrint Archive, Report 2026/1254, June/Sept.\ 2026. \url{https://eprint.iacr.org/2026/1254}.
+  \bibitem{eprint2026-1579} G.~Vitto. ``Slipway: Accessing Finite Subspace Trails in Poseidon.'' Cryptology ePrint Archive, Report 2026/1579, 2026. \url{https://eprint.iacr.org/2026/1579}.
+  \bibitem{eprint2026-1692} A.~S.~Bhati, S.~Tariq, and T.~Ashur. ``How to Attack Poseidon via Smart Subspace Restriction.'' Cryptology ePrint Archive, Report 2026/1692, August 2026. \url{https://eprint.iacr.org/2026/1692}.
+  \bibitem{eprint2026-1792} E.~Li, F.~Liu, and G.~Wang. ``Beyond Linear Subspace Trails: Nonlinear Subspaces for Gr\"obner Basis Attacks on Poseidon/Poseidon2 and Neptune.'' Cryptology ePrint Archive, Report 2026/1792, August 2026. \url{https://eprint.iacr.org/2026/1792}.
+  \bibitem{cve-2026-32129} CVE-2026-32129 / GHSA-g2p6-hh5v-7hfm. ``\code{soroban-poseidon} \code{PoseidonSponge} Implicit Trailing-Zero Collision Vulnerability ($< 25.0.1$, CVSS 8.7 HIGH).'' March 12, 2026.
+  \bibitem{ghsa-3g92} B.~Wagner, D.~Khovratovich, and B.~Mennink. GHSA-3g92-f9ch-qjcm: ``Plonky3 \code{p3-symmetric} \code{PaddingFreeSponge} Variable-Length State-Padding Collision ($\le 0.5.2$; patched via \code{Pad10Sponge} in $\ge 0.6$).'' April 16, 2026.
+  \bibitem{safe23} J.-P.~Aumasson, D.~Khovratovich, B.~Mennink, and P.~Quine. ``SAFE (Sponge API for Field Elements) --- A Toolbox for ZK Hash Applications.'' Cryptology ePrint Archive, Report 2023/522, 2023.
+  \bibitem{rescue-prime20} A.~Szepieniec, T.~Ashur, and S.~Dhooghe. ``Rescue-Prime: A Standard Specification (SoK).'' Cryptology ePrint Archive, Report 2020/1143, 2020.
+  \bibitem{reinforced-concrete22} L.~Grassi, D.~Khovratovich, R.~L\"uftenegger, C.~Rechberger, M.~Schofnegger, and R.~Walch. ``Reinforced Concrete: A Fast Hash Function for Verifiable Computation.'' In \emph{ACM CCS}, 2022.
+  \bibitem{anemoi23} C.~Bouvier, P.~Briaud, P.~Chaidos, L.~Perrin, R.~Salen, V.~Velichkov, and D.~Willems. ``New Design Techniques for Efficient Arithmetization-Oriented Hash Functions: Anemoi Permutations and Jive Compression Mode.'' In \emph{CRYPTO}, 2023.
+  \bibitem{griffin23} L.~Grassi, Y.~Hao, C.~Rechberger, M.~Schofnegger, R.~Walch, and Q.~Wang. ``Horst Meets Fluid-SPN: Griffin for Zero-Knowledge Applications.'' In \emph{CRYPTO}, 2023.
+  \bibitem{tip5-23} A.~Szepieniec, A.~Lemmens, J.~F.~Sauer, B.~Threadbare, and Al-Kindi. ``The Tip5 Hash Function for Recursive STARKs.'' Cryptology ePrint Archive, Report 2023/107, 2023.
+  \bibitem{monolith23} L.~Grassi, D.~Khovratovich, R.~L\"uftenegger, C.~Rechberger, M.~Schofnegger, and R.~Walch. ``Monolith: Circuit-Friendly Hash Functions with New Nonlinear Layers for Fast and Constant-Time Implementations.'' Cryptology ePrint Archive, Report 2023/1025, 2023.
+  \bibitem{stark18} E.~Ben-Sasson, I.~Bentov, Y.~Horesh, and M.~Riabzev. ``Scalable, Transparent, and Post-Quantum Secure Computational Integrity.'' Cryptology ePrint Archive, Report 2018/046, 2018.
+  \bibitem{fri18} E.~Ben-Sasson, I.~Bentov, Y.~Horesh, and M.~Riabzev. ``Fast Reed--Solomon Interactive Oracle Proofs of Proximity.'' In \emph{ICALP}, 2018.
+  \bibitem{bht98} G.~Brassard, P.~H\o yer, and A.~Tapp. ``Quantum Cryptanalysis of Hash and Claw-Free Functions.'' In \emph{LATIN}, 1998.
+  \bibitem{czajkowski19} J.~Czajkowski, C.~Majenz, C.~Schaffner, and S.~Zur. ``Quantum Lazy Sampling and Game-Playing Proofs for Quantum Indifferentiability.'' In \emph{CRYPTO}, 2019 (and ePrint 2018/182: $O(q^3/2^c)$ quantum sponge indifferentiability).
+  \bibitem{don19} J.~Don, S.~Fehr, C.~Majenz, and C.~Schaffner. ``Security of the Fiat--Shamir Transformation in the Quantum Random-Oracle Model.'' In \emph{CRYPTO}, 2019.
+  \bibitem{chiesa19} A.~Chiesa, P.~Manohar, and N.~Spooner. ``Succinct Arguments in the Quantum Random Oracle Model.'' In \emph{TCC}, 2019.
+  \bibitem{fips202} NIST. \emph{FIPS 202: SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions}. 2015.
+  \bibitem{mozaga-wp} M.~A.~Fajardo Garc\'ia. ``Mozaga v2: Design, Cryptography and Evaluation of a Post-Quantum Shielded Currency.'' Mozaga Technical Paper, December 2026 (\code{docs/whitepaper/paper.pdf}).
+  \bibitem{anthropic-lat1} Anthropic. ``Galactic Quasi-Polynomial Quantum Algorithms for Integral and Module Lattices.'' November 2026. \url{https://github.com/anthropics/formal-math/tree/main/lattices}.
+  \bibitem{cirg26} Cryptography Incident Review Group. ``Initial Assessment of Anthropic's Findings on Lattice Cryptography.'' November 30, 2026. \url{https://cirg.org/statements/1/}.
+  \bibitem{monero-pq26} tevador. ``Fully Post-Quantum Monero.'' Monero Research Lab, Issue 167, December 5, 2026. \url{https://github.com/monero-project/research-lab/issues/167}.
+  \bibitem{monero-fcmp26} jeffro256. ``FCMP++/Carrot Plan.'' Non-binding draft, 2026. \url{https://github.com/jeffro256/fcmp-carrot-plan}.
+  \bibitem{zcash-nu63} Zcash Foundation. ``Zebra 6.0.0 Release'' / Zcash NU6.3 (Ironwood activation, July 28, 2026). \url{https://z.cash/upgrade/nu6-3/}.
+  \bibitem{zcash-zip2005} \emph{ZIP 2005: Ironwood Quantum Recoverability}. Zcash Improvement Proposals. \url{https://zips.z.cash/zip-2005}.
+  \bibitem{zcash-nu8} \emph{ZIP 280: Deployment of the NU8 Network Upgrade} (draft); and ``Zcash Lines Up Bonsai Quantum-Resistant Signatures for NU8,'' \emph{Unchained}, December 9, 2026.
+  \bibitem{zcash-epoch26} Shielded Labs. ``Epoch: Future-Proof Cryptography for Zcash.'' October 1, 2026. \url{https://shieldedlabs.net/epoch-future-proof-cryptography-for-zcash/}.
+  \bibitem{firo-pq26} R.~Yap. ``Hardening Lelantus Spark Against a Post-Quantum Adversary: A Successor-First Strategy for Firo.'' 2026; and Firo Forum update, July 23, 2026. \url{https://forum.firo.org/t/firo-post-quantum/2935/17}.
+  \bibitem{aztec-pq26} Aztec. ``Post-Quantum Aztec Running Internally.'' December 7, 2026. \url{https://aztec.network/blog/post-quantum-aztec-running-internally}.
+  \bibitem{aztec-acc26} Z.~Williamson. ``Accelerating Post-Quantum Aztec.'' December 3, 2026. \url{https://aztec.network/blog/accelerating-post-quantum-aztec}.
+  \bibitem{penumbra-lq26} LayerQu. ``Penumbra: Post-Quantum Readiness Scorecard.'' August 20, 2026. \url{https://layerqu.com/chains/penumbra/}.
+  \bibitem{pirate-ironwood26} Pirate Chain. ``Skips a Generation: ARRR Moves Directly to Ironwood'' (July 27, 2026) and ``Monthly Update | November 2026'' (Ironwood mainnet activation October 3, 2026, block 4{,}161{,}185). \url{https://piratechain.com/blog/pirate-chain-skips-a-generation-arrr-moves-directly-to-ironwood/}.
+  \bibitem{ironfish-wp} Iron Fish. \emph{Iron Fish Protocol Whitepaper: Cryptographic Primitives} (Groth16 on BLS12-381, Jubjub, Blake2s/b). \url{https://ironfish.network/learn/whitepaper/protocol/crypto-primitives}.
+  \bibitem{ironfish-maint26} E.~Nadolinski. ``Iron Fish Foundation: Moving to Maintenance Mode.'' Iron Fish Blog, April 20, 2026. \url{https://ironfish.network/learn/blog/2026-04-20}.
+  \bibitem{tari-pq26} Tari Community Forum. ``Post-Quantum Migration'' (open development call, December 4, 2026) and ``Quantum Computing Threat to Tari/Minotari (Mimblewimble)'' (May 5, 2026). \url{https://community.tari.com/t/post-quantum-migration/842}.
+  \bibitem{qrl-audit26} AccessDenied. ``How the Quantum Resistant Ledger Signs --- Its Wallet Code and Trail of Bits Audit'' (XMSS v1 and ML-DSA-87 Zond Testnet V2). December 4, 2026. \url{https://rya-sge.github.io/access-denied/2026/12/04/qrl-quantum-resistant-ledger-code-audit/}.
+  \bibitem{qrl-lq26} LayerQu. ``Quantum Resistant Ledger (QRL): Post-Quantum Readiness Scorecard'' (transparent ledger; QIP-015 Draft/Incomplete). 2026. \url{https://layerqu.com/chains/qrl/}.
+\end{thebibliography}
+
+\clearpage
+\appendix
+\section{Post-Quantum Privacy Coin Landscape (December 2026)}
+\label{app:landscape}
+
+To situate Mozaga v2 and Armored Poseidon within the broader ecosystem without detracting from the core cryptographic analysis in Sections~1--9, Table~\ref{tab:pq-coins} compares ten privacy-focused and post-quantum-focused blockchains as of December 2026, contrasting their anonymity models, current assumptions, post-quantum proof/hash choices, note encryption, migration paths, and deployment status.
+
+{\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\begin{longtable}{@{} >{\raggedright\arraybackslash}p{1.65cm} >{\raggedright\arraybackslash}p{2.05cm} >{\raggedright\arraybackslash}p{2.55cm} >{\raggedright\arraybackslash}p{2.95cm} >{\raggedright\arraybackslash}p{2.65cm} >{\raggedright\arraybackslash}p{2.75cm} @{}}
+\caption{Comparison of post-quantum cryptographic efforts across ten privacy and PQ blockchains as of December 2026. Sources: primary protocol docs, community proposals, and 2026 technical disclosures~\cite{monero-pq26,monero-fcmp26,zcash-zip2005,zcash-nu8,zcash-epoch26,firo-pq26,aztec-pq26,aztec-acc26,penumbra-lq26,pirate-ironwood26,ironfish-wp,ironfish-maint26,tari-pq26,qrl-audit26,qrl-lq26}.}\label{tab:pq-coins}\\
+\toprule
+\textbf{Project} & \textbf{Anonymity Model} & \textbf{Current Crypto (Dec 2026)} & \textbf{PQ Proof / Hash Direction} & \textbf{PQ Encryption \& Migration Path} & \textbf{Status (Dec 2026)} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Project} & \textbf{Anonymity Model} & \textbf{Current Crypto (Dec 2026)} & \textbf{PQ Proof / Hash Direction} & \textbf{PQ Encryption \& Migration Path} & \textbf{Status (Dec 2026)} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{6}{r}{\footnotesize\itshape Continued on next page} \\
+\endfoot
+\bottomrule
+\endlastfoot
+
+\textbf{Monero} & Ring of 16 outputs (moving to full-chain FCMP++) & CLSAG + Bulletproofs+ on Curve25519; ECDH stealth & 3-stage plan: FCMP++/Carrot (classical) $\rightarrow$ Jamtis $\rightarrow$ \textbf{PQ STARK + FRI + recursion over Poseidon (or Blake2s)}~\cite{monero-pq26} & X448 + \textbf{MIKE (isogeny KEM)} sketch; \emph{turnstile} migration from legacy outputs; hundreds-of-KB txs & FCMP++ on testnet (est.\ week 23, 2027)~\cite{monero-fcmp26}; Jamtis \& full PQ stage have no target date \\
+\addlinespace[2pt]
+
+\textbf{Zcash} (Ironwood / NU8) & Full shielded pool (Orchard / Ironwood) & Halo~2 on Pallas/Vesta (ECDLP)~\cite{zcash-nu63}; Pallas ECDH & \textbf{NU8 draft}: hash-based \textbf{Bonsai} signatures for transparent pool; PQ shielded pool (Shielded Labs \emph{Epoch})~\cite{zcash-nu8,zcash-epoch26} & \textbf{ZIP 2005 quantum-recoverability} commitments live in Ironwood; future turnstile / pool migration & Ironwood live on mainnet (Jul~28, 2026); NU8 draft (Bonsai unaudited); PQ shielded target late 2027 \\
+\addlinespace[2pt]
+
+\textbf{Pirate Chain} (ARRR) & Always-shielded pool (skipped Orchard $\to$ Ironwood) & Halo~2 on Pallas/Vesta (trusted setup removed; formal circuit check)~\cite{pirate-ironwood26} & Inherits Zcash Ironwood Halo~2 foundation; no native PQ proof system deployed yet & \textbf{ZIP 2005 quantum-recoverability} commitments live; awaits future PQ shielded successor & Ironwood live on mainnet (Oct~3, 2026, block 4{,}161{,}185); recovery hooks live, not yet PQ \\
+\addlinespace[2pt]
+
+\textbf{Firo} (Spark) & Spark anonymity set & One-out-of-many proofs + ECDH on secp256k1 & \textbf{BLOOM} lattice-based one-out-of-many proof system as primary candidate~\cite{firo-pq26} & Successor-first strategy + contingency to freeze Spark and reclaim funds later & Research phase; roadmap estimates 6--24 mo build/audit + 24--36 mo user migration \\
+\addlinespace[2pt]
+
+\textbf{Aztec} & Private programmable notes (Ethereum L2) & BN254 SNARKs + Oxide balance check~\cite{aztec-pq26} & \textbf{PQ zkVM} (client \& network, zero elliptic curves in protocol); lattice/hash ZK stack~\cite{aztec-pq26,aztec-acc26} & Claims HNDL-resistant note encryption already; L2 upgrade without L1 PoW constraints & PQ zkVM running on internal testnet (Dec 2026); mainnet target before end of 2027 \\
+\addlinespace[2pt]
+
+\textbf{Penumbra} & Full shielded pool + private DEX & Groth16 on BLS12-377; decaf377 ECDH & None published~\cite{penumbra-lq26} & None published; entire shielded history vulnerable to HNDL \& spend forgery & No active public PQ roadmap as of Dec 2026 \\
+\addlinespace[2pt]
+
+\textbf{Iron Fish} & Always-shielded Sapling-derived L1 & 192\,B Groth16 on BLS12-381; Jubjub Pedersen \& RedDSA; Blake2s/b~\cite{ironfish-wp} & None published; relies on pairing-based Groth16 trusted setup & None published; Foundation ceased active development and grants & Foundation moved to \textbf{maintenance mode} (Apr~20, 2026)~\cite{ironfish-maint26}; no PQ roadmap \\
+\addlinespace[2pt]
+
+\textbf{Tari} (Minotari) & Mimblewimble confidential UTXOs & Pedersen commitments, Schnorr kernels, Bulletproofs+ (Curve25519 / Dalek) & Open community PQ call (Dec 2026): sketching STARKs + lattice/hash commitments~\cite{tari-pq26} & Temporary \code{TariScript} SHA3 hash-locks (only new outputs, cannot stop Pedersen inflation); no RFC yet & Research/discussion stage (Dec 2026); no RFC or implementation \\
+\addlinespace[2pt]
+
+\textbf{QRL} (v1 \& 2.0 Zond) & \textbf{Transparent} (no native privacy; QIP-015 Draft)~\cite{qrl-lq26} & v1: stateful \textbf{XMSS} (live 2018); 2.0: stateless \textbf{ML-DSA-87}~\cite{qrl-audit26} & Hash-based XMSS (v1) $\to$ single-family lattice ML-DSA-87 (Zond; SLH-DSA placeholder) & No shielded history to decrypt (already public); v1$\to$v2 migration via \code{go-qrllib} & v1 mainnet PQ since 2018; Zond Testnet V2 (ML-DSA-87, no mainnet date); \textbf{zero privacy} \\
+\addlinespace[2pt]
+
+\textbf{Mozaga v2} (Armored Poseidon) & \textbf{Full commitment tree} (single shielded pool) & \textbf{Zero-grinding STARK over Hardened Armored Poseidon} (129b cl.\ / 128b BHT) + hybrid PQ KEM/sigs & \textbf{Armored Poseidon} ($R_P{=}56$, closes V1--V8, 91 Lean~4.16 thms) + SHA-384/SHAKE256 dual boundary; 56-tx \code{BlockStateAir} & \textbf{ML-KEM-1024 + Classic McEliece} (dual-family PQ KEM); greenfield, \textbf{no legacy turnstile} & Reference implementation + devnet complete; awaiting external audit \\
+\end{longtable}
+}
+
+\subsection{Key Differentiators Across the Landscape}
+
+Four structural contrasts emerge from Table~\ref{tab:pq-coins}:
+\begin{enumerate}
+  \item \textbf{Legacy migration vs greenfield PQ genesis.} Monero, Zcash, Pirate Chain, Firo, and Tari hold circulating supply locked behind elliptic-curve discrete logarithms. Every transition requires a turnstile (Monero), quantum-recoverability commitments (Zcash and Pirate Chain via ZIP 2005), or an emergency pool freeze-and-reclaim protocol (Firo) to prevent silent quantum inflation. Mozaga v2 launches post-quantum from genesis with zero discrete-logarithm commitments on-chain.
+  \item \textbf{Privacy vs post-quantum completeness.} QRL achieved live post-quantum signatures in 2018 (XMSS) and is piloting ML-DSA-87 on Zond Testnet~V2, but remains a transparent account ledger (QIP-015 privacy remains incomplete). Conversely, Iron Fish and Penumbra deliver classical shielding with no published PQ transition path.
+  \item \textbf{Single-assumption lattice risk vs hedged dual assumptions.} Following the November 2026 lattice cryptanalysis papers~\cite{anthropic-lat1,cirg26}, protocols shifting to single-family structured-lattice primitives---such as Firo's BLOOM candidate or QRL 2.0's ML-DSA-87-only wallets---inherit correlated module-lattice exposure. Mozaga v2 pairs ML-KEM-1024 with Classic McEliece 460896 (binary Goppa codes) for note confidentiality, combines X25519 + ML-KEM-1024 + FrodoKEM-976 on P2P transport, composes ML-DSA-87 + SLH-DSA for node identities, and keeps supply soundness 100\% hash-based.
+  \item \textbf{Unarmored Poseidon vs Hardened Armored Poseidon.} Monero's December 2026 fully-PQ sketch~\cite{monero-pq26} proposes a STARK+FRI+recursion design over Poseidon (or Blake2s) with hundreds-of-KB transactions. Table~\ref{tab:security-report} demonstrates that deploying standard Poseidon1/Poseidon2 inside a monetary STARK leaves V1--V8 open; Hardened Armored Poseidon provides a concrete, zero-grinding blueprint achieving $431.5$\,KB spends and $835.7$\,KB full-56-tx block-state proofs while clearing every 2026 bound.
+\end{enumerate}
+
+\end{document}

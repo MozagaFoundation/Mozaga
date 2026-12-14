@@ -1,0 +1,28 @@
+{
+  "hash": "ArmoredPoseidon",
+  "field_modulus": "18446744069414584321",
+  "n_in": 2,
+  "n_out": 1,
+  "width": 521,
+  "height": 256,
+  "perm_rows": 150,
+  "num_public_values": 25,
+  "num_periodic_columns": 30,
+  "max_degree": 3,
+  "total_constraints": 702,
+  "total_dag_nodes": 20495,
+  "families": {
+    "poseidonSbox": 200,
+    "poseidonRound": 200,
+    "capacityIv": 6,
+    "spongeChain": 6,
+    "dirBool": 1,
+    "opcode": 78,
+    "registerHold": 108,
+    "registerWrite": 21,
+    "valueBits": 60,
+    "valueRange": 1,
+    "publicEq": 18,
+    "balance": 3
+  }
+}

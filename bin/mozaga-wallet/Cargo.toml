@@ -1,0 +1,30 @@
+[package]
+name = "mozaga-wallet-cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+mozaga-wallet.workspace = true
+mozaga-rpc.workspace = true
+mozaga-crypto.workspace = true
+mozaga-consensus.workspace = true
+mozaga-primitives.workspace = true
+clap.workspace = true
+hex.workspace = true
+tokio.workspace = true
+parking_lot.workspace = true
+serde_json.workspace = true
+zeroize.workspace = true
+anyhow.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+
+[[bin]]
+name = "mozaga-wallet"
+path = "src/main.rs"

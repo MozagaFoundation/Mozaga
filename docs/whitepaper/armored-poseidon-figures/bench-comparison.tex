@@ -1,0 +1,57 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{groupplot}[
+  group style={group size=2 by 1, horizontal sep=1.9cm},
+  width=0.40\textwidth,
+  height=5.6cm,
+  ybar=1.5pt,
+  /pgf/bar width=5.0pt,
+  symbolic x coords={1x1,1x2,2x1,2x2,3x1,3x2,4x1,4x2},
+  xtick=data,
+  xticklabel style={font=\footnotesize, rotate=35, anchor=east},
+  yticklabel style={font=\footnotesize},
+  ymin=0,
+  enlarge x limits=0.09,
+]
+  % Panel (a): Proof Size (KB)
+  \nextgroupplot[
+    title={\small\bfseries (a) Spend Proof Size (KB, median)},
+    ylabel={\small Proof Size (KB)},
+    ymax=1050,
+    legend to name=benchlegend,
+    legend columns=2,
+    legend style={font=\footnotesize, draw=mzgrey!60, fill=white,
+                  /tikz/every even column/.append style={column sep=10pt}},
+  ]
+  \addplot[fill=mzorange!75, draw=mzorange] coordinates {
+    (1x1,860.8) (1x2,859.6) (2x1,881.9) (2x2,883.7)
+    (3x1,896.6) (3x2,896.1) (4x1,895.3) (4x2,898.8)
+  };
+  \addplot[fill=mzblue!80, draw=mzblue] coordinates {
+    (1x1,405.1) (1x2,404.7) (2x1,429.3) (2x2,431.5)
+    (3x1,430.1) (3x2,430.1) (4x1,443.7) (4x2,443.5)
+  };
+  \addlegendentry{Keccak-k3 (24b PoW, 116b gr.-adj.)}
+  \addlegendentry{Hardened Armored Poseidon (0b PoW, 129b class.)}
+
+  % Panel (b): Proving Time (ms)
+  \nextgroupplot[
+    title={\small\bfseries (b) Proving Time (ms, Apple M5)},
+    ylabel={\small Prove Latency (ms)},
+    ymax=3400,
+  ]
+  \addplot[fill=mzorange!75, draw=mzorange] coordinates {
+    (1x1,1083) (1x2,1450) (2x1,1839) (2x2,1714)
+    (3x1,3001) (3x2,2635) (4x1,2858) (4x2,3021)
+  };
+  \addplot[fill=mzblue!80, draw=mzblue] coordinates {
+    (1x1,671) (1x2,665) (2x1,1316) (2x2,1302)
+    (3x1,1308) (3x2,1310) (4x1,2659) (4x2,2584)
+  };
+\end{groupplot}
+\node[anchor=north] at ($(group c1r1.south)!0.5!(group c2r1.south) + (0,-0.85cm)$) {\ref{benchlegend}};
+\end{tikzpicture}
+\caption{Measured spend-proof impact of replacing Keccak-k3 (archived pre-migration baseline, 42 queries + 24-bit PoW grinding $\Rightarrow$ 116 grinding-adjusted bits) with Hardened Armored Poseidon ($R_P{=}56$, 52 queries + 0-bit PoW grinding $\Rightarrow$ 129 classical proven Johnson-bound bits, 64.5-bit CMS19 QROM query bound, zero Grover grinding penalty) on Apple~M5 (medians of 3 runs). Proof sizes drop $2.02\times$--$2.12\times$, trace heights drop $8\times$--$16\times$, and proving speeds up $1.07\times$--$2.29\times$. Controlled grinding ablations appear in Table~\ref{tab:grinding-ablation}.}
+\label{fig:bench-comparison}
+\end{figure}

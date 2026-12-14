@@ -1,0 +1,28 @@
+56 proofs, 49458808 proof bytes, 10 threads
+| run | parallel ms | per proof ms (wall) | sequential ms | per proof ms (one at a time) |
+|---|---|---|---|---|
+| 1 | 207 | 3.7 | 877 | 15.7 |
+| 2 | 181 | 3.2 | 807 | 14.4 |
+| 3 | 162 | 2.9 | 830 | 14.8 |
+| 4 | 178 | 3.2 | 791 | 14.1 |
+| 5 | 156 | 2.8 | 771 | 13.8 |
+real 18.13
+user 102.66
+sys 3.76
+          2109079552  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              256453  page reclaims
+                   0  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   0  voluntary context switches
+              434904  involuntary context switches
+       1423003612863  instructions retired
+        370252467800  cycles elapsed
+          2108311472  peak memory footprint

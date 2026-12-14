@@ -1,0 +1,116 @@
+
+# cargo-vet audits file
+
+[[audits.allocator-api2]]
+who = "EzekielZero <ezekiel_Z3R0@proton.me>"
+criteria = "safe-to-deploy"
+delta = "0.2.21 -> 0.2.22"
+notes = "Diff read in full by an AI coding agent on behalf of the maintainer. Manifest reorder; one unsafe expression rewritten as an equivalent explicit reborrow."
+
+[[audits.anyhow]]
+who = "EzekielZero <ezekiel_Z3R0@proton.me>"
+criteria = "safe-to-deploy"
+delta = "1.0.103 -> 1.0.105"
+notes = "Diff read in full by an AI coding agent on behalf of the maintainer. New unsafe fn boxed_reallocate_boxed mirrors object_reallocate_boxed for the BoxedError vtable only and unwraps the inner box; ptr.rs drops an unsafe block for NonNull::from(Box::leak)."
+
+[[audits.autocfg]]
+who = "EzekielZero <ezekiel_Z3R0@proton.me>"
+criteria = "safe-to-deploy"
+delta = "1.5.0 -> 1.5.1"
+notes = "Diff read in full by an AI coding agent on behalf of the maintainer. Test-only: shell wrapper script replaced by a Rust harness-free test."
+
+[[audits.cfg-if]]
+who = "EzekielZero <ezekiel_Z3R0@proton.me>"
+criteria = "safe-to-deploy"
+delta = "1.0.4 -> 1.0.5"
+notes = "Diff read in full by an AI coding agent on behalf of the maintainer. Deprecation notice in docs and CI action bumps."
+
+[[audits.crypto-common]]
+who = "EzekielZero <ezekiel_Z3R0@proton.me>"
+criteria = "safe-to-deploy"
+delta = "0.1.6 -> 0.1.7"
+notes = "Diff read in full by an AI coding agent on behalf of the maintainer. Pins generic-array to =0.14.7; manifest normalization."
+
+[[audits.equivalent]]
+who = "EzekielZero <ezekiel_Z3R0@proton.me>"
+criteria = "safe-to-deploy"
+delta = "1.0.2 -> 1.0.3"
+notes = "Diff read in full by an AI coding agent on behalf of the maintainer. Doc comments only."
+
+[[audits.errno]]
+who = "EzekielZero <ezekiel_Z3R0@proton.me>"
+criteria = "safe-to-deploy"
+delta = "0.3.14 -> 0.3.15"
+notes = "Diff read in full by an AI coding agent on behalf of the maintainer. Adds target cfgs to the existing errno_location link_name list; docs."
+
+[[audits.lazy_static]]
+who = "EzekielZero <ezekiel_Z3R0@proton.me>"
+criteria = "safe-to-deploy"
+delta = "1.5.0 -> 1.5.1"
+notes = "Diff read in full by an AI coding agent on behalf of the maintainer. Deprecation notice and docs; manifest normalization."
+
+[[audits.num-integer]]
+who = "EzekielZero <ezekiel_Z3R0@proton.me>"
+criteria = "safe-to-deploy"
+delta = "0.1.46 -> 0.1.47"
+notes = "Diff read in full by an AI coding agent on behalf of the maintainer. 128-bit sqrt via Karatsuba in safe code; tests and docs."
+
+[[audits.proc-macro2]]
+who = "EzekielZero <ezekiel_Z3R0@proton.me>"
+criteria = "safe-to-deploy"
+delta = "1.0.106 -> 1.0.107"
+notes = "Diff read in full by an AI coding agent on behalf of the maintainer. MSRV bump, doc links, two clippy refactors with no behavior change."
+
+[[audits.rand]]
+who = "EzekielZero <ezekiel_Z3R0@proton.me>"
+criteria = "safe-to-deploy"
+delta = "0.8.6 -> 0.8.8"
+notes = "Diff read in full by an AI coding agent on behalf of the maintainer. Rejects out-of-range UniformChar on deserialize (safety fix); tests."
+
+[[audits.rand_xorshift]]
+who = "EzekielZero <ezekiel_Z3R0@proton.me>"
+criteria = "safe-to-run"
+delta = "0.4.0 -> 0.5.0"
+notes = "Diff read in full by an AI coding agent on behalf of the maintainer. Port to rand_core 0.10 traits; forbid(unsafe_code) retained."
+
+[[audits.rusty-fork]]
+who = "EzekielZero <ezekiel_Z3R0@proton.me>"
+criteria = "safe-to-run"
+delta = "0.3.0 -> 0.3.1"
+notes = "Diff read in full by an AI coding agent on behalf of the maintainer. Adds newer libtest flags to the known-flags table."
+
+[[audits.serde]]
+who = "EzekielZero <ezekiel_Z3R0@proton.me>"
+criteria = "safe-to-deploy"
+delta = "1.0.228 -> 1.0.230"
+notes = "Diff read in full by an AI coding agent on behalf of the maintainer. Same changes as serde_core 1.0.230 plus format-string cleanups in private de/ser."
+
+[[audits.serde_core]]
+who = "EzekielZero <ezekiel_Z3R0@proton.me>"
+criteria = "safe-to-deploy"
+delta = "1.0.228 -> 1.0.230"
+notes = "Diff read in full by an AI coding agent on behalf of the maintainer. Removes cfgs for rustc < 1.64 in build.rs and cfg gates; format-string and clippy cleanups; no unsafe or I/O added."
+
+[[audits.sha3]]
+who = "EzekielZero <ezekiel_Z3R0@proton.me>"
+criteria = "safe-to-deploy"
+delta = "0.10.8 -> 0.10.9"
+notes = "Diff read in full by an AI coding agent on behalf of the maintainer. cSHAKE init uses LazyBuffer; optional zeroize-on-drop of the state; no unsafe."
+
+[[audits.slab]]
+who = "EzekielZero <ezekiel_Z3R0@proton.me>"
+criteria = "safe-to-deploy"
+delta = "0.4.11 -> 0.4.12"
+notes = "Diff read in full by an AI coding agent on behalf of the maintainer. try_remove restructured in safe code with the same behavior; docs."
+
+[[audits.toml_datetime]]
+who = "EzekielZero <ezekiel_Z3R0@proton.me>"
+criteria = "safe-to-run"
+delta = "1.1.1+spec-1.1.0 -> 1.1.3+spec-1.1.0"
+notes = "Diff read in full by an AI coding agent on behalf of the maintainer. Adds a size_hint to the datetime MapAccess."
+
+[[audits.version_check]]
+who = "EzekielZero <ezekiel_Z3R0@proton.me>"
+criteria = "safe-to-deploy"
+delta = "0.9.4 -> 0.9.5"
+notes = "Diff read in full by an AI coding agent on behalf of the maintainer. Docs only."

@@ -1,0 +1,29 @@
+[package]
+name = "mozagad"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+default = []
+metal = ["mozaga-node/metal"]
+
+[dependencies]
+mozaga-node.workspace = true
+mozaga-primitives.workspace = true
+mozaga-consensus.workspace = true
+mozaga-p2p.workspace = true
+mozaga-rpc.workspace = true
+mozaga-mempool.workspace = true
+mozaga-wallet.workspace = true
+clap.workspace = true
+tokio.workspace = true
+anyhow.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+zeroize.workspace = true

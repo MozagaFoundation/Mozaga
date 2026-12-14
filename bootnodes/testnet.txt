@@ -1,0 +1,2 @@
+# Mozaga v2 testnet bootnodes: one public TCP host:port (or .onion:port) per line.
+# No public testnet yet; add its seed nodes here when it launches.

@@ -1,0 +1,2047 @@
+cargo deny --locked check
+warning[license-not-encountered]: license was not encountered
+   ┌─ <repo>/deny.toml:24:6
+   │
+24 │     "CDLA-Permissive-2.0",
+   │      ━━━━━━━━━━━━━━━━━━━ unmatched license allowance
+
+warning[license-not-encountered]: license was not encountered
+   ┌─ <repo>/deny.toml:19:6
+   │
+19 │     "ISC",
+   │      ━━━ unmatched license allowance
+
+warning[license-not-encountered]: license was not encountered
+   ┌─ <repo>/deny.toml:23:6
+   │
+23 │     "MPL-2.0",
+   │      ━━━━━━━ unmatched license allowance
+
+warning[duplicate]: found 2 duplicate entries for crate 'block-buffer'
+   ┌─ <repo>/Cargo.lock:23:1
+   │  
+23 │ ╭ block-buffer 0.10.4 registry+https://github.com/rust-lang/crates.io-index
+24 │ │ block-buffer 0.12.1 registry+https://github.com/rust-lang/crates.io-index
+   │ ╰─────────────────────────────────────────────────────────────────────────┘ lock entries
+   │  
+   ├ block-buffer v0.10.4
+     └── digest v0.10.7
+         └── sha3 v0.10.9
+             └── classic-mceliece-rust v3.1.0
+                 └── mozaga-crypto v0.2.0
+                     ├── mozaga-keygen v0.2.0
+                     ├── mozaga-ledger v0.2.0
+                     │   ├── mozaga-node v0.2.0
+                     │   │   └── mozagad v0.2.0
+                     │   ├── mozaga-storage v0.2.0
+                     │   │   └── mozaga-node v0.2.0 (*)
+                     │   ├── mozaga-wallet v0.2.0
+                     │   │   ├── mozaga-keygen v0.2.0 (*)
+                     │   │   ├── mozaga-node v0.2.0 (*)
+                     │   │   ├── mozaga-wallet-cli v0.2.0
+                     │   │   └── mozagad v0.2.0 (*)
+                     │   └── mozaga-zk v0.2.0
+                     │       ├── mozaga-node v0.2.0 (*)
+                     │       └── mozaga-wallet v0.2.0 (*)
+                     ├── (dev) mozaga-node v0.2.0 (*)
+                     ├── mozaga-p2p v0.2.0
+                     │   ├── mozaga-keygen v0.2.0 (*)
+                     │   ├── mozaga-node v0.2.0 (*)
+                     │   └── mozagad v0.2.0 (*)
+                     ├── mozaga-primitives v0.2.0
+                     │   ├── mozaga-consensus v0.2.0
+                     │   │   ├── mozaga-ledger v0.2.0 (*)
+                     │   │   ├── mozaga-node v0.2.0 (*)
+                     │   │   ├── mozaga-storage v0.2.0 (*)
+                     │   │   ├── mozaga-wallet v0.2.0 (*)
+                     │   │   ├── mozaga-wallet-cli v0.2.0 (*)
+                     │   │   └── mozagad v0.2.0 (*)
+                     │   ├── mozaga-ledger v0.2.0 (*)
+                     │   ├── mozaga-mempool v0.2.0
+                     │   │   ├── mozaga-node v0.2.0 (*)
+                     │   │   └── mozagad v0.2.0 (*)
+                     │   ├── mozaga-node v0.2.0 (*)
+                     │   ├── mozaga-p2p v0.2.0 (*)
+                     │   ├── mozaga-storage v0.2.0 (*)
+                     │   ├── mozaga-wallet v0.2.0 (*)
+                     │   ├── mozaga-wallet-cli v0.2.0 (*)
+                     │   ├── mozaga-zk v0.2.0 (*)
+                     │   └── mozagad v0.2.0 (*)
+                     ├── mozaga-wallet v0.2.0 (*)
+                     ├── mozaga-wallet-cli v0.2.0 (*)
+                     └── mozaga-zk v0.2.0 (*)
+   ├ block-buffer v0.12.1
+     ├── cipher v0.5.2
+     │   ├── aes v0.9.4
+     │   │   └── aes-gcm v0.11.1
+     │   │       └── mozaga-crypto v0.2.0
+     │   │           ├── mozaga-keygen v0.2.0
+     │   │           ├── mozaga-ledger v0.2.0
+     │   │           │   ├── mozaga-node v0.2.0
+     │   │           │   │   └── mozagad v0.2.0
+     │   │           │   ├── mozaga-storage v0.2.0
+     │   │           │   │   └── mozaga-node v0.2.0 (*)
+     │   │           │   ├── mozaga-wallet v0.2.0
+     │   │           │   │   ├── mozaga-keygen v0.2.0 (*)
+     │   │           │   │   ├── mozaga-node v0.2.0 (*)
+     │   │           │   │   ├── mozaga-wallet-cli v0.2.0
+     │   │           │   │   └── mozagad v0.2.0 (*)
+     │   │           │   └── mozaga-zk v0.2.0
+     │   │           │       ├── mozaga-node v0.2.0 (*)
+     │   │           │       └── mozaga-wallet v0.2.0 (*)
+     │   │           ├── (dev) mozaga-node v0.2.0 (*)
+     │   │           ├── mozaga-p2p v0.2.0
+     │   │           │   ├── mozaga-keygen v0.2.0 (*)
+     │   │           │   ├── mozaga-node v0.2.0 (*)
+     │   │           │   └── mozagad v0.2.0 (*)
+     │   │           ├── mozaga-primitives v0.2.0
+     │   │           │   ├── mozaga-consensus v0.2.0
+     │   │           │   │   ├── mozaga-ledger v0.2.0 (*)
+     │   │           │   │   ├── mozaga-node v0.2.0 (*)
+     │   │           │   │   ├── mozaga-storage v0.2.0 (*)
+     │   │           │   │   ├── mozaga-wallet v0.2.0 (*)
+     │   │           │   │   ├── mozaga-wallet-cli v0.2.0 (*)
+     │   │           │   │   └── mozagad v0.2.0 (*)
+     │   │           │   ├── mozaga-ledger v0.2.0 (*)
+     │   │           │   ├── mozaga-mempool v0.2.0
+     │   │           │   │   ├── mozaga-node v0.2.0 (*)
+     │   │           │   │   └── mozagad v0.2.0 (*)
+     │   │           │   ├── mozaga-node v0.2.0 (*)
+     │   │           │   ├── mozaga-p2p v0.2.0 (*)
+     │   │           │   ├── mozaga-storage v0.2.0 (*)
+     │   │           │   ├── mozaga-wallet v0.2.0 (*)
+     │   │           │   ├── mozaga-wallet-cli v0.2.0 (*)
+     │   │           │   ├── mozaga-zk v0.2.0 (*)
+     │   │           │   └── mozagad v0.2.0 (*)
+     │   │           ├── mozaga-wallet v0.2.0 (*)
+     │   │           ├── mozaga-wallet-cli v0.2.0 (*)
+     │   │           └── mozaga-zk v0.2.0 (*)
+     │   ├── aes-gcm v0.11.1 (*)
+     │   └── ctr v0.10.1
+     │       └── aes-gcm v0.11.1 (*)
+     └── digest v0.11.3
+         ├── blake2 v0.11.0
+         │   └── argon2 v0.6.0
+         │       └── mozaga-crypto v0.2.0 (*)
+         ├── hmac v0.13.0
+         │   ├── hkdf v0.13.0
+         │   │   └── mozaga-crypto v0.2.0 (*)
+         │   ├── mozaga-crypto v0.2.0 (*)
+         │   └── slh-dsa v0.2.0
+         │       └── mozaga-crypto v0.2.0 (*)
+         ├── lms-signature v0.1.0-rc.2
+         │   └── mozaga-crypto v0.2.0 (*)
+         ├── sha2 v0.11.3
+         │   ├── lms-signature v0.1.0-rc.2 (*)
+         │   ├── mozaga-crypto v0.2.0 (*)
+         │   └── slh-dsa v0.2.0 (*)
+         ├── sha3 v0.11.0
+         │   └── frodo-kem v0.1.0
+         │       └── mozaga-crypto v0.2.0 (*)
+         ├── sha3 v0.12.0
+         │   ├── ml-kem v0.3.4
+         │   │   └── mozaga-crypto v0.2.0 (*)
+         │   ├── mozaga-consensus v0.2.0 (*)
+         │   ├── mozaga-crypto v0.2.0 (*)
+         │   ├── mozaga-zaga v0.2.0
+         │   │   ├── mozaga-consensus v0.2.0 (*)
+         │   │   ├── mozaga-node v0.2.0 (*)
+         │   │   ├── mozaga-storage v0.2.0 (*)
+         │   │   └── (dev) mozaga-wallet v0.2.0 (*)
+         │   └── mozaga-zk v0.2.0 (*)
+         ├── shake v0.1.0
+         │   ├── ml-dsa v0.1.2
+         │   │   └── mozaga-crypto v0.2.0 (*)
+         │   ├── ml-kem v0.3.4 (*)
+         │   ├── mozaga-crypto v0.2.0 (*)
+         │   └── slh-dsa v0.2.0 (*)
+         ├── signature v3.0.0
+         │   ├── lms-signature v0.1.0-rc.2 (*)
+         │   ├── ml-dsa v0.1.2 (*)
+         │   └── slh-dsa v0.2.0 (*)
+         └── slh-dsa v0.2.0 (*)
+
+warning[duplicate]: found 2 duplicate entries for crate 'cpufeatures'
+   ┌─ <repo>/Cargo.lock:40:1
+   │  
+40 │ ╭ cpufeatures 0.2.17 registry+https://github.com/rust-lang/crates.io-index
+41 │ │ cpufeatures 0.3.1 registry+https://github.com/rust-lang/crates.io-index
+   │ ╰───────────────────────────────────────────────────────────────────────┘ lock entries
+   │  
+   ├ cpufeatures v0.2.17
+     └── keccak v0.1.6
+         └── sha3 v0.10.9
+             └── classic-mceliece-rust v3.1.0
+                 └── mozaga-crypto v0.2.0
+                     ├── mozaga-keygen v0.2.0
+                     ├── mozaga-ledger v0.2.0
+                     │   ├── mozaga-node v0.2.0
+                     │   │   └── mozagad v0.2.0
+                     │   ├── mozaga-storage v0.2.0
+                     │   │   └── mozaga-node v0.2.0 (*)
+                     │   ├── mozaga-wallet v0.2.0
+                     │   │   ├── mozaga-keygen v0.2.0 (*)
+                     │   │   ├── mozaga-node v0.2.0 (*)
+                     │   │   ├── mozaga-wallet-cli v0.2.0
+                     │   │   └── mozagad v0.2.0 (*)
+                     │   └── mozaga-zk v0.2.0
+                     │       ├── mozaga-node v0.2.0 (*)
+                     │       └── mozaga-wallet v0.2.0 (*)
+                     ├── (dev) mozaga-node v0.2.0 (*)
+                     ├── mozaga-p2p v0.2.0
+                     │   ├── mozaga-keygen v0.2.0 (*)
+                     │   ├── mozaga-node v0.2.0 (*)
+                     │   └── mozagad v0.2.0 (*)
+                     ├── mozaga-primitives v0.2.0
+                     │   ├── mozaga-consensus v0.2.0
+                     │   │   ├── mozaga-ledger v0.2.0 (*)
+                     │   │   ├── mozaga-node v0.2.0 (*)
+                     │   │   ├── mozaga-storage v0.2.0 (*)
+                     │   │   ├── mozaga-wallet v0.2.0 (*)
+                     │   │   ├── mozaga-wallet-cli v0.2.0 (*)
+                     │   │   └── mozagad v0.2.0 (*)
+                     │   ├── mozaga-ledger v0.2.0 (*)
+                     │   ├── mozaga-mempool v0.2.0
+                     │   │   ├── mozaga-node v0.2.0 (*)
+                     │   │   └── mozagad v0.2.0 (*)
+                     │   ├── mozaga-node v0.2.0 (*)
+                     │   ├── mozaga-p2p v0.2.0 (*)
+                     │   ├── mozaga-storage v0.2.0 (*)
+                     │   ├── mozaga-wallet v0.2.0 (*)
+                     │   ├── mozaga-wallet-cli v0.2.0 (*)
+                     │   ├── mozaga-zk v0.2.0 (*)
+                     │   └── mozagad v0.2.0 (*)
+                     ├── mozaga-wallet v0.2.0 (*)
+                     ├── mozaga-wallet-cli v0.2.0 (*)
+                     └── mozaga-zk v0.2.0 (*)
+   ├ cpufeatures v0.3.1
+     ├── aes v0.9.4
+     │   └── aes-gcm v0.11.1
+     │       └── mozaga-crypto v0.2.0
+     │           ├── mozaga-keygen v0.2.0
+     │           ├── mozaga-ledger v0.2.0
+     │           │   ├── mozaga-node v0.2.0
+     │           │   │   └── mozagad v0.2.0
+     │           │   ├── mozaga-storage v0.2.0
+     │           │   │   └── mozaga-node v0.2.0 (*)
+     │           │   ├── mozaga-wallet v0.2.0
+     │           │   │   ├── mozaga-keygen v0.2.0 (*)
+     │           │   │   ├── mozaga-node v0.2.0 (*)
+     │           │   │   ├── mozaga-wallet-cli v0.2.0
+     │           │   │   └── mozagad v0.2.0 (*)
+     │           │   └── mozaga-zk v0.2.0
+     │           │       ├── mozaga-node v0.2.0 (*)
+     │           │       └── mozaga-wallet v0.2.0 (*)
+     │           ├── (dev) mozaga-node v0.2.0 (*)
+     │           ├── mozaga-p2p v0.2.0
+     │           │   ├── mozaga-keygen v0.2.0 (*)
+     │           │   ├── mozaga-node v0.2.0 (*)
+     │           │   └── mozagad v0.2.0 (*)
+     │           ├── mozaga-primitives v0.2.0
+     │           │   ├── mozaga-consensus v0.2.0
+     │           │   │   ├── mozaga-ledger v0.2.0 (*)
+     │           │   │   ├── mozaga-node v0.2.0 (*)
+     │           │   │   ├── mozaga-storage v0.2.0 (*)
+     │           │   │   ├── mozaga-wallet v0.2.0 (*)
+     │           │   │   ├── mozaga-wallet-cli v0.2.0 (*)
+     │           │   │   └── mozagad v0.2.0 (*)
+     │           │   ├── mozaga-ledger v0.2.0 (*)
+     │           │   ├── mozaga-mempool v0.2.0
+     │           │   │   ├── mozaga-node v0.2.0 (*)
+     │           │   │   └── mozagad v0.2.0 (*)
+     │           │   ├── mozaga-node v0.2.0 (*)
+     │           │   ├── mozaga-p2p v0.2.0 (*)
+     │           │   ├── mozaga-storage v0.2.0 (*)
+     │           │   ├── mozaga-wallet v0.2.0 (*)
+     │           │   ├── mozaga-wallet-cli v0.2.0 (*)
+     │           │   ├── mozaga-zk v0.2.0 (*)
+     │           │   └── mozagad v0.2.0 (*)
+     │           ├── mozaga-wallet v0.2.0 (*)
+     │           ├── mozaga-wallet-cli v0.2.0 (*)
+     │           └── mozaga-zk v0.2.0 (*)
+     ├── argon2 v0.6.0
+     │   └── mozaga-crypto v0.2.0 (*)
+     ├── chacha20 v0.10.2
+     │   ├── proptest v1.12.0
+     │   │   ├── (dev) mozaga-consensus v0.2.0 (*)
+     │   │   ├── (dev) mozaga-ledger v0.2.0 (*)
+     │   │   ├── (dev) mozaga-mempool v0.2.0 (*)
+     │   │   ├── (dev) mozaga-p2p v0.2.0 (*)
+     │   │   └── (dev) mozaga-primitives v0.2.0 (*)
+     │   └── rand v0.10.4
+     │       ├── mozaga-crypto v0.2.0 (*)
+     │       ├── p3-field v0.9.0-rc.2
+     │       │   ├── mozaga-zk v0.2.0 (*)
+     │       │   ├── p3-air v0.9.0-rc.2
+     │       │   │   ├── mozaga-zk v0.2.0 (*)
+     │       │   │   ├── p3-batch-stark v0.9.0-rc.2
+     │       │   │   │   └── mozaga-zk v0.2.0 (*)
+     │       │   │   ├── p3-keccak-air v0.9.0-rc.2
+     │       │   │   │   └── mozaga-zk v0.2.0 (*)
+     │       │   │   ├── p3-lookup v0.9.0-rc.2
+     │       │   │   │   ├── mozaga-zk v0.2.0 (*)
+     │       │   │   │   └── p3-batch-stark v0.9.0-rc.2 (*)
+     │       │   │   ├── p3-security v0.9.0-rc.2
+     │       │   │   │   ├── p3-fri v0.9.0-rc.2
+     │       │   │   │   │   └── mozaga-zk v0.2.0 (*)
+     │       │   │   │   └── p3-uni-stark v0.9.0-rc.2
+     │       │   │   │       ├── mozaga-zk v0.2.0 (*)
+     │       │   │   │       └── p3-batch-stark v0.9.0-rc.2 (*)
+     │       │   │   └── p3-uni-stark v0.9.0-rc.2 (*)
+     │       │   ├── p3-batch-stark v0.9.0-rc.2 (*)
+     │       │   ├── p3-challenger v0.9.0-rc.2
+     │       │   │   ├── mozaga-zk v0.2.0 (*)
+     │       │   │   ├── p3-batch-stark v0.9.0-rc.2 (*)
+     │       │   │   ├── p3-fri v0.9.0-rc.2 (*)
+     │       │   │   └── p3-uni-stark v0.9.0-rc.2 (*)
+     │       │   ├── p3-commit v0.9.0-rc.2
+     │       │   │   ├── mozaga-zk v0.2.0 (*)
+     │       │   │   ├── p3-batch-stark v0.9.0-rc.2 (*)
+     │       │   │   ├── p3-fri v0.9.0-rc.2 (*)
+     │       │   │   ├── p3-merkle-tree v0.9.0-rc.2
+     │       │   │   │   └── mozaga-zk v0.2.0 (*)
+     │       │   │   ├── p3-security v0.9.0-rc.2 (*)
+     │       │   │   └── p3-uni-stark v0.9.0-rc.2 (*)
+     │       │   ├── p3-dft v0.9.0-rc.2
+     │       │   │   ├── mozaga-zk v0.2.0 (*)
+     │       │   │   ├── p3-commit v0.9.0-rc.2 (*)
+     │       │   │   ├── p3-fri v0.9.0-rc.2 (*)
+     │       │   │   ├── p3-goldilocks v0.9.0-rc.2
+     │       │   │   │   └── mozaga-zk v0.2.0 (*)
+     │       │   │   └── p3-mds v0.9.0-rc.2
+     │       │   │       ├── p3-goldilocks v0.9.0-rc.2 (*)
+     │       │   │       ├── p3-poseidon1 v0.9.0-rc.2
+     │       │   │       │   └── p3-goldilocks v0.9.0-rc.2 (*)
+     │       │   │       └── p3-poseidon2 v0.9.0-rc.2
+     │       │   │           └── p3-goldilocks v0.9.0-rc.2 (*)
+     │       │   ├── p3-fri v0.9.0-rc.2 (*)
+     │       │   ├── p3-goldilocks v0.9.0-rc.2 (*)
+     │       │   ├── p3-keccak-air v0.9.0-rc.2 (*)
+     │       │   ├── p3-lookup v0.9.0-rc.2 (*)
+     │       │   ├── p3-matrix v0.9.0-rc.2
+     │       │   │   ├── mozaga-zk v0.2.0 (*)
+     │       │   │   ├── p3-air v0.9.0-rc.2 (*)
+     │       │   │   ├── p3-batch-stark v0.9.0-rc.2 (*)
+     │       │   │   ├── p3-commit v0.9.0-rc.2 (*)
+     │       │   │   ├── p3-dft v0.9.0-rc.2 (*)
+     │       │   │   ├── p3-fri v0.9.0-rc.2 (*)
+     │       │   │   ├── p3-keccak-air v0.9.0-rc.2 (*)
+     │       │   │   ├── p3-lookup v0.9.0-rc.2 (*)
+     │       │   │   ├── p3-merkle-tree v0.9.0-rc.2 (*)
+     │       │   │   └── p3-uni-stark v0.9.0-rc.2 (*)
+     │       │   ├── p3-mds v0.9.0-rc.2 (*)
+     │       │   ├── p3-merkle-tree v0.9.0-rc.2 (*)
+     │       │   ├── p3-poseidon1 v0.9.0-rc.2 (*)
+     │       │   ├── p3-poseidon2 v0.9.0-rc.2 (*)
+     │       │   ├── p3-security v0.9.0-rc.2 (*)
+     │       │   ├── p3-symmetric v0.9.0-rc.2
+     │       │   │   ├── mozaga-zk v0.2.0 (*)
+     │       │   │   ├── p3-challenger v0.9.0-rc.2 (*)
+     │       │   │   ├── p3-goldilocks v0.9.0-rc.2 (*)
+     │       │   │   ├── p3-keccak v0.9.0-rc.2
+     │       │   │   │   ├── mozaga-zk v0.2.0 (*)
+     │       │   │   │   └── p3-challenger v0.9.0-rc.2 (*)
+     │       │   │   ├── p3-mds v0.9.0-rc.2 (*)
+     │       │   │   ├── p3-merkle-tree v0.9.0-rc.2 (*)
+     │       │   │   ├── p3-poseidon1 v0.9.0-rc.2 (*)
+     │       │   │   └── p3-poseidon2 v0.9.0-rc.2 (*)
+     │       │   └── p3-uni-stark v0.9.0-rc.2 (*)
+     │       ├── p3-fri v0.9.0-rc.2 (*)
+     │       ├── p3-goldilocks v0.9.0-rc.2 (*)
+     │       ├── p3-keccak-air v0.9.0-rc.2 (*)
+     │       ├── p3-matrix v0.9.0-rc.2 (*)
+     │       ├── p3-mds v0.9.0-rc.2 (*)
+     │       ├── p3-merkle-tree v0.9.0-rc.2 (*)
+     │       ├── p3-poseidon1 v0.9.0-rc.2 (*)
+     │       ├── p3-poseidon2 v0.9.0-rc.2 (*)
+     │       └── proptest v1.12.0 (*)
+     ├── curve25519-dalek v5.1.0
+     │   └── x25519-dalek v3.0.0
+     │       └── mozaga-p2p v0.2.0 (*)
+     ├── keccak v0.2.2
+     │   ├── sha3 v0.11.0
+     │   │   └── frodo-kem v0.1.0
+     │   │       └── mozaga-crypto v0.2.0 (*)
+     │   ├── sha3 v0.12.0
+     │   │   ├── ml-kem v0.3.4
+     │   │   │   └── mozaga-crypto v0.2.0 (*)
+     │   │   ├── mozaga-consensus v0.2.0 (*)
+     │   │   ├── mozaga-crypto v0.2.0 (*)
+     │   │   ├── mozaga-zaga v0.2.0
+     │   │   │   ├── mozaga-consensus v0.2.0 (*)
+     │   │   │   ├── mozaga-node v0.2.0 (*)
+     │   │   │   ├── mozaga-storage v0.2.0 (*)
+     │   │   │   └── (dev) mozaga-wallet v0.2.0 (*)
+     │   │   └── mozaga-zk v0.2.0 (*)
+     │   └── shake v0.1.0
+     │       ├── ml-dsa v0.1.2
+     │       │   └── mozaga-crypto v0.2.0 (*)
+     │       ├── ml-kem v0.3.4 (*)
+     │       ├── mozaga-crypto v0.2.0 (*)
+     │       └── slh-dsa v0.2.0
+     │           └── mozaga-crypto v0.2.0 (*)
+     ├── p3-keccak v0.9.0-rc.2 (*)
+     ├── polyval v0.7.3
+     │   └── ghash v0.6.0
+     │       └── aes-gcm v0.11.1 (*)
+     └── sha2 v0.11.3
+         ├── lms-signature v0.1.0-rc.2
+         │   └── mozaga-crypto v0.2.0 (*)
+         ├── mozaga-crypto v0.2.0 (*)
+         └── slh-dsa v0.2.0 (*)
+
+warning[duplicate]: found 2 duplicate entries for crate 'crypto-common'
+   ┌─ <repo>/Cargo.lock:46:1
+   │  
+46 │ ╭ crypto-common 0.1.7 registry+https://github.com/rust-lang/crates.io-index
+47 │ │ crypto-common 0.2.2 registry+https://github.com/rust-lang/crates.io-index
+   │ ╰─────────────────────────────────────────────────────────────────────────┘ lock entries
+   │  
+   ├ crypto-common v0.1.7
+     └── digest v0.10.7
+         └── sha3 v0.10.9
+             └── classic-mceliece-rust v3.1.0
+                 └── mozaga-crypto v0.2.0
+                     ├── mozaga-keygen v0.2.0
+                     ├── mozaga-ledger v0.2.0
+                     │   ├── mozaga-node v0.2.0
+                     │   │   └── mozagad v0.2.0
+                     │   ├── mozaga-storage v0.2.0
+                     │   │   └── mozaga-node v0.2.0 (*)
+                     │   ├── mozaga-wallet v0.2.0
+                     │   │   ├── mozaga-keygen v0.2.0 (*)
+                     │   │   ├── mozaga-node v0.2.0 (*)
+                     │   │   ├── mozaga-wallet-cli v0.2.0
+                     │   │   └── mozagad v0.2.0 (*)
+                     │   └── mozaga-zk v0.2.0
+                     │       ├── mozaga-node v0.2.0 (*)
+                     │       └── mozaga-wallet v0.2.0 (*)
+                     ├── (dev) mozaga-node v0.2.0 (*)
+                     ├── mozaga-p2p v0.2.0
+                     │   ├── mozaga-keygen v0.2.0 (*)
+                     │   ├── mozaga-node v0.2.0 (*)
+                     │   └── mozagad v0.2.0 (*)
+                     ├── mozaga-primitives v0.2.0
+                     │   ├── mozaga-consensus v0.2.0
+                     │   │   ├── mozaga-ledger v0.2.0 (*)
+                     │   │   ├── mozaga-node v0.2.0 (*)
+                     │   │   ├── mozaga-storage v0.2.0 (*)
+                     │   │   ├── mozaga-wallet v0.2.0 (*)
+                     │   │   ├── mozaga-wallet-cli v0.2.0 (*)
+                     │   │   └── mozagad v0.2.0 (*)
+                     │   ├── mozaga-ledger v0.2.0 (*)
+                     │   ├── mozaga-mempool v0.2.0
+                     │   │   ├── mozaga-node v0.2.0 (*)
+                     │   │   └── mozagad v0.2.0 (*)
+                     │   ├── mozaga-node v0.2.0 (*)
+                     │   ├── mozaga-p2p v0.2.0 (*)
+                     │   ├── mozaga-storage v0.2.0 (*)
+                     │   ├── mozaga-wallet v0.2.0 (*)
+                     │   ├── mozaga-wallet-cli v0.2.0 (*)
+                     │   ├── mozaga-zk v0.2.0 (*)
+                     │   └── mozagad v0.2.0 (*)
+                     ├── mozaga-wallet v0.2.0 (*)
+                     ├── mozaga-wallet-cli v0.2.0 (*)
+                     └── mozaga-zk v0.2.0 (*)
+   ├ crypto-common v0.2.2
+     ├── aead v0.6.1
+     │   └── aes-gcm v0.11.1
+     │       └── mozaga-crypto v0.2.0
+     │           ├── mozaga-keygen v0.2.0
+     │           ├── mozaga-ledger v0.2.0
+     │           │   ├── mozaga-node v0.2.0
+     │           │   │   └── mozagad v0.2.0
+     │           │   ├── mozaga-storage v0.2.0
+     │           │   │   └── mozaga-node v0.2.0 (*)
+     │           │   ├── mozaga-wallet v0.2.0
+     │           │   │   ├── mozaga-keygen v0.2.0 (*)
+     │           │   │   ├── mozaga-node v0.2.0 (*)
+     │           │   │   ├── mozaga-wallet-cli v0.2.0
+     │           │   │   └── mozagad v0.2.0 (*)
+     │           │   └── mozaga-zk v0.2.0
+     │           │       ├── mozaga-node v0.2.0 (*)
+     │           │       └── mozaga-wallet v0.2.0 (*)
+     │           ├── (dev) mozaga-node v0.2.0 (*)
+     │           ├── mozaga-p2p v0.2.0
+     │           │   ├── mozaga-keygen v0.2.0 (*)
+     │           │   ├── mozaga-node v0.2.0 (*)
+     │           │   └── mozagad v0.2.0 (*)
+     │           ├── mozaga-primitives v0.2.0
+     │           │   ├── mozaga-consensus v0.2.0
+     │           │   │   ├── mozaga-ledger v0.2.0 (*)
+     │           │   │   ├── mozaga-node v0.2.0 (*)
+     │           │   │   ├── mozaga-storage v0.2.0 (*)
+     │           │   │   ├── mozaga-wallet v0.2.0 (*)
+     │           │   │   ├── mozaga-wallet-cli v0.2.0 (*)
+     │           │   │   └── mozagad v0.2.0 (*)
+     │           │   ├── mozaga-ledger v0.2.0 (*)
+     │           │   ├── mozaga-mempool v0.2.0
+     │           │   │   ├── mozaga-node v0.2.0 (*)
+     │           │   │   └── mozagad v0.2.0 (*)
+     │           │   ├── mozaga-node v0.2.0 (*)
+     │           │   ├── mozaga-p2p v0.2.0 (*)
+     │           │   ├── mozaga-storage v0.2.0 (*)
+     │           │   ├── mozaga-wallet v0.2.0 (*)
+     │           │   ├── mozaga-wallet-cli v0.2.0 (*)
+     │           │   ├── mozaga-zk v0.2.0 (*)
+     │           │   └── mozagad v0.2.0 (*)
+     │           ├── mozaga-wallet v0.2.0 (*)
+     │           ├── mozaga-wallet-cli v0.2.0 (*)
+     │           └── mozaga-zk v0.2.0 (*)
+     ├── cipher v0.5.2
+     │   ├── aes v0.9.4
+     │   │   └── aes-gcm v0.11.1 (*)
+     │   ├── aes-gcm v0.11.1 (*)
+     │   └── ctr v0.10.1
+     │       └── aes-gcm v0.11.1 (*)
+     ├── digest v0.11.3
+     │   ├── blake2 v0.11.0
+     │   │   └── argon2 v0.6.0
+     │   │       └── mozaga-crypto v0.2.0 (*)
+     │   ├── hmac v0.13.0
+     │   │   ├── hkdf v0.13.0
+     │   │   │   └── mozaga-crypto v0.2.0 (*)
+     │   │   ├── mozaga-crypto v0.2.0 (*)
+     │   │   └── slh-dsa v0.2.0
+     │   │       └── mozaga-crypto v0.2.0 (*)
+     │   ├── lms-signature v0.1.0-rc.2
+     │   │   └── mozaga-crypto v0.2.0 (*)
+     │   ├── sha2 v0.11.3
+     │   │   ├── lms-signature v0.1.0-rc.2 (*)
+     │   │   ├── mozaga-crypto v0.2.0 (*)
+     │   │   └── slh-dsa v0.2.0 (*)
+     │   ├── sha3 v0.11.0
+     │   │   └── frodo-kem v0.1.0
+     │   │       └── mozaga-crypto v0.2.0 (*)
+     │   ├── sha3 v0.12.0
+     │   │   ├── ml-kem v0.3.4
+     │   │   │   └── mozaga-crypto v0.2.0 (*)
+     │   │   ├── mozaga-consensus v0.2.0 (*)
+     │   │   ├── mozaga-crypto v0.2.0 (*)
+     │   │   ├── mozaga-zaga v0.2.0
+     │   │   │   ├── mozaga-consensus v0.2.0 (*)
+     │   │   │   ├── mozaga-node v0.2.0 (*)
+     │   │   │   ├── mozaga-storage v0.2.0 (*)
+     │   │   │   └── (dev) mozaga-wallet v0.2.0 (*)
+     │   │   └── mozaga-zk v0.2.0 (*)
+     │   ├── shake v0.1.0
+     │   │   ├── ml-dsa v0.1.2
+     │   │   │   └── mozaga-crypto v0.2.0 (*)
+     │   │   ├── ml-kem v0.3.4 (*)
+     │   │   ├── mozaga-crypto v0.2.0 (*)
+     │   │   └── slh-dsa v0.2.0 (*)
+     │   ├── signature v3.0.0
+     │   │   ├── lms-signature v0.1.0-rc.2 (*)
+     │   │   ├── ml-dsa v0.1.2 (*)
+     │   │   └── slh-dsa v0.2.0 (*)
+     │   └── slh-dsa v0.2.0 (*)
+     ├── kem v0.3.0
+     │   └── ml-kem v0.3.4 (*)
+     ├── ml-dsa v0.1.2 (*)
+     └── universal-hash v0.6.1
+         └── polyval v0.7.3
+             └── ghash v0.6.0
+                 └── aes-gcm v0.11.1 (*)
+
+warning[duplicate]: found 2 duplicate entries for crate 'digest'
+   ┌─ <repo>/Cargo.lock:53:1
+   │  
+53 │ ╭ digest 0.10.7 registry+https://github.com/rust-lang/crates.io-index
+54 │ │ digest 0.11.3 registry+https://github.com/rust-lang/crates.io-index
+   │ ╰───────────────────────────────────────────────────────────────────┘ lock entries
+   │  
+   ├ digest v0.10.7
+     └── sha3 v0.10.9
+         └── classic-mceliece-rust v3.1.0
+             └── mozaga-crypto v0.2.0
+                 ├── mozaga-keygen v0.2.0
+                 ├── mozaga-ledger v0.2.0
+                 │   ├── mozaga-node v0.2.0
+                 │   │   └── mozagad v0.2.0
+                 │   ├── mozaga-storage v0.2.0
+                 │   │   └── mozaga-node v0.2.0 (*)
+                 │   ├── mozaga-wallet v0.2.0
+                 │   │   ├── mozaga-keygen v0.2.0 (*)
+                 │   │   ├── mozaga-node v0.2.0 (*)
+                 │   │   ├── mozaga-wallet-cli v0.2.0
+                 │   │   └── mozagad v0.2.0 (*)
+                 │   └── mozaga-zk v0.2.0
+                 │       ├── mozaga-node v0.2.0 (*)
+                 │       └── mozaga-wallet v0.2.0 (*)
+                 ├── (dev) mozaga-node v0.2.0 (*)
+                 ├── mozaga-p2p v0.2.0
+                 │   ├── mozaga-keygen v0.2.0 (*)
+                 │   ├── mozaga-node v0.2.0 (*)
+                 │   └── mozagad v0.2.0 (*)
+                 ├── mozaga-primitives v0.2.0
+                 │   ├── mozaga-consensus v0.2.0
+                 │   │   ├── mozaga-ledger v0.2.0 (*)
+                 │   │   ├── mozaga-node v0.2.0 (*)
+                 │   │   ├── mozaga-storage v0.2.0 (*)
+                 │   │   ├── mozaga-wallet v0.2.0 (*)
+                 │   │   ├── mozaga-wallet-cli v0.2.0 (*)
+                 │   │   └── mozagad v0.2.0 (*)
+                 │   ├── mozaga-ledger v0.2.0 (*)
+                 │   ├── mozaga-mempool v0.2.0
+                 │   │   ├── mozaga-node v0.2.0 (*)
+                 │   │   └── mozagad v0.2.0 (*)
+                 │   ├── mozaga-node v0.2.0 (*)
+                 │   ├── mozaga-p2p v0.2.0 (*)
+                 │   ├── mozaga-storage v0.2.0 (*)
+                 │   ├── mozaga-wallet v0.2.0 (*)
+                 │   ├── mozaga-wallet-cli v0.2.0 (*)
+                 │   ├── mozaga-zk v0.2.0 (*)
+                 │   └── mozagad v0.2.0 (*)
+                 ├── mozaga-wallet v0.2.0 (*)
+                 ├── mozaga-wallet-cli v0.2.0 (*)
+                 └── mozaga-zk v0.2.0 (*)
+   ├ digest v0.11.3
+     ├── blake2 v0.11.0
+     │   └── argon2 v0.6.0
+     │       └── mozaga-crypto v0.2.0
+     │           ├── mozaga-keygen v0.2.0
+     │           ├── mozaga-ledger v0.2.0
+     │           │   ├── mozaga-node v0.2.0
+     │           │   │   └── mozagad v0.2.0
+     │           │   ├── mozaga-storage v0.2.0
+     │           │   │   └── mozaga-node v0.2.0 (*)
+     │           │   ├── mozaga-wallet v0.2.0
+     │           │   │   ├── mozaga-keygen v0.2.0 (*)
+     │           │   │   ├── mozaga-node v0.2.0 (*)
+     │           │   │   ├── mozaga-wallet-cli v0.2.0
+     │           │   │   └── mozagad v0.2.0 (*)
+     │           │   └── mozaga-zk v0.2.0
+     │           │       ├── mozaga-node v0.2.0 (*)
+     │           │       └── mozaga-wallet v0.2.0 (*)
+     │           ├── (dev) mozaga-node v0.2.0 (*)
+     │           ├── mozaga-p2p v0.2.0
+     │           │   ├── mozaga-keygen v0.2.0 (*)
+     │           │   ├── mozaga-node v0.2.0 (*)
+     │           │   └── mozagad v0.2.0 (*)
+     │           ├── mozaga-primitives v0.2.0
+     │           │   ├── mozaga-consensus v0.2.0
+     │           │   │   ├── mozaga-ledger v0.2.0 (*)
+     │           │   │   ├── mozaga-node v0.2.0 (*)
+     │           │   │   ├── mozaga-storage v0.2.0 (*)
+     │           │   │   ├── mozaga-wallet v0.2.0 (*)
+     │           │   │   ├── mozaga-wallet-cli v0.2.0 (*)
+     │           │   │   └── mozagad v0.2.0 (*)
+     │           │   ├── mozaga-ledger v0.2.0 (*)
+     │           │   ├── mozaga-mempool v0.2.0
+     │           │   │   ├── mozaga-node v0.2.0 (*)
+     │           │   │   └── mozagad v0.2.0 (*)
+     │           │   ├── mozaga-node v0.2.0 (*)
+     │           │   ├── mozaga-p2p v0.2.0 (*)
+     │           │   ├── mozaga-storage v0.2.0 (*)
+     │           │   ├── mozaga-wallet v0.2.0 (*)
+     │           │   ├── mozaga-wallet-cli v0.2.0 (*)
+     │           │   ├── mozaga-zk v0.2.0 (*)
+     │           │   └── mozagad v0.2.0 (*)
+     │           ├── mozaga-wallet v0.2.0 (*)
+     │           ├── mozaga-wallet-cli v0.2.0 (*)
+     │           └── mozaga-zk v0.2.0 (*)
+     ├── hmac v0.13.0
+     │   ├── hkdf v0.13.0
+     │   │   └── mozaga-crypto v0.2.0 (*)
+     │   ├── mozaga-crypto v0.2.0 (*)
+     │   └── slh-dsa v0.2.0
+     │       └── mozaga-crypto v0.2.0 (*)
+     ├── lms-signature v0.1.0-rc.2
+     │   └── mozaga-crypto v0.2.0 (*)
+     ├── sha2 v0.11.3
+     │   ├── lms-signature v0.1.0-rc.2 (*)
+     │   ├── mozaga-crypto v0.2.0 (*)
+     │   └── slh-dsa v0.2.0 (*)
+     ├── sha3 v0.11.0
+     │   └── frodo-kem v0.1.0
+     │       └── mozaga-crypto v0.2.0 (*)
+     ├── sha3 v0.12.0
+     │   ├── ml-kem v0.3.4
+     │   │   └── mozaga-crypto v0.2.0 (*)
+     │   ├── mozaga-consensus v0.2.0 (*)
+     │   ├── mozaga-crypto v0.2.0 (*)
+     │   ├── mozaga-zaga v0.2.0
+     │   │   ├── mozaga-consensus v0.2.0 (*)
+     │   │   ├── mozaga-node v0.2.0 (*)
+     │   │   ├── mozaga-storage v0.2.0 (*)
+     │   │   └── (dev) mozaga-wallet v0.2.0 (*)
+     │   └── mozaga-zk v0.2.0 (*)
+     ├── shake v0.1.0
+     │   ├── ml-dsa v0.1.2
+     │   │   └── mozaga-crypto v0.2.0 (*)
+     │   ├── ml-kem v0.3.4 (*)
+     │   ├── mozaga-crypto v0.2.0 (*)
+     │   └── slh-dsa v0.2.0 (*)
+     ├── signature v3.0.0
+     │   ├── lms-signature v0.1.0-rc.2 (*)
+     │   ├── ml-dsa v0.1.2 (*)
+     │   └── slh-dsa v0.2.0 (*)
+     └── slh-dsa v0.2.0 (*)
+
+warning[duplicate]: found 2 duplicate entries for crate 'keccak'
+   ┌─ <repo>/Cargo.lock:88:1
+   │  
+88 │ ╭ keccak 0.1.6 registry+https://github.com/rust-lang/crates.io-index
+89 │ │ keccak 0.2.2 registry+https://github.com/rust-lang/crates.io-index
+   │ ╰──────────────────────────────────────────────────────────────────┘ lock entries
+   │  
+   ├ keccak v0.1.6
+     └── sha3 v0.10.9
+         └── classic-mceliece-rust v3.1.0
+             └── mozaga-crypto v0.2.0
+                 ├── mozaga-keygen v0.2.0
+                 ├── mozaga-ledger v0.2.0
+                 │   ├── mozaga-node v0.2.0
+                 │   │   └── mozagad v0.2.0
+                 │   ├── mozaga-storage v0.2.0
+                 │   │   └── mozaga-node v0.2.0 (*)
+                 │   ├── mozaga-wallet v0.2.0
+                 │   │   ├── mozaga-keygen v0.2.0 (*)
+                 │   │   ├── mozaga-node v0.2.0 (*)
+                 │   │   ├── mozaga-wallet-cli v0.2.0
+                 │   │   └── mozagad v0.2.0 (*)
+                 │   └── mozaga-zk v0.2.0
+                 │       ├── mozaga-node v0.2.0 (*)
+                 │       └── mozaga-wallet v0.2.0 (*)
+                 ├── (dev) mozaga-node v0.2.0 (*)
+                 ├── mozaga-p2p v0.2.0
+                 │   ├── mozaga-keygen v0.2.0 (*)
+                 │   ├── mozaga-node v0.2.0 (*)
+                 │   └── mozagad v0.2.0 (*)
+                 ├── mozaga-primitives v0.2.0
+                 │   ├── mozaga-consensus v0.2.0
+                 │   │   ├── mozaga-ledger v0.2.0 (*)
+                 │   │   ├── mozaga-node v0.2.0 (*)
+                 │   │   ├── mozaga-storage v0.2.0 (*)
+                 │   │   ├── mozaga-wallet v0.2.0 (*)
+                 │   │   ├── mozaga-wallet-cli v0.2.0 (*)
+                 │   │   └── mozagad v0.2.0 (*)
+                 │   ├── mozaga-ledger v0.2.0 (*)
+                 │   ├── mozaga-mempool v0.2.0
+                 │   │   ├── mozaga-node v0.2.0 (*)
+                 │   │   └── mozagad v0.2.0 (*)
+                 │   ├── mozaga-node v0.2.0 (*)
+                 │   ├── mozaga-p2p v0.2.0 (*)
+                 │   ├── mozaga-storage v0.2.0 (*)
+                 │   ├── mozaga-wallet v0.2.0 (*)
+                 │   ├── mozaga-wallet-cli v0.2.0 (*)
+                 │   ├── mozaga-zk v0.2.0 (*)
+                 │   └── mozagad v0.2.0 (*)
+                 ├── mozaga-wallet v0.2.0 (*)
+                 ├── mozaga-wallet-cli v0.2.0 (*)
+                 └── mozaga-zk v0.2.0 (*)
+   ├ keccak v0.2.2
+     ├── sha3 v0.11.0
+     │   └── frodo-kem v0.1.0
+     │       └── mozaga-crypto v0.2.0
+     │           ├── mozaga-keygen v0.2.0
+     │           ├── mozaga-ledger v0.2.0
+     │           │   ├── mozaga-node v0.2.0
+     │           │   │   └── mozagad v0.2.0
+     │           │   ├── mozaga-storage v0.2.0
+     │           │   │   └── mozaga-node v0.2.0 (*)
+     │           │   ├── mozaga-wallet v0.2.0
+     │           │   │   ├── mozaga-keygen v0.2.0 (*)
+     │           │   │   ├── mozaga-node v0.2.0 (*)
+     │           │   │   ├── mozaga-wallet-cli v0.2.0
+     │           │   │   └── mozagad v0.2.0 (*)
+     │           │   └── mozaga-zk v0.2.0
+     │           │       ├── mozaga-node v0.2.0 (*)
+     │           │       └── mozaga-wallet v0.2.0 (*)
+     │           ├── (dev) mozaga-node v0.2.0 (*)
+     │           ├── mozaga-p2p v0.2.0
+     │           │   ├── mozaga-keygen v0.2.0 (*)
+     │           │   ├── mozaga-node v0.2.0 (*)
+     │           │   └── mozagad v0.2.0 (*)
+     │           ├── mozaga-primitives v0.2.0
+     │           │   ├── mozaga-consensus v0.2.0
+     │           │   │   ├── mozaga-ledger v0.2.0 (*)
+     │           │   │   ├── mozaga-node v0.2.0 (*)
+     │           │   │   ├── mozaga-storage v0.2.0 (*)
+     │           │   │   ├── mozaga-wallet v0.2.0 (*)
+     │           │   │   ├── mozaga-wallet-cli v0.2.0 (*)
+     │           │   │   └── mozagad v0.2.0 (*)
+     │           │   ├── mozaga-ledger v0.2.0 (*)
+     │           │   ├── mozaga-mempool v0.2.0
+     │           │   │   ├── mozaga-node v0.2.0 (*)
+     │           │   │   └── mozagad v0.2.0 (*)
+     │           │   ├── mozaga-node v0.2.0 (*)
+     │           │   ├── mozaga-p2p v0.2.0 (*)
+     │           │   ├── mozaga-storage v0.2.0 (*)
+     │           │   ├── mozaga-wallet v0.2.0 (*)
+     │           │   ├── mozaga-wallet-cli v0.2.0 (*)
+     │           │   ├── mozaga-zk v0.2.0 (*)
+     │           │   └── mozagad v0.2.0 (*)
+     │           ├── mozaga-wallet v0.2.0 (*)
+     │           ├── mozaga-wallet-cli v0.2.0 (*)
+     │           └── mozaga-zk v0.2.0 (*)
+     ├── sha3 v0.12.0
+     │   ├── ml-kem v0.3.4
+     │   │   └── mozaga-crypto v0.2.0 (*)
+     │   ├── mozaga-consensus v0.2.0 (*)
+     │   ├── mozaga-crypto v0.2.0 (*)
+     │   ├── mozaga-zaga v0.2.0
+     │   │   ├── mozaga-consensus v0.2.0 (*)
+     │   │   ├── mozaga-node v0.2.0 (*)
+     │   │   ├── mozaga-storage v0.2.0 (*)
+     │   │   └── (dev) mozaga-wallet v0.2.0 (*)
+     │   └── mozaga-zk v0.2.0 (*)
+     └── shake v0.1.0
+         ├── ml-dsa v0.1.2
+         │   └── mozaga-crypto v0.2.0 (*)
+         ├── ml-kem v0.3.4 (*)
+         ├── mozaga-crypto v0.2.0 (*)
+         └── slh-dsa v0.2.0
+             └── mozaga-crypto v0.2.0 (*)
+
+warning[duplicate]: found 2 duplicate entries for crate 'num-bigint'
+    ┌─ <repo>/Cargo.lock:122:1
+    │  
+122 │ ╭ num-bigint 0.4.8 registry+https://github.com/rust-lang/crates.io-index
+123 │ │ num-bigint 0.5.1 registry+https://github.com/rust-lang/crates.io-index
+    │ ╰──────────────────────────────────────────────────────────────────────┘ lock entries
+    │  
+    ├ num-bigint v0.4.8
+      ├── mozaga-consensus v0.2.0
+      │   ├── mozaga-ledger v0.2.0
+      │   │   ├── mozaga-node v0.2.0
+      │   │   │   └── mozagad v0.2.0
+      │   │   ├── mozaga-storage v0.2.0
+      │   │   │   └── mozaga-node v0.2.0 (*)
+      │   │   ├── mozaga-wallet v0.2.0
+      │   │   │   ├── mozaga-keygen v0.2.0
+      │   │   │   ├── mozaga-node v0.2.0 (*)
+      │   │   │   ├── mozaga-wallet-cli v0.2.0
+      │   │   │   └── mozagad v0.2.0 (*)
+      │   │   └── mozaga-zk v0.2.0
+      │   │       ├── mozaga-node v0.2.0 (*)
+      │   │       └── mozaga-wallet v0.2.0 (*)
+      │   ├── mozaga-node v0.2.0 (*)
+      │   ├── mozaga-storage v0.2.0 (*)
+      │   ├── mozaga-wallet v0.2.0 (*)
+      │   ├── mozaga-wallet-cli v0.2.0 (*)
+      │   └── mozagad v0.2.0 (*)
+      ├── (dev) mozaga-ledger v0.2.0 (*)
+      ├── mozaga-node v0.2.0 (*)
+      ├── mozaga-p2p v0.2.0
+      │   ├── mozaga-keygen v0.2.0 (*)
+      │   ├── mozaga-node v0.2.0 (*)
+      │   └── mozagad v0.2.0 (*)
+      ├── mozaga-primitives v0.2.0
+      │   ├── mozaga-consensus v0.2.0 (*)
+      │   ├── mozaga-ledger v0.2.0 (*)
+      │   ├── mozaga-mempool v0.2.0
+      │   │   ├── mozaga-node v0.2.0 (*)
+      │   │   └── mozagad v0.2.0 (*)
+      │   ├── mozaga-node v0.2.0 (*)
+      │   ├── mozaga-p2p v0.2.0 (*)
+      │   ├── mozaga-storage v0.2.0 (*)
+      │   ├── mozaga-wallet v0.2.0 (*)
+      │   ├── mozaga-wallet-cli v0.2.0 (*)
+      │   ├── mozaga-zk v0.2.0 (*)
+      │   └── mozagad v0.2.0 (*)
+      ├── mozaga-storage v0.2.0 (*)
+      ├── (dev) mozaga-wallet v0.2.0 (*)
+      └── mozaga-zaga v0.2.0
+          ├── mozaga-consensus v0.2.0 (*)
+          ├── mozaga-node v0.2.0 (*)
+          ├── mozaga-storage v0.2.0 (*)
+          └── (dev) mozaga-wallet v0.2.0 (*)
+    ├ num-bigint v0.5.1
+      ├── p3-field v0.9.0-rc.2
+      │   ├── mozaga-zk v0.2.0
+      │   │   ├── mozaga-node v0.2.0
+      │   │   │   └── mozagad v0.2.0
+      │   │   └── mozaga-wallet v0.2.0
+      │   │       ├── mozaga-keygen v0.2.0
+      │   │       ├── mozaga-node v0.2.0 (*)
+      │   │       ├── mozaga-wallet-cli v0.2.0
+      │   │       └── mozagad v0.2.0 (*)
+      │   ├── p3-air v0.9.0-rc.2
+      │   │   ├── mozaga-zk v0.2.0 (*)
+      │   │   ├── p3-batch-stark v0.9.0-rc.2
+      │   │   │   └── mozaga-zk v0.2.0 (*)
+      │   │   ├── p3-keccak-air v0.9.0-rc.2
+      │   │   │   └── mozaga-zk v0.2.0 (*)
+      │   │   ├── p3-lookup v0.9.0-rc.2
+      │   │   │   ├── mozaga-zk v0.2.0 (*)
+      │   │   │   └── p3-batch-stark v0.9.0-rc.2 (*)
+      │   │   ├── p3-security v0.9.0-rc.2
+      │   │   │   ├── p3-fri v0.9.0-rc.2
+      │   │   │   │   └── mozaga-zk v0.2.0 (*)
+      │   │   │   └── p3-uni-stark v0.9.0-rc.2
+      │   │   │       ├── mozaga-zk v0.2.0 (*)
+      │   │   │       └── p3-batch-stark v0.9.0-rc.2 (*)
+      │   │   └── p3-uni-stark v0.9.0-rc.2 (*)
+      │   ├── p3-batch-stark v0.9.0-rc.2 (*)
+      │   ├── p3-challenger v0.9.0-rc.2
+      │   │   ├── mozaga-zk v0.2.0 (*)
+      │   │   ├── p3-batch-stark v0.9.0-rc.2 (*)
+      │   │   ├── p3-fri v0.9.0-rc.2 (*)
+      │   │   └── p3-uni-stark v0.9.0-rc.2 (*)
+      │   ├── p3-commit v0.9.0-rc.2
+      │   │   ├── mozaga-zk v0.2.0 (*)
+      │   │   ├── p3-batch-stark v0.9.0-rc.2 (*)
+      │   │   ├── p3-fri v0.9.0-rc.2 (*)
+      │   │   ├── p3-merkle-tree v0.9.0-rc.2
+      │   │   │   └── mozaga-zk v0.2.0 (*)
+      │   │   ├── p3-security v0.9.0-rc.2 (*)
+      │   │   └── p3-uni-stark v0.9.0-rc.2 (*)
+      │   ├── p3-dft v0.9.0-rc.2
+      │   │   ├── mozaga-zk v0.2.0 (*)
+      │   │   ├── p3-commit v0.9.0-rc.2 (*)
+      │   │   ├── p3-fri v0.9.0-rc.2 (*)
+      │   │   ├── p3-goldilocks v0.9.0-rc.2
+      │   │   │   └── mozaga-zk v0.2.0 (*)
+      │   │   └── p3-mds v0.9.0-rc.2
+      │   │       ├── p3-goldilocks v0.9.0-rc.2 (*)
+      │   │       ├── p3-poseidon1 v0.9.0-rc.2
+      │   │       │   └── p3-goldilocks v0.9.0-rc.2 (*)
+      │   │       └── p3-poseidon2 v0.9.0-rc.2
+      │   │           └── p3-goldilocks v0.9.0-rc.2 (*)
+      │   ├── p3-fri v0.9.0-rc.2 (*)
+      │   ├── p3-goldilocks v0.9.0-rc.2 (*)
+      │   ├── p3-keccak-air v0.9.0-rc.2 (*)
+      │   ├── p3-lookup v0.9.0-rc.2 (*)
+      │   ├── p3-matrix v0.9.0-rc.2
+      │   │   ├── mozaga-zk v0.2.0 (*)
+      │   │   ├── p3-air v0.9.0-rc.2 (*)
+      │   │   ├── p3-batch-stark v0.9.0-rc.2 (*)
+      │   │   ├── p3-commit v0.9.0-rc.2 (*)
+      │   │   ├── p3-dft v0.9.0-rc.2 (*)
+      │   │   ├── p3-fri v0.9.0-rc.2 (*)
+      │   │   ├── p3-keccak-air v0.9.0-rc.2 (*)
+      │   │   ├── p3-lookup v0.9.0-rc.2 (*)
+      │   │   ├── p3-merkle-tree v0.9.0-rc.2 (*)
+      │   │   └── p3-uni-stark v0.9.0-rc.2 (*)
+      │   ├── p3-mds v0.9.0-rc.2 (*)
+      │   ├── p3-merkle-tree v0.9.0-rc.2 (*)
+      │   ├── p3-poseidon1 v0.9.0-rc.2 (*)
+      │   ├── p3-poseidon2 v0.9.0-rc.2 (*)
+      │   ├── p3-security v0.9.0-rc.2 (*)
+      │   ├── p3-symmetric v0.9.0-rc.2
+      │   │   ├── mozaga-zk v0.2.0 (*)
+      │   │   ├── p3-challenger v0.9.0-rc.2 (*)
+      │   │   ├── p3-goldilocks v0.9.0-rc.2 (*)
+      │   │   ├── p3-keccak v0.9.0-rc.2
+      │   │   │   ├── mozaga-zk v0.2.0 (*)
+      │   │   │   └── p3-challenger v0.9.0-rc.2 (*)
+      │   │   ├── p3-mds v0.9.0-rc.2 (*)
+      │   │   ├── p3-merkle-tree v0.9.0-rc.2 (*)
+      │   │   ├── p3-poseidon1 v0.9.0-rc.2 (*)
+      │   │   └── p3-poseidon2 v0.9.0-rc.2 (*)
+      │   └── p3-uni-stark v0.9.0-rc.2 (*)
+      ├── p3-goldilocks v0.9.0-rc.2 (*)
+      └── p3-lookup v0.9.0-rc.2 (*)
+
+warning[duplicate]: found 2 duplicate entries for crate 'rand'
+    ┌─ <repo>/Cargo.lock:169:1
+    │  
+169 │ ╭ rand 0.8.8 registry+https://github.com/rust-lang/crates.io-index
+170 │ │ rand 0.10.4 registry+https://github.com/rust-lang/crates.io-index
+    │ ╰─────────────────────────────────────────────────────────────────┘ lock entries
+    │  
+    ├ rand v0.8.8
+      └── classic-mceliece-rust v3.1.0
+          └── mozaga-crypto v0.2.0
+              ├── mozaga-keygen v0.2.0
+              ├── mozaga-ledger v0.2.0
+              │   ├── mozaga-node v0.2.0
+              │   │   └── mozagad v0.2.0
+              │   ├── mozaga-storage v0.2.0
+              │   │   └── mozaga-node v0.2.0 (*)
+              │   ├── mozaga-wallet v0.2.0
+              │   │   ├── mozaga-keygen v0.2.0 (*)
+              │   │   ├── mozaga-node v0.2.0 (*)
+              │   │   ├── mozaga-wallet-cli v0.2.0
+              │   │   └── mozagad v0.2.0 (*)
+              │   └── mozaga-zk v0.2.0
+              │       ├── mozaga-node v0.2.0 (*)
+              │       └── mozaga-wallet v0.2.0 (*)
+              ├── (dev) mozaga-node v0.2.0 (*)
+              ├── mozaga-p2p v0.2.0
+              │   ├── mozaga-keygen v0.2.0 (*)
+              │   ├── mozaga-node v0.2.0 (*)
+              │   └── mozagad v0.2.0 (*)
+              ├── mozaga-primitives v0.2.0
+              │   ├── mozaga-consensus v0.2.0
+              │   │   ├── mozaga-ledger v0.2.0 (*)
+              │   │   ├── mozaga-node v0.2.0 (*)
+              │   │   ├── mozaga-storage v0.2.0 (*)
+              │   │   ├── mozaga-wallet v0.2.0 (*)
+              │   │   ├── mozaga-wallet-cli v0.2.0 (*)
+              │   │   └── mozagad v0.2.0 (*)
+              │   ├── mozaga-ledger v0.2.0 (*)
+              │   ├── mozaga-mempool v0.2.0
+              │   │   ├── mozaga-node v0.2.0 (*)
+              │   │   └── mozagad v0.2.0 (*)
+              │   ├── mozaga-node v0.2.0 (*)
+              │   ├── mozaga-p2p v0.2.0 (*)
+              │   ├── mozaga-storage v0.2.0 (*)
+              │   ├── mozaga-wallet v0.2.0 (*)
+              │   ├── mozaga-wallet-cli v0.2.0 (*)
+              │   ├── mozaga-zk v0.2.0 (*)
+              │   └── mozagad v0.2.0 (*)
+              ├── mozaga-wallet v0.2.0 (*)
+              ├── mozaga-wallet-cli v0.2.0 (*)
+              └── mozaga-zk v0.2.0 (*)
+    ├ rand v0.10.4
+      ├── mozaga-crypto v0.2.0
+      │   ├── mozaga-keygen v0.2.0
+      │   ├── mozaga-ledger v0.2.0
+      │   │   ├── mozaga-node v0.2.0
+      │   │   │   └── mozagad v0.2.0
+      │   │   ├── mozaga-storage v0.2.0
+      │   │   │   └── mozaga-node v0.2.0 (*)
+      │   │   ├── mozaga-wallet v0.2.0
+      │   │   │   ├── mozaga-keygen v0.2.0 (*)
+      │   │   │   ├── mozaga-node v0.2.0 (*)
+      │   │   │   ├── mozaga-wallet-cli v0.2.0
+      │   │   │   └── mozagad v0.2.0 (*)
+      │   │   └── mozaga-zk v0.2.0
+      │   │       ├── mozaga-node v0.2.0 (*)
+      │   │       └── mozaga-wallet v0.2.0 (*)
+      │   ├── (dev) mozaga-node v0.2.0 (*)
+      │   ├── mozaga-p2p v0.2.0
+      │   │   ├── mozaga-keygen v0.2.0 (*)
+      │   │   ├── mozaga-node v0.2.0 (*)
+      │   │   └── mozagad v0.2.0 (*)
+      │   ├── mozaga-primitives v0.2.0
+      │   │   ├── mozaga-consensus v0.2.0
+      │   │   │   ├── mozaga-ledger v0.2.0 (*)
+      │   │   │   ├── mozaga-node v0.2.0 (*)
+      │   │   │   ├── mozaga-storage v0.2.0 (*)
+      │   │   │   ├── mozaga-wallet v0.2.0 (*)
+      │   │   │   ├── mozaga-wallet-cli v0.2.0 (*)
+      │   │   │   └── mozagad v0.2.0 (*)
+      │   │   ├── mozaga-ledger v0.2.0 (*)
+      │   │   ├── mozaga-mempool v0.2.0
+      │   │   │   ├── mozaga-node v0.2.0 (*)
+      │   │   │   └── mozagad v0.2.0 (*)
+      │   │   ├── mozaga-node v0.2.0 (*)
+      │   │   ├── mozaga-p2p v0.2.0 (*)
+      │   │   ├── mozaga-storage v0.2.0 (*)
+      │   │   ├── mozaga-wallet v0.2.0 (*)
+      │   │   ├── mozaga-wallet-cli v0.2.0 (*)
+      │   │   ├── mozaga-zk v0.2.0 (*)
+      │   │   └── mozagad v0.2.0 (*)
+      │   ├── mozaga-wallet v0.2.0 (*)
+      │   ├── mozaga-wallet-cli v0.2.0 (*)
+      │   └── mozaga-zk v0.2.0 (*)
+      ├── p3-field v0.9.0-rc.2
+      │   ├── mozaga-zk v0.2.0 (*)
+      │   ├── p3-air v0.9.0-rc.2
+      │   │   ├── mozaga-zk v0.2.0 (*)
+      │   │   ├── p3-batch-stark v0.9.0-rc.2
+      │   │   │   └── mozaga-zk v0.2.0 (*)
+      │   │   ├── p3-keccak-air v0.9.0-rc.2
+      │   │   │   └── mozaga-zk v0.2.0 (*)
+      │   │   ├── p3-lookup v0.9.0-rc.2
+      │   │   │   ├── mozaga-zk v0.2.0 (*)
+      │   │   │   └── p3-batch-stark v0.9.0-rc.2 (*)
+      │   │   ├── p3-security v0.9.0-rc.2
+      │   │   │   ├── p3-fri v0.9.0-rc.2
+      │   │   │   │   └── mozaga-zk v0.2.0 (*)
+      │   │   │   └── p3-uni-stark v0.9.0-rc.2
+      │   │   │       ├── mozaga-zk v0.2.0 (*)
+      │   │   │       └── p3-batch-stark v0.9.0-rc.2 (*)
+      │   │   └── p3-uni-stark v0.9.0-rc.2 (*)
+      │   ├── p3-batch-stark v0.9.0-rc.2 (*)
+      │   ├── p3-challenger v0.9.0-rc.2
+      │   │   ├── mozaga-zk v0.2.0 (*)
+      │   │   ├── p3-batch-stark v0.9.0-rc.2 (*)
+      │   │   ├── p3-fri v0.9.0-rc.2 (*)
+      │   │   └── p3-uni-stark v0.9.0-rc.2 (*)
+      │   ├── p3-commit v0.9.0-rc.2
+      │   │   ├── mozaga-zk v0.2.0 (*)
+      │   │   ├── p3-batch-stark v0.9.0-rc.2 (*)
+      │   │   ├── p3-fri v0.9.0-rc.2 (*)
+      │   │   ├── p3-merkle-tree v0.9.0-rc.2
+      │   │   │   └── mozaga-zk v0.2.0 (*)
+      │   │   ├── p3-security v0.9.0-rc.2 (*)
+      │   │   └── p3-uni-stark v0.9.0-rc.2 (*)
+      │   ├── p3-dft v0.9.0-rc.2
+      │   │   ├── mozaga-zk v0.2.0 (*)
+      │   │   ├── p3-commit v0.9.0-rc.2 (*)
+      │   │   ├── p3-fri v0.9.0-rc.2 (*)
+      │   │   ├── p3-goldilocks v0.9.0-rc.2
+      │   │   │   └── mozaga-zk v0.2.0 (*)
+      │   │   └── p3-mds v0.9.0-rc.2
+      │   │       ├── p3-goldilocks v0.9.0-rc.2 (*)
+      │   │       ├── p3-poseidon1 v0.9.0-rc.2
+      │   │       │   └── p3-goldilocks v0.9.0-rc.2 (*)
+      │   │       └── p3-poseidon2 v0.9.0-rc.2
+      │   │           └── p3-goldilocks v0.9.0-rc.2 (*)
+      │   ├── p3-fri v0.9.0-rc.2 (*)
+      │   ├── p3-goldilocks v0.9.0-rc.2 (*)
+      │   ├── p3-keccak-air v0.9.0-rc.2 (*)
+      │   ├── p3-lookup v0.9.0-rc.2 (*)
+      │   ├── p3-matrix v0.9.0-rc.2
+      │   │   ├── mozaga-zk v0.2.0 (*)
+      │   │   ├── p3-air v0.9.0-rc.2 (*)
+      │   │   ├── p3-batch-stark v0.9.0-rc.2 (*)
+      │   │   ├── p3-commit v0.9.0-rc.2 (*)
+      │   │   ├── p3-dft v0.9.0-rc.2 (*)
+      │   │   ├── p3-fri v0.9.0-rc.2 (*)
+      │   │   ├── p3-keccak-air v0.9.0-rc.2 (*)
+      │   │   ├── p3-lookup v0.9.0-rc.2 (*)
+      │   │   ├── p3-merkle-tree v0.9.0-rc.2 (*)
+      │   │   └── p3-uni-stark v0.9.0-rc.2 (*)
+      │   ├── p3-mds v0.9.0-rc.2 (*)
+      │   ├── p3-merkle-tree v0.9.0-rc.2 (*)
+      │   ├── p3-poseidon1 v0.9.0-rc.2 (*)
+      │   ├── p3-poseidon2 v0.9.0-rc.2 (*)
+      │   ├── p3-security v0.9.0-rc.2 (*)
+      │   ├── p3-symmetric v0.9.0-rc.2
+      │   │   ├── mozaga-zk v0.2.0 (*)
+      │   │   ├── p3-challenger v0.9.0-rc.2 (*)
+      │   │   ├── p3-goldilocks v0.9.0-rc.2 (*)
+      │   │   ├── p3-keccak v0.9.0-rc.2
+      │   │   │   ├── mozaga-zk v0.2.0 (*)
+      │   │   │   └── p3-challenger v0.9.0-rc.2 (*)
+      │   │   ├── p3-mds v0.9.0-rc.2 (*)
+      │   │   ├── p3-merkle-tree v0.9.0-rc.2 (*)
+      │   │   ├── p3-poseidon1 v0.9.0-rc.2 (*)
+      │   │   └── p3-poseidon2 v0.9.0-rc.2 (*)
+      │   └── p3-uni-stark v0.9.0-rc.2 (*)
+      ├── p3-fri v0.9.0-rc.2 (*)
+      ├── p3-goldilocks v0.9.0-rc.2 (*)
+      ├── p3-keccak-air v0.9.0-rc.2 (*)
+      ├── p3-matrix v0.9.0-rc.2 (*)
+      ├── p3-mds v0.9.0-rc.2 (*)
+      ├── p3-merkle-tree v0.9.0-rc.2 (*)
+      ├── p3-poseidon1 v0.9.0-rc.2 (*)
+      ├── p3-poseidon2 v0.9.0-rc.2 (*)
+      └── proptest v1.12.0
+          ├── (dev) mozaga-consensus v0.2.0 (*)
+          ├── (dev) mozaga-ledger v0.2.0 (*)
+          ├── (dev) mozaga-mempool v0.2.0 (*)
+          ├── (dev) mozaga-p2p v0.2.0 (*)
+          └── (dev) mozaga-primitives v0.2.0 (*)
+
+warning[duplicate]: found 2 duplicate entries for crate 'rand_core'
+    ┌─ <repo>/Cargo.lock:172:1
+    │  
+172 │ ╭ rand_core 0.6.4 registry+https://github.com/rust-lang/crates.io-index
+173 │ │ rand_core 0.10.1 registry+https://github.com/rust-lang/crates.io-index
+    │ ╰──────────────────────────────────────────────────────────────────────┘ lock entries
+    │  
+    ├ rand_core v0.6.4
+      ├── mozaga-crypto v0.2.0
+      │   ├── mozaga-keygen v0.2.0
+      │   ├── mozaga-ledger v0.2.0
+      │   │   ├── mozaga-node v0.2.0
+      │   │   │   └── mozagad v0.2.0
+      │   │   ├── mozaga-storage v0.2.0
+      │   │   │   └── mozaga-node v0.2.0 (*)
+      │   │   ├── mozaga-wallet v0.2.0
+      │   │   │   ├── mozaga-keygen v0.2.0 (*)
+      │   │   │   ├── mozaga-node v0.2.0 (*)
+      │   │   │   ├── mozaga-wallet-cli v0.2.0
+      │   │   │   └── mozagad v0.2.0 (*)
+      │   │   └── mozaga-zk v0.2.0
+      │   │       ├── mozaga-node v0.2.0 (*)
+      │   │       └── mozaga-wallet v0.2.0 (*)
+      │   ├── (dev) mozaga-node v0.2.0 (*)
+      │   ├── mozaga-p2p v0.2.0
+      │   │   ├── mozaga-keygen v0.2.0 (*)
+      │   │   ├── mozaga-node v0.2.0 (*)
+      │   │   └── mozagad v0.2.0 (*)
+      │   ├── mozaga-primitives v0.2.0
+      │   │   ├── mozaga-consensus v0.2.0
+      │   │   │   ├── mozaga-ledger v0.2.0 (*)
+      │   │   │   ├── mozaga-node v0.2.0 (*)
+      │   │   │   ├── mozaga-storage v0.2.0 (*)
+      │   │   │   ├── mozaga-wallet v0.2.0 (*)
+      │   │   │   ├── mozaga-wallet-cli v0.2.0 (*)
+      │   │   │   └── mozagad v0.2.0 (*)
+      │   │   ├── mozaga-ledger v0.2.0 (*)
+      │   │   ├── mozaga-mempool v0.2.0
+      │   │   │   ├── mozaga-node v0.2.0 (*)
+      │   │   │   └── mozagad v0.2.0 (*)
+      │   │   ├── mozaga-node v0.2.0 (*)
+      │   │   ├── mozaga-p2p v0.2.0 (*)
+      │   │   ├── mozaga-storage v0.2.0 (*)
+      │   │   ├── mozaga-wallet v0.2.0 (*)
+      │   │   ├── mozaga-wallet-cli v0.2.0 (*)
+      │   │   ├── mozaga-zk v0.2.0 (*)
+      │   │   └── mozagad v0.2.0 (*)
+      │   ├── mozaga-wallet v0.2.0 (*)
+      │   ├── mozaga-wallet-cli v0.2.0 (*)
+      │   └── mozaga-zk v0.2.0 (*)
+      └── rand v0.8.8
+          └── classic-mceliece-rust v3.1.0
+              └── mozaga-crypto v0.2.0 (*)
+    ├ rand_core v0.10.1
+      ├── chacha20 v0.10.2
+      │   ├── proptest v1.12.0
+      │   │   ├── (dev) mozaga-consensus v0.2.0
+      │   │   │   ├── mozaga-ledger v0.2.0
+      │   │   │   │   ├── mozaga-node v0.2.0
+      │   │   │   │   │   └── mozagad v0.2.0
+      │   │   │   │   ├── mozaga-storage v0.2.0
+      │   │   │   │   │   └── mozaga-node v0.2.0 (*)
+      │   │   │   │   ├── mozaga-wallet v0.2.0
+      │   │   │   │   │   ├── mozaga-keygen v0.2.0
+      │   │   │   │   │   ├── mozaga-node v0.2.0 (*)
+      │   │   │   │   │   ├── mozaga-wallet-cli v0.2.0
+      │   │   │   │   │   └── mozagad v0.2.0 (*)
+      │   │   │   │   └── mozaga-zk v0.2.0
+      │   │   │   │       ├── mozaga-node v0.2.0 (*)
+      │   │   │   │       └── mozaga-wallet v0.2.0 (*)
+      │   │   │   ├── mozaga-node v0.2.0 (*)
+      │   │   │   ├── mozaga-storage v0.2.0 (*)
+      │   │   │   ├── mozaga-wallet v0.2.0 (*)
+      │   │   │   ├── mozaga-wallet-cli v0.2.0 (*)
+      │   │   │   └── mozagad v0.2.0 (*)
+      │   │   ├── (dev) mozaga-ledger v0.2.0 (*)
+      │   │   ├── (dev) mozaga-mempool v0.2.0
+      │   │   │   ├── mozaga-node v0.2.0 (*)
+      │   │   │   └── mozagad v0.2.0 (*)
+      │   │   ├── (dev) mozaga-p2p v0.2.0
+      │   │   │   ├── mozaga-keygen v0.2.0 (*)
+      │   │   │   ├── mozaga-node v0.2.0 (*)
+      │   │   │   └── mozagad v0.2.0 (*)
+      │   │   └── (dev) mozaga-primitives v0.2.0
+      │   │       ├── mozaga-consensus v0.2.0 (*)
+      │   │       ├── mozaga-ledger v0.2.0 (*)
+      │   │       ├── mozaga-mempool v0.2.0 (*)
+      │   │       ├── mozaga-node v0.2.0 (*)
+      │   │       ├── mozaga-p2p v0.2.0 (*)
+      │   │       ├── mozaga-storage v0.2.0 (*)
+      │   │       ├── mozaga-wallet v0.2.0 (*)
+      │   │       ├── mozaga-wallet-cli v0.2.0 (*)
+      │   │       ├── mozaga-zk v0.2.0 (*)
+      │   │       └── mozagad v0.2.0 (*)
+      │   └── rand v0.10.4
+      │       ├── mozaga-crypto v0.2.0
+      │       │   ├── mozaga-keygen v0.2.0 (*)
+      │       │   ├── mozaga-ledger v0.2.0 (*)
+      │       │   ├── (dev) mozaga-node v0.2.0 (*)
+      │       │   ├── mozaga-p2p v0.2.0 (*)
+      │       │   ├── mozaga-primitives v0.2.0 (*)
+      │       │   ├── mozaga-wallet v0.2.0 (*)
+      │       │   ├── mozaga-wallet-cli v0.2.0 (*)
+      │       │   └── mozaga-zk v0.2.0 (*)
+      │       ├── p3-field v0.9.0-rc.2
+      │       │   ├── mozaga-zk v0.2.0 (*)
+      │       │   ├── p3-air v0.9.0-rc.2
+      │       │   │   ├── mozaga-zk v0.2.0 (*)
+      │       │   │   ├── p3-batch-stark v0.9.0-rc.2
+      │       │   │   │   └── mozaga-zk v0.2.0 (*)
+      │       │   │   ├── p3-keccak-air v0.9.0-rc.2
+      │       │   │   │   └── mozaga-zk v0.2.0 (*)
+      │       │   │   ├── p3-lookup v0.9.0-rc.2
+      │       │   │   │   ├── mozaga-zk v0.2.0 (*)
+      │       │   │   │   └── p3-batch-stark v0.9.0-rc.2 (*)
+      │       │   │   ├── p3-security v0.9.0-rc.2
+      │       │   │   │   ├── p3-fri v0.9.0-rc.2
+      │       │   │   │   │   └── mozaga-zk v0.2.0 (*)
+      │       │   │   │   └── p3-uni-stark v0.9.0-rc.2
+      │       │   │   │       ├── mozaga-zk v0.2.0 (*)
+      │       │   │   │       └── p3-batch-stark v0.9.0-rc.2 (*)
+      │       │   │   └── p3-uni-stark v0.9.0-rc.2 (*)
+      │       │   ├── p3-batch-stark v0.9.0-rc.2 (*)
+      │       │   ├── p3-challenger v0.9.0-rc.2
+      │       │   │   ├── mozaga-zk v0.2.0 (*)
+      │       │   │   ├── p3-batch-stark v0.9.0-rc.2 (*)
+      │       │   │   ├── p3-fri v0.9.0-rc.2 (*)
+      │       │   │   └── p3-uni-stark v0.9.0-rc.2 (*)
+      │       │   ├── p3-commit v0.9.0-rc.2
+      │       │   │   ├── mozaga-zk v0.2.0 (*)
+      │       │   │   ├── p3-batch-stark v0.9.0-rc.2 (*)
+      │       │   │   ├── p3-fri v0.9.0-rc.2 (*)
+      │       │   │   ├── p3-merkle-tree v0.9.0-rc.2
+      │       │   │   │   └── mozaga-zk v0.2.0 (*)
+      │       │   │   ├── p3-security v0.9.0-rc.2 (*)
+      │       │   │   └── p3-uni-stark v0.9.0-rc.2 (*)
+      │       │   ├── p3-dft v0.9.0-rc.2
+      │       │   │   ├── mozaga-zk v0.2.0 (*)
+      │       │   │   ├── p3-commit v0.9.0-rc.2 (*)
+      │       │   │   ├── p3-fri v0.9.0-rc.2 (*)
+      │       │   │   ├── p3-goldilocks v0.9.0-rc.2
+      │       │   │   │   └── mozaga-zk v0.2.0 (*)
+      │       │   │   └── p3-mds v0.9.0-rc.2
+      │       │   │       ├── p3-goldilocks v0.9.0-rc.2 (*)
+      │       │   │       ├── p3-poseidon1 v0.9.0-rc.2
+      │       │   │       │   └── p3-goldilocks v0.9.0-rc.2 (*)
+      │       │   │       └── p3-poseidon2 v0.9.0-rc.2
+      │       │   │           └── p3-goldilocks v0.9.0-rc.2 (*)
+      │       │   ├── p3-fri v0.9.0-rc.2 (*)
+      │       │   ├── p3-goldilocks v0.9.0-rc.2 (*)
+      │       │   ├── p3-keccak-air v0.9.0-rc.2 (*)
+      │       │   ├── p3-lookup v0.9.0-rc.2 (*)
+      │       │   ├── p3-matrix v0.9.0-rc.2
+      │       │   │   ├── mozaga-zk v0.2.0 (*)
+      │       │   │   ├── p3-air v0.9.0-rc.2 (*)
+      │       │   │   ├── p3-batch-stark v0.9.0-rc.2 (*)
+      │       │   │   ├── p3-commit v0.9.0-rc.2 (*)
+      │       │   │   ├── p3-dft v0.9.0-rc.2 (*)
+      │       │   │   ├── p3-fri v0.9.0-rc.2 (*)
+      │       │   │   ├── p3-keccak-air v0.9.0-rc.2 (*)
+      │       │   │   ├── p3-lookup v0.9.0-rc.2 (*)
+      │       │   │   ├── p3-merkle-tree v0.9.0-rc.2 (*)
+      │       │   │   └── p3-uni-stark v0.9.0-rc.2 (*)
+      │       │   ├── p3-mds v0.9.0-rc.2 (*)
+      │       │   ├── p3-merkle-tree v0.9.0-rc.2 (*)
+      │       │   ├── p3-poseidon1 v0.9.0-rc.2 (*)
+      │       │   ├── p3-poseidon2 v0.9.0-rc.2 (*)
+      │       │   ├── p3-security v0.9.0-rc.2 (*)
+      │       │   ├── p3-symmetric v0.9.0-rc.2
+      │       │   │   ├── mozaga-zk v0.2.0 (*)
+      │       │   │   ├── p3-challenger v0.9.0-rc.2 (*)
+      │       │   │   ├── p3-goldilocks v0.9.0-rc.2 (*)
+      │       │   │   ├── p3-keccak v0.9.0-rc.2
+      │       │   │   │   ├── mozaga-zk v0.2.0 (*)
+      │       │   │   │   └── p3-challenger v0.9.0-rc.2 (*)
+      │       │   │   ├── p3-mds v0.9.0-rc.2 (*)
+      │       │   │   ├── p3-merkle-tree v0.9.0-rc.2 (*)
+      │       │   │   ├── p3-poseidon1 v0.9.0-rc.2 (*)
+      │       │   │   └── p3-poseidon2 v0.9.0-rc.2 (*)
+      │       │   └── p3-uni-stark v0.9.0-rc.2 (*)
+      │       ├── p3-fri v0.9.0-rc.2 (*)
+      │       ├── p3-goldilocks v0.9.0-rc.2 (*)
+      │       ├── p3-keccak-air v0.9.0-rc.2 (*)
+      │       ├── p3-matrix v0.9.0-rc.2 (*)
+      │       ├── p3-mds v0.9.0-rc.2 (*)
+      │       ├── p3-merkle-tree v0.9.0-rc.2 (*)
+      │       ├── p3-poseidon1 v0.9.0-rc.2 (*)
+      │       ├── p3-poseidon2 v0.9.0-rc.2 (*)
+      │       └── proptest v1.12.0 (*)
+      ├── crypto-common v0.2.2
+      │   ├── aead v0.6.1
+      │   │   └── aes-gcm v0.11.1
+      │   │       └── mozaga-crypto v0.2.0 (*)
+      │   ├── cipher v0.5.2
+      │   │   ├── aes v0.9.4
+      │   │   │   └── aes-gcm v0.11.1 (*)
+      │   │   ├── aes-gcm v0.11.1 (*)
+      │   │   └── ctr v0.10.1
+      │   │       └── aes-gcm v0.11.1 (*)
+      │   ├── digest v0.11.3
+      │   │   ├── blake2 v0.11.0
+      │   │   │   └── argon2 v0.6.0
+      │   │   │       └── mozaga-crypto v0.2.0 (*)
+      │   │   ├── hmac v0.13.0
+      │   │   │   ├── hkdf v0.13.0
+      │   │   │   │   └── mozaga-crypto v0.2.0 (*)
+      │   │   │   ├── mozaga-crypto v0.2.0 (*)
+      │   │   │   └── slh-dsa v0.2.0
+      │   │   │       └── mozaga-crypto v0.2.0 (*)
+      │   │   ├── lms-signature v0.1.0-rc.2
+      │   │   │   └── mozaga-crypto v0.2.0 (*)
+      │   │   ├── sha2 v0.11.3
+      │   │   │   ├── lms-signature v0.1.0-rc.2 (*)
+      │   │   │   ├── mozaga-crypto v0.2.0 (*)
+      │   │   │   └── slh-dsa v0.2.0 (*)
+      │   │   ├── sha3 v0.11.0
+      │   │   │   └── frodo-kem v0.1.0
+      │   │   │       └── mozaga-crypto v0.2.0 (*)
+      │   │   ├── sha3 v0.12.0
+      │   │   │   ├── ml-kem v0.3.4
+      │   │   │   │   └── mozaga-crypto v0.2.0 (*)
+      │   │   │   ├── mozaga-consensus v0.2.0 (*)
+      │   │   │   ├── mozaga-crypto v0.2.0 (*)
+      │   │   │   ├── mozaga-zaga v0.2.0
+      │   │   │   │   ├── mozaga-consensus v0.2.0 (*)
+      │   │   │   │   ├── mozaga-node v0.2.0 (*)
+      │   │   │   │   ├── mozaga-storage v0.2.0 (*)
+      │   │   │   │   └── (dev) mozaga-wallet v0.2.0 (*)
+      │   │   │   └── mozaga-zk v0.2.0 (*)
+      │   │   ├── shake v0.1.0
+      │   │   │   ├── ml-dsa v0.1.2
+      │   │   │   │   └── mozaga-crypto v0.2.0 (*)
+      │   │   │   ├── ml-kem v0.3.4 (*)
+      │   │   │   ├── mozaga-crypto v0.2.0 (*)
+      │   │   │   └── slh-dsa v0.2.0 (*)
+      │   │   ├── signature v3.0.0
+      │   │   │   ├── lms-signature v0.1.0-rc.2 (*)
+      │   │   │   ├── ml-dsa v0.1.2 (*)
+      │   │   │   └── slh-dsa v0.2.0 (*)
+      │   │   └── slh-dsa v0.2.0 (*)
+      │   ├── kem v0.3.0
+      │   │   └── ml-kem v0.3.4 (*)
+      │   ├── ml-dsa v0.1.2 (*)
+      │   └── universal-hash v0.6.1
+      │       └── polyval v0.7.3
+      │           └── ghash v0.6.0
+      │               └── aes-gcm v0.11.1 (*)
+      ├── frodo-kem v0.1.0 (*)
+      ├── getrandom v0.4.3
+      │   ├── crypto-common v0.2.2 (*)
+      │   ├── lms-signature v0.1.0-rc.2 (*)
+      │   ├── mozaga-crypto v0.2.0 (*)
+      │   ├── password-hash v0.6.1
+      │   │   └── argon2 v0.6.0 (*)
+      │   ├── phc v0.6.1
+      │   │   └── password-hash v0.6.1 (*)
+      │   ├── rand v0.10.4 (*)
+      │   └── tempfile v3.27.0
+      │       ├── proptest v1.12.0 (*)
+      │       └── rusty-fork v0.3.1
+      │           └── proptest v1.12.0 (*)
+      ├── kem v0.3.0 (*)
+      ├── lms-signature v0.1.0-rc.2 (*)
+      ├── ml-kem v0.3.4 (*)
+      ├── mozaga-crypto v0.2.0 (*)
+      ├── (dev) mozaga-zk v0.2.0 (*)
+      ├── rand v0.10.4 (*)
+      ├── rand_chacha v0.10.0
+      │   ├── mozaga-crypto v0.2.0 (*)
+      │   └── mozaga-zk v0.2.0 (*)
+      ├── rand_xorshift v0.5.0
+      │   └── proptest v1.12.0 (*)
+      ├── signature v3.0.0 (*)
+      ├── slh-dsa v0.2.0 (*)
+      └── x25519-dalek v3.0.0
+          └── mozaga-p2p v0.2.0 (*)
+
+warning[duplicate]: found 3 duplicate entries for crate 'sha3'
+    ┌─ <repo>/Cargo.lock:193:1
+    │  
+193 │ ╭ sha3 0.10.9 registry+https://github.com/rust-lang/crates.io-index
+194 │ │ sha3 0.11.0 registry+https://github.com/rust-lang/crates.io-index
+195 │ │ sha3 0.12.0 registry+https://github.com/rust-lang/crates.io-index
+    │ ╰─────────────────────────────────────────────────────────────────┘ lock entries
+    │  
+    ├ sha3 v0.10.9
+      └── classic-mceliece-rust v3.1.0
+          └── mozaga-crypto v0.2.0
+              ├── mozaga-keygen v0.2.0
+              ├── mozaga-ledger v0.2.0
+              │   ├── mozaga-node v0.2.0
+              │   │   └── mozagad v0.2.0
+              │   ├── mozaga-storage v0.2.0
+              │   │   └── mozaga-node v0.2.0 (*)
+              │   ├── mozaga-wallet v0.2.0
+              │   │   ├── mozaga-keygen v0.2.0 (*)
+              │   │   ├── mozaga-node v0.2.0 (*)
+              │   │   ├── mozaga-wallet-cli v0.2.0
+              │   │   └── mozagad v0.2.0 (*)
+              │   └── mozaga-zk v0.2.0
+              │       ├── mozaga-node v0.2.0 (*)
+              │       └── mozaga-wallet v0.2.0 (*)
+              ├── (dev) mozaga-node v0.2.0 (*)
+              ├── mozaga-p2p v0.2.0
+              │   ├── mozaga-keygen v0.2.0 (*)
+              │   ├── mozaga-node v0.2.0 (*)
+              │   └── mozagad v0.2.0 (*)
+              ├── mozaga-primitives v0.2.0
+              │   ├── mozaga-consensus v0.2.0
+              │   │   ├── mozaga-ledger v0.2.0 (*)
+              │   │   ├── mozaga-node v0.2.0 (*)
+              │   │   ├── mozaga-storage v0.2.0 (*)
+              │   │   ├── mozaga-wallet v0.2.0 (*)
+              │   │   ├── mozaga-wallet-cli v0.2.0 (*)
+              │   │   └── mozagad v0.2.0 (*)
+              │   ├── mozaga-ledger v0.2.0 (*)
+              │   ├── mozaga-mempool v0.2.0
+              │   │   ├── mozaga-node v0.2.0 (*)
+              │   │   └── mozagad v0.2.0 (*)
+              │   ├── mozaga-node v0.2.0 (*)
+              │   ├── mozaga-p2p v0.2.0 (*)
+              │   ├── mozaga-storage v0.2.0 (*)
+              │   ├── mozaga-wallet v0.2.0 (*)
+              │   ├── mozaga-wallet-cli v0.2.0 (*)
+              │   ├── mozaga-zk v0.2.0 (*)
+              │   └── mozagad v0.2.0 (*)
+              ├── mozaga-wallet v0.2.0 (*)
+              ├── mozaga-wallet-cli v0.2.0 (*)
+              └── mozaga-zk v0.2.0 (*)
+    ├ sha3 v0.11.0
+      └── frodo-kem v0.1.0
+          └── mozaga-crypto v0.2.0
+              ├── mozaga-keygen v0.2.0
+              ├── mozaga-ledger v0.2.0
+              │   ├── mozaga-node v0.2.0
+              │   │   └── mozagad v0.2.0
+              │   ├── mozaga-storage v0.2.0
+              │   │   └── mozaga-node v0.2.0 (*)
+              │   ├── mozaga-wallet v0.2.0
+              │   │   ├── mozaga-keygen v0.2.0 (*)
+              │   │   ├── mozaga-node v0.2.0 (*)
+              │   │   ├── mozaga-wallet-cli v0.2.0
+              │   │   └── mozagad v0.2.0 (*)
+              │   └── mozaga-zk v0.2.0
+              │       ├── mozaga-node v0.2.0 (*)
+              │       └── mozaga-wallet v0.2.0 (*)
+              ├── (dev) mozaga-node v0.2.0 (*)
+              ├── mozaga-p2p v0.2.0
+              │   ├── mozaga-keygen v0.2.0 (*)
+              │   ├── mozaga-node v0.2.0 (*)
+              │   └── mozagad v0.2.0 (*)
+              ├── mozaga-primitives v0.2.0
+              │   ├── mozaga-consensus v0.2.0
+              │   │   ├── mozaga-ledger v0.2.0 (*)
+              │   │   ├── mozaga-node v0.2.0 (*)
+              │   │   ├── mozaga-storage v0.2.0 (*)
+              │   │   ├── mozaga-wallet v0.2.0 (*)
+              │   │   ├── mozaga-wallet-cli v0.2.0 (*)
+              │   │   └── mozagad v0.2.0 (*)
+              │   ├── mozaga-ledger v0.2.0 (*)
+              │   ├── mozaga-mempool v0.2.0
+              │   │   ├── mozaga-node v0.2.0 (*)
+              │   │   └── mozagad v0.2.0 (*)
+              │   ├── mozaga-node v0.2.0 (*)
+              │   ├── mozaga-p2p v0.2.0 (*)
+              │   ├── mozaga-storage v0.2.0 (*)
+              │   ├── mozaga-wallet v0.2.0 (*)
+              │   ├── mozaga-wallet-cli v0.2.0 (*)
+              │   ├── mozaga-zk v0.2.0 (*)
+              │   └── mozagad v0.2.0 (*)
+              ├── mozaga-wallet v0.2.0 (*)
+              ├── mozaga-wallet-cli v0.2.0 (*)
+              └── mozaga-zk v0.2.0 (*)
+    ├ sha3 v0.12.0
+      ├── ml-kem v0.3.4
+      │   └── mozaga-crypto v0.2.0
+      │       ├── mozaga-keygen v0.2.0
+      │       ├── mozaga-ledger v0.2.0
+      │       │   ├── mozaga-node v0.2.0
+      │       │   │   └── mozagad v0.2.0
+      │       │   ├── mozaga-storage v0.2.0
+      │       │   │   └── mozaga-node v0.2.0 (*)
+      │       │   ├── mozaga-wallet v0.2.0
+      │       │   │   ├── mozaga-keygen v0.2.0 (*)
+      │       │   │   ├── mozaga-node v0.2.0 (*)
+      │       │   │   ├── mozaga-wallet-cli v0.2.0
+      │       │   │   └── mozagad v0.2.0 (*)
+      │       │   └── mozaga-zk v0.2.0
+      │       │       ├── mozaga-node v0.2.0 (*)
+      │       │       └── mozaga-wallet v0.2.0 (*)
+      │       ├── (dev) mozaga-node v0.2.0 (*)
+      │       ├── mozaga-p2p v0.2.0
+      │       │   ├── mozaga-keygen v0.2.0 (*)
+      │       │   ├── mozaga-node v0.2.0 (*)
+      │       │   └── mozagad v0.2.0 (*)
+      │       ├── mozaga-primitives v0.2.0
+      │       │   ├── mozaga-consensus v0.2.0
+      │       │   │   ├── mozaga-ledger v0.2.0 (*)
+      │       │   │   ├── mozaga-node v0.2.0 (*)
+      │       │   │   ├── mozaga-storage v0.2.0 (*)
+      │       │   │   ├── mozaga-wallet v0.2.0 (*)
+      │       │   │   ├── mozaga-wallet-cli v0.2.0 (*)
+      │       │   │   └── mozagad v0.2.0 (*)
+      │       │   ├── mozaga-ledger v0.2.0 (*)
+      │       │   ├── mozaga-mempool v0.2.0
+      │       │   │   ├── mozaga-node v0.2.0 (*)
+      │       │   │   └── mozagad v0.2.0 (*)
+      │       │   ├── mozaga-node v0.2.0 (*)
+      │       │   ├── mozaga-p2p v0.2.0 (*)
+      │       │   ├── mozaga-storage v0.2.0 (*)
+      │       │   ├── mozaga-wallet v0.2.0 (*)
+      │       │   ├── mozaga-wallet-cli v0.2.0 (*)
+      │       │   ├── mozaga-zk v0.2.0 (*)
+      │       │   └── mozagad v0.2.0 (*)
+      │       ├── mozaga-wallet v0.2.0 (*)
+      │       ├── mozaga-wallet-cli v0.2.0 (*)
+      │       └── mozaga-zk v0.2.0 (*)
+      ├── mozaga-consensus v0.2.0 (*)
+      ├── mozaga-crypto v0.2.0 (*)
+      ├── mozaga-zaga v0.2.0
+      │   ├── mozaga-consensus v0.2.0 (*)
+      │   ├── mozaga-node v0.2.0 (*)
+      │   ├── mozaga-storage v0.2.0 (*)
+      │   └── (dev) mozaga-wallet v0.2.0 (*)
+      └── mozaga-zk v0.2.0 (*)
+
+warning[duplicate]: found 2 duplicate entries for crate 'syn'
+    ┌─ <repo>/Cargo.lock:210:1
+    │  
+210 │ ╭ syn 2.0.119 registry+https://github.com/rust-lang/crates.io-index
+211 │ │ syn 3.0.10 registry+https://github.com/rust-lang/crates.io-index
+    │ ╰────────────────────────────────────────────────────────────────┘ lock entries
+    │  
+    ├ syn v2.0.119
+      ├── curve25519-dalek-derive v0.1.1
+      │   └── curve25519-dalek v5.1.0
+      │       └── x25519-dalek v3.0.0
+      │           └── mozaga-p2p v0.2.0
+      │               ├── mozaga-keygen v0.2.0
+      │               ├── mozaga-node v0.2.0
+      │               │   └── mozagad v0.2.0
+      │               └── mozagad v0.2.0 (*)
+      ├── tracing-attributes v0.1.31
+      │   └── tracing v0.1.44
+      │       ├── mozaga-node v0.2.0 (*)
+      │       ├── mozaga-p2p v0.2.0 (*)
+      │       ├── mozaga-rpc v0.2.0
+      │       │   ├── mozaga-node v0.2.0 (*)
+      │       │   ├── mozaga-wallet v0.2.0
+      │       │   │   ├── mozaga-keygen v0.2.0 (*)
+      │       │   │   ├── mozaga-node v0.2.0 (*)
+      │       │   │   ├── mozaga-wallet-cli v0.2.0
+      │       │   │   └── mozagad v0.2.0 (*)
+      │       │   ├── mozaga-wallet-cli v0.2.0 (*)
+      │       │   └── mozagad v0.2.0 (*)
+      │       ├── mozaga-storage v0.2.0
+      │       │   └── mozaga-node v0.2.0 (*)
+      │       ├── mozaga-wallet-cli v0.2.0 (*)
+      │       ├── mozaga-zk v0.2.0
+      │       │   ├── mozaga-node v0.2.0 (*)
+      │       │   └── mozaga-wallet v0.2.0 (*)
+      │       ├── mozagad v0.2.0 (*)
+      │       ├── p3-air v0.9.0-rc.2
+      │       │   ├── mozaga-zk v0.2.0 (*)
+      │       │   ├── p3-batch-stark v0.9.0-rc.2
+      │       │   │   └── mozaga-zk v0.2.0 (*)
+      │       │   ├── p3-keccak-air v0.9.0-rc.2
+      │       │   │   └── mozaga-zk v0.2.0 (*)
+      │       │   ├── p3-lookup v0.9.0-rc.2
+      │       │   │   ├── mozaga-zk v0.2.0 (*)
+      │       │   │   └── p3-batch-stark v0.9.0-rc.2 (*)
+      │       │   ├── p3-security v0.9.0-rc.2
+      │       │   │   ├── p3-fri v0.9.0-rc.2
+      │       │   │   │   └── mozaga-zk v0.2.0 (*)
+      │       │   │   └── p3-uni-stark v0.9.0-rc.2
+      │       │   │       ├── mozaga-zk v0.2.0 (*)
+      │       │   │       └── p3-batch-stark v0.9.0-rc.2 (*)
+      │       │   └── p3-uni-stark v0.9.0-rc.2 (*)
+      │       ├── p3-batch-stark v0.9.0-rc.2 (*)
+      │       ├── p3-challenger v0.9.0-rc.2
+      │       │   ├── mozaga-zk v0.2.0 (*)
+      │       │   ├── p3-batch-stark v0.9.0-rc.2 (*)
+      │       │   ├── p3-fri v0.9.0-rc.2 (*)
+      │       │   └── p3-uni-stark v0.9.0-rc.2 (*)
+      │       ├── p3-dft v0.9.0-rc.2
+      │       │   ├── mozaga-zk v0.2.0 (*)
+      │       │   ├── p3-commit v0.9.0-rc.2
+      │       │   │   ├── mozaga-zk v0.2.0 (*)
+      │       │   │   ├── p3-batch-stark v0.9.0-rc.2 (*)
+      │       │   │   ├── p3-fri v0.9.0-rc.2 (*)
+      │       │   │   ├── p3-merkle-tree v0.9.0-rc.2
+      │       │   │   │   └── mozaga-zk v0.2.0 (*)
+      │       │   │   ├── p3-security v0.9.0-rc.2 (*)
+      │       │   │   └── p3-uni-stark v0.9.0-rc.2 (*)
+      │       │   ├── p3-fri v0.9.0-rc.2 (*)
+      │       │   ├── p3-goldilocks v0.9.0-rc.2
+      │       │   │   └── mozaga-zk v0.2.0 (*)
+      │       │   └── p3-mds v0.9.0-rc.2
+      │       │       ├── p3-goldilocks v0.9.0-rc.2 (*)
+      │       │       ├── p3-poseidon1 v0.9.0-rc.2
+      │       │       │   └── p3-goldilocks v0.9.0-rc.2 (*)
+      │       │       └── p3-poseidon2 v0.9.0-rc.2
+      │       │           └── p3-goldilocks v0.9.0-rc.2 (*)
+      │       ├── p3-field v0.9.0-rc.2
+      │       │   ├── mozaga-zk v0.2.0 (*)
+      │       │   ├── p3-air v0.9.0-rc.2 (*)
+      │       │   ├── p3-batch-stark v0.9.0-rc.2 (*)
+      │       │   ├── p3-challenger v0.9.0-rc.2 (*)
+      │       │   ├── p3-commit v0.9.0-rc.2 (*)
+      │       │   ├── p3-dft v0.9.0-rc.2 (*)
+      │       │   ├── p3-fri v0.9.0-rc.2 (*)
+      │       │   ├── p3-goldilocks v0.9.0-rc.2 (*)
+      │       │   ├── p3-keccak-air v0.9.0-rc.2 (*)
+      │       │   ├── p3-lookup v0.9.0-rc.2 (*)
+      │       │   ├── p3-matrix v0.9.0-rc.2
+      │       │   │   ├── mozaga-zk v0.2.0 (*)
+      │       │   │   ├── p3-air v0.9.0-rc.2 (*)
+      │       │   │   ├── p3-batch-stark v0.9.0-rc.2 (*)
+      │       │   │   ├── p3-commit v0.9.0-rc.2 (*)
+      │       │   │   ├── p3-dft v0.9.0-rc.2 (*)
+      │       │   │   ├── p3-fri v0.9.0-rc.2 (*)
+      │       │   │   ├── p3-keccak-air v0.9.0-rc.2 (*)
+      │       │   │   ├── p3-lookup v0.9.0-rc.2 (*)
+      │       │   │   ├── p3-merkle-tree v0.9.0-rc.2 (*)
+      │       │   │   └── p3-uni-stark v0.9.0-rc.2 (*)
+      │       │   ├── p3-mds v0.9.0-rc.2 (*)
+      │       │   ├── p3-merkle-tree v0.9.0-rc.2 (*)
+      │       │   ├── p3-poseidon1 v0.9.0-rc.2 (*)
+      │       │   ├── p3-poseidon2 v0.9.0-rc.2 (*)
+      │       │   ├── p3-security v0.9.0-rc.2 (*)
+      │       │   ├── p3-symmetric v0.9.0-rc.2
+      │       │   │   ├── mozaga-zk v0.2.0 (*)
+      │       │   │   ├── p3-challenger v0.9.0-rc.2 (*)
+      │       │   │   ├── p3-goldilocks v0.9.0-rc.2 (*)
+      │       │   │   ├── p3-keccak v0.9.0-rc.2
+      │       │   │   │   ├── mozaga-zk v0.2.0 (*)
+      │       │   │   │   └── p3-challenger v0.9.0-rc.2 (*)
+      │       │   │   ├── p3-mds v0.9.0-rc.2 (*)
+      │       │   │   ├── p3-merkle-tree v0.9.0-rc.2 (*)
+      │       │   │   ├── p3-poseidon1 v0.9.0-rc.2 (*)
+      │       │   │   └── p3-poseidon2 v0.9.0-rc.2 (*)
+      │       │   └── p3-uni-stark v0.9.0-rc.2 (*)
+      │       ├── p3-fri v0.9.0-rc.2 (*)
+      │       ├── p3-keccak-air v0.9.0-rc.2 (*)
+      │       ├── p3-lookup v0.9.0-rc.2 (*)
+      │       ├── p3-matrix v0.9.0-rc.2 (*)
+      │       ├── p3-merkle-tree v0.9.0-rc.2 (*)
+      │       ├── p3-uni-stark v0.9.0-rc.2 (*)
+      │       ├── tower v0.5.3
+      │       │   ├── axum v0.8.9
+      │       │   │   ├── mozaga-node v0.2.0 (*)
+      │       │   │   └── mozaga-rpc v0.2.0 (*)
+      │       │   └── mozaga-rpc v0.2.0 (*)
+      │       └── tracing-subscriber v0.3.23
+      │           ├── mozaga-wallet-cli v0.2.0 (*)
+      │           └── mozagad v0.2.0 (*)
+      ├── zerocopy-derive v0.8.66
+      │   └── zerocopy v0.8.66
+      │       ├── ppv-lite86 v0.2.21
+      │       │   └── rand_chacha v0.10.0
+      │       │       ├── mozaga-crypto v0.2.0
+      │       │       │   ├── mozaga-keygen v0.2.0 (*)
+      │       │       │   ├── mozaga-ledger v0.2.0
+      │       │       │   │   ├── mozaga-node v0.2.0 (*)
+      │       │       │   │   ├── mozaga-storage v0.2.0 (*)
+      │       │       │   │   ├── mozaga-wallet v0.2.0 (*)
+      │       │       │   │   └── mozaga-zk v0.2.0 (*)
+      │       │       │   ├── (dev) mozaga-node v0.2.0 (*)
+      │       │       │   ├── mozaga-p2p v0.2.0 (*)
+      │       │       │   ├── mozaga-primitives v0.2.0
+      │       │       │   │   ├── mozaga-consensus v0.2.0
+      │       │       │   │   │   ├── mozaga-ledger v0.2.0 (*)
+      │       │       │   │   │   ├── mozaga-node v0.2.0 (*)
+      │       │       │   │   │   ├── mozaga-storage v0.2.0 (*)
+      │       │       │   │   │   ├── mozaga-wallet v0.2.0 (*)
+      │       │       │   │   │   ├── mozaga-wallet-cli v0.2.0 (*)
+      │       │       │   │   │   └── mozagad v0.2.0 (*)
+      │       │       │   │   ├── mozaga-ledger v0.2.0 (*)
+      │       │       │   │   ├── mozaga-mempool v0.2.0
+      │       │       │   │   │   ├── mozaga-node v0.2.0 (*)
+      │       │       │   │   │   └── mozagad v0.2.0 (*)
+      │       │       │   │   ├── mozaga-node v0.2.0 (*)
+      │       │       │   │   ├── mozaga-p2p v0.2.0 (*)
+      │       │       │   │   ├── mozaga-storage v0.2.0 (*)
+      │       │       │   │   ├── mozaga-wallet v0.2.0 (*)
+      │       │       │   │   ├── mozaga-wallet-cli v0.2.0 (*)
+      │       │       │   │   ├── mozaga-zk v0.2.0 (*)
+      │       │       │   │   └── mozagad v0.2.0 (*)
+      │       │       │   ├── mozaga-wallet v0.2.0 (*)
+      │       │       │   ├── mozaga-wallet-cli v0.2.0 (*)
+      │       │       │   └── mozaga-zk v0.2.0 (*)
+      │       │       └── mozaga-zk v0.2.0 (*)
+      │       └── slh-dsa v0.2.0
+      │           └── mozaga-crypto v0.2.0 (*)
+      └── zeroize_derive v1.5.0
+          └── zeroize v1.9.2
+              ├── aes v0.9.4
+              │   └── aes-gcm v0.11.1
+              │       └── mozaga-crypto v0.2.0 (*)
+              ├── aes-gcm v0.11.1 (*)
+              ├── argon2 v0.6.0
+              │   └── mozaga-crypto v0.2.0 (*)
+              ├── block-buffer v0.12.1
+              │   ├── cipher v0.5.2
+              │   │   ├── aes v0.9.4 (*)
+              │   │   ├── aes-gcm v0.11.1 (*)
+              │   │   └── ctr v0.10.1
+              │   │       └── aes-gcm v0.11.1 (*)
+              │   └── digest v0.11.3
+              │       ├── blake2 v0.11.0
+              │       │   └── argon2 v0.6.0 (*)
+              │       ├── hmac v0.13.0
+              │       │   ├── hkdf v0.13.0
+              │       │   │   └── mozaga-crypto v0.2.0 (*)
+              │       │   ├── mozaga-crypto v0.2.0 (*)
+              │       │   └── slh-dsa v0.2.0 (*)
+              │       ├── lms-signature v0.1.0-rc.2
+              │       │   └── mozaga-crypto v0.2.0 (*)
+              │       ├── sha2 v0.11.3
+              │       │   ├── lms-signature v0.1.0-rc.2 (*)
+              │       │   ├── mozaga-crypto v0.2.0 (*)
+              │       │   └── slh-dsa v0.2.0 (*)
+              │       ├── sha3 v0.11.0
+              │       │   └── frodo-kem v0.1.0
+              │       │       └── mozaga-crypto v0.2.0 (*)
+              │       ├── sha3 v0.12.0
+              │       │   ├── ml-kem v0.3.4
+              │       │   │   └── mozaga-crypto v0.2.0 (*)
+              │       │   ├── mozaga-consensus v0.2.0 (*)
+              │       │   ├── mozaga-crypto v0.2.0 (*)
+              │       │   ├── mozaga-zaga v0.2.0
+              │       │   │   ├── mozaga-consensus v0.2.0 (*)
+              │       │   │   ├── mozaga-node v0.2.0 (*)
+              │       │   │   ├── mozaga-storage v0.2.0 (*)
+              │       │   │   └── (dev) mozaga-wallet v0.2.0 (*)
+              │       │   └── mozaga-zk v0.2.0 (*)
+              │       ├── shake v0.1.0
+              │       │   ├── ml-dsa v0.1.2
+              │       │   │   └── mozaga-crypto v0.2.0 (*)
+              │       │   ├── ml-kem v0.3.4 (*)
+              │       │   ├── mozaga-crypto v0.2.0 (*)
+              │       │   └── slh-dsa v0.2.0 (*)
+              │       ├── signature v3.0.0
+              │       │   ├── lms-signature v0.1.0-rc.2 (*)
+              │       │   ├── ml-dsa v0.1.2 (*)
+              │       │   └── slh-dsa v0.2.0 (*)
+              │       └── slh-dsa v0.2.0 (*)
+              ├── classic-mceliece-rust v3.1.0
+              │   └── mozaga-crypto v0.2.0 (*)
+              ├── curve25519-dalek v5.1.0 (*)
+              ├── der v0.8.3
+              │   ├── pkcs8 v0.11.0
+              │   │   ├── ml-dsa v0.1.2 (*)
+              │   │   └── slh-dsa v0.2.0 (*)
+              │   └── spki v0.8.1
+              │       └── pkcs8 v0.11.0 (*)
+              ├── digest v0.11.3 (*)
+              ├── frodo-kem v0.1.0 (*)
+              ├── ghash v0.6.0
+              │   └── aes-gcm v0.11.1 (*)
+              ├── hybrid-array v0.4.15
+              │   ├── block-buffer v0.12.1 (*)
+              │   ├── crypto-common v0.2.2
+              │   │   ├── aead v0.6.1
+              │   │   │   └── aes-gcm v0.11.1 (*)
+              │   │   ├── cipher v0.5.2 (*)
+              │   │   ├── digest v0.11.3 (*)
+              │   │   ├── kem v0.3.0
+              │   │   │   └── ml-kem v0.3.4 (*)
+              │   │   ├── ml-dsa v0.1.2 (*)
+              │   │   └── universal-hash v0.6.1
+              │   │       └── polyval v0.7.3
+              │   │           └── ghash v0.6.0 (*)
+              │   ├── inout v0.2.6
+              │   │   ├── aead v0.6.1 (*)
+              │   │   └── cipher v0.5.2 (*)
+              │   ├── lms-signature v0.1.0-rc.2 (*)
+              │   ├── ml-dsa v0.1.2 (*)
+              │   ├── ml-kem v0.3.4 (*)
+              │   ├── module-lattice v0.2.4
+              │   │   ├── ml-dsa v0.1.2 (*)
+              │   │   └── ml-kem v0.3.4 (*)
+              │   └── slh-dsa v0.2.0 (*)
+              ├── lms-signature v0.1.0-rc.2 (*)
+              ├── ml-dsa v0.1.2 (*)
+              ├── ml-kem v0.3.4 (*)
+              ├── module-lattice v0.2.4 (*)
+              ├── mozaga-crypto v0.2.0 (*)
+              ├── mozaga-keygen v0.2.0 (*)
+              ├── mozaga-p2p v0.2.0 (*)
+              ├── mozaga-rpc v0.2.0 (*)
+              ├── mozaga-wallet v0.2.0 (*)
+              ├── mozaga-wallet-cli v0.2.0 (*)
+              ├── mozagad v0.2.0 (*)
+              ├── polyval v0.7.3 (*)
+              ├── slh-dsa v0.2.0 (*)
+              ├── sponge-cursor v0.1.0
+              │   ├── sha3 v0.12.0 (*)
+              │   └── shake v0.1.0 (*)
+              └── x25519-dalek v3.0.0 (*)
+    ├ syn v3.0.10
+      ├── clap_derive v4.6.9
+      │   └── clap v4.6.10
+      │       ├── mozaga-keygen v0.2.0
+      │       ├── mozaga-wallet-cli v0.2.0
+      │       └── mozagad v0.2.0
+      ├── serde_derive v1.0.230
+      │   └── serde v1.0.230
+      │       ├── frodo-kem v0.1.0
+      │       │   └── mozaga-crypto v0.2.0
+      │       │       ├── mozaga-keygen v0.2.0 (*)
+      │       │       ├── mozaga-ledger v0.2.0
+      │       │       │   ├── mozaga-node v0.2.0
+      │       │       │   │   └── mozagad v0.2.0 (*)
+      │       │       │   ├── mozaga-storage v0.2.0
+      │       │       │   │   └── mozaga-node v0.2.0 (*)
+      │       │       │   ├── mozaga-wallet v0.2.0
+      │       │       │   │   ├── mozaga-keygen v0.2.0 (*)
+      │       │       │   │   ├── mozaga-node v0.2.0 (*)
+      │       │       │   │   ├── mozaga-wallet-cli v0.2.0 (*)
+      │       │       │   │   └── mozagad v0.2.0 (*)
+      │       │       │   └── mozaga-zk v0.2.0
+      │       │       │       ├── mozaga-node v0.2.0 (*)
+      │       │       │       └── mozaga-wallet v0.2.0 (*)
+      │       │       ├── (dev) mozaga-node v0.2.0 (*)
+      │       │       ├── mozaga-p2p v0.2.0
+      │       │       │   ├── mozaga-keygen v0.2.0 (*)
+      │       │       │   ├── mozaga-node v0.2.0 (*)
+      │       │       │   └── mozagad v0.2.0 (*)
+      │       │       ├── mozaga-primitives v0.2.0
+      │       │       │   ├── mozaga-consensus v0.2.0
+      │       │       │   │   ├── mozaga-ledger v0.2.0 (*)
+      │       │       │   │   ├── mozaga-node v0.2.0 (*)
+      │       │       │   │   ├── mozaga-storage v0.2.0 (*)
+      │       │       │   │   ├── mozaga-wallet v0.2.0 (*)
+      │       │       │   │   ├── mozaga-wallet-cli v0.2.0 (*)
+      │       │       │   │   └── mozagad v0.2.0 (*)
+      │       │       │   ├── mozaga-ledger v0.2.0 (*)
+      │       │       │   ├── mozaga-mempool v0.2.0
+      │       │       │   │   ├── mozaga-node v0.2.0 (*)
+      │       │       │   │   └── mozagad v0.2.0 (*)
+      │       │       │   ├── mozaga-node v0.2.0 (*)
+      │       │       │   ├── mozaga-p2p v0.2.0 (*)
+      │       │       │   ├── mozaga-storage v0.2.0 (*)
+      │       │       │   ├── mozaga-wallet v0.2.0 (*)
+      │       │       │   ├── mozaga-wallet-cli v0.2.0 (*)
+      │       │       │   ├── mozaga-zk v0.2.0 (*)
+      │       │       │   └── mozagad v0.2.0 (*)
+      │       │       ├── mozaga-wallet v0.2.0 (*)
+      │       │       ├── mozaga-wallet-cli v0.2.0 (*)
+      │       │       └── mozaga-zk v0.2.0 (*)
+      │       ├── (dev) mozaga-consensus v0.2.0 (*)
+      │       ├── mozaga-node v0.2.0 (*)
+      │       ├── mozaga-p2p v0.2.0 (*)
+      │       ├── mozaga-primitives v0.2.0 (*)
+      │       ├── mozaga-rpc v0.2.0
+      │       │   ├── mozaga-node v0.2.0 (*)
+      │       │   ├── mozaga-wallet v0.2.0 (*)
+      │       │   ├── mozaga-wallet-cli v0.2.0 (*)
+      │       │   └── mozagad v0.2.0 (*)
+      │       ├── mozaga-wallet v0.2.0 (*)
+      │       ├── (dev) mozaga-zaga v0.2.0
+      │       │   ├── mozaga-consensus v0.2.0 (*)
+      │       │   ├── mozaga-node v0.2.0 (*)
+      │       │   ├── mozaga-storage v0.2.0 (*)
+      │       │   └── (dev) mozaga-wallet v0.2.0 (*)
+      │       ├── mozaga-zk v0.2.0 (*)
+      │       ├── p3-air v0.9.0-rc.2
+      │       │   ├── mozaga-zk v0.2.0 (*)
+      │       │   ├── p3-batch-stark v0.9.0-rc.2
+      │       │   │   └── mozaga-zk v0.2.0 (*)
+      │       │   ├── p3-keccak-air v0.9.0-rc.2
+      │       │   │   └── mozaga-zk v0.2.0 (*)
+      │       │   ├── p3-lookup v0.9.0-rc.2
+      │       │   │   ├── mozaga-zk v0.2.0 (*)
+      │       │   │   └── p3-batch-stark v0.9.0-rc.2 (*)
+      │       │   ├── p3-security v0.9.0-rc.2
+      │       │   │   ├── p3-fri v0.9.0-rc.2
+      │       │   │   │   └── mozaga-zk v0.2.0 (*)
+      │       │   │   └── p3-uni-stark v0.9.0-rc.2
+      │       │   │       ├── mozaga-zk v0.2.0 (*)
+      │       │   │       └── p3-batch-stark v0.9.0-rc.2 (*)
+      │       │   └── p3-uni-stark v0.9.0-rc.2 (*)
+      │       ├── p3-batch-stark v0.9.0-rc.2 (*)
+      │       ├── p3-commit v0.9.0-rc.2
+      │       │   ├── mozaga-zk v0.2.0 (*)
+      │       │   ├── p3-batch-stark v0.9.0-rc.2 (*)
+      │       │   ├── p3-fri v0.9.0-rc.2 (*)
+      │       │   ├── p3-merkle-tree v0.9.0-rc.2
+      │       │   │   └── mozaga-zk v0.2.0 (*)
+      │       │   ├── p3-security v0.9.0-rc.2 (*)
+      │       │   └── p3-uni-stark v0.9.0-rc.2 (*)
+      │       ├── p3-field v0.9.0-rc.2
+      │       │   ├── mozaga-zk v0.2.0 (*)
+      │       │   ├── p3-air v0.9.0-rc.2 (*)
+      │       │   ├── p3-batch-stark v0.9.0-rc.2 (*)
+      │       │   ├── p3-challenger v0.9.0-rc.2
+      │       │   │   ├── mozaga-zk v0.2.0 (*)
+      │       │   │   ├── p3-batch-stark v0.9.0-rc.2 (*)
+      │       │   │   ├── p3-fri v0.9.0-rc.2 (*)
+      │       │   │   └── p3-uni-stark v0.9.0-rc.2 (*)
+      │       │   ├── p3-commit v0.9.0-rc.2 (*)
+      │       │   ├── p3-dft v0.9.0-rc.2
+      │       │   │   ├── mozaga-zk v0.2.0 (*)
+      │       │   │   ├── p3-commit v0.9.0-rc.2 (*)
+      │       │   │   ├── p3-fri v0.9.0-rc.2 (*)
+      │       │   │   ├── p3-goldilocks v0.9.0-rc.2
+      │       │   │   │   └── mozaga-zk v0.2.0 (*)
+      │       │   │   └── p3-mds v0.9.0-rc.2
+      │       │   │       ├── p3-goldilocks v0.9.0-rc.2 (*)
+      │       │   │       ├── p3-poseidon1 v0.9.0-rc.2
+      │       │   │       │   └── p3-goldilocks v0.9.0-rc.2 (*)
+      │       │   │       └── p3-poseidon2 v0.9.0-rc.2
+      │       │   │           └── p3-goldilocks v0.9.0-rc.2 (*)
+      │       │   ├── p3-fri v0.9.0-rc.2 (*)
+      │       │   ├── p3-goldilocks v0.9.0-rc.2 (*)
+      │       │   ├── p3-keccak-air v0.9.0-rc.2 (*)
+      │       │   ├── p3-lookup v0.9.0-rc.2 (*)
+      │       │   ├── p3-matrix v0.9.0-rc.2
+      │       │   │   ├── mozaga-zk v0.2.0 (*)
+      │       │   │   ├── p3-air v0.9.0-rc.2 (*)
+      │       │   │   ├── p3-batch-stark v0.9.0-rc.2 (*)
+      │       │   │   ├── p3-commit v0.9.0-rc.2 (*)
+      │       │   │   ├── p3-dft v0.9.0-rc.2 (*)
+      │       │   │   ├── p3-fri v0.9.0-rc.2 (*)
+      │       │   │   ├── p3-keccak-air v0.9.0-rc.2 (*)
+      │       │   │   ├── p3-lookup v0.9.0-rc.2 (*)
+      │       │   │   ├── p3-merkle-tree v0.9.0-rc.2 (*)
+      │       │   │   └── p3-uni-stark v0.9.0-rc.2 (*)
+      │       │   ├── p3-mds v0.9.0-rc.2 (*)
+      │       │   ├── p3-merkle-tree v0.9.0-rc.2 (*)
+      │       │   ├── p3-poseidon1 v0.9.0-rc.2 (*)
+      │       │   ├── p3-poseidon2 v0.9.0-rc.2 (*)
+      │       │   ├── p3-security v0.9.0-rc.2 (*)
+      │       │   ├── p3-symmetric v0.9.0-rc.2
+      │       │   │   ├── mozaga-zk v0.2.0 (*)
+      │       │   │   ├── p3-challenger v0.9.0-rc.2 (*)
+      │       │   │   ├── p3-goldilocks v0.9.0-rc.2 (*)
+      │       │   │   ├── p3-keccak v0.9.0-rc.2
+      │       │   │   │   ├── mozaga-zk v0.2.0 (*)
+      │       │   │   │   └── p3-challenger v0.9.0-rc.2 (*)
+      │       │   │   ├── p3-mds v0.9.0-rc.2 (*)
+      │       │   │   ├── p3-merkle-tree v0.9.0-rc.2 (*)
+      │       │   │   ├── p3-poseidon1 v0.9.0-rc.2 (*)
+      │       │   │   └── p3-poseidon2 v0.9.0-rc.2 (*)
+      │       │   └── p3-uni-stark v0.9.0-rc.2 (*)
+      │       ├── p3-fri v0.9.0-rc.2 (*)
+      │       ├── p3-goldilocks v0.9.0-rc.2 (*)
+      │       ├── p3-lookup v0.9.0-rc.2 (*)
+      │       ├── p3-matrix v0.9.0-rc.2 (*)
+      │       ├── p3-merkle-tree v0.9.0-rc.2 (*)
+      │       ├── p3-security v0.9.0-rc.2 (*)
+      │       ├── p3-symmetric v0.9.0-rc.2 (*)
+      │       ├── p3-uni-stark v0.9.0-rc.2 (*)
+      │       ├── p3-util v0.9.0-rc.2
+      │       │   ├── p3-batch-stark v0.9.0-rc.2 (*)
+      │       │   ├── p3-challenger v0.9.0-rc.2 (*)
+      │       │   ├── p3-commit v0.9.0-rc.2 (*)
+      │       │   ├── p3-dft v0.9.0-rc.2 (*)
+      │       │   ├── p3-field v0.9.0-rc.2 (*)
+      │       │   ├── p3-fri v0.9.0-rc.2 (*)
+      │       │   ├── p3-goldilocks v0.9.0-rc.2 (*)
+      │       │   ├── p3-keccak v0.9.0-rc.2 (*)
+      │       │   ├── p3-keccak-air v0.9.0-rc.2 (*)
+      │       │   ├── p3-matrix v0.9.0-rc.2 (*)
+      │       │   ├── p3-mds v0.9.0-rc.2 (*)
+      │       │   ├── p3-merkle-tree v0.9.0-rc.2 (*)
+      │       │   ├── p3-poseidon2 v0.9.0-rc.2 (*)
+      │       │   ├── p3-symmetric v0.9.0-rc.2 (*)
+      │       │   └── p3-uni-stark v0.9.0-rc.2 (*)
+      │       └── serdect v0.4.3
+      │           └── frodo-kem v0.1.0 (*)
+      ├── thiserror-impl v2.0.21
+      │   └── thiserror v2.0.21
+      │       ├── frodo-kem v0.1.0 (*)
+      │       ├── mozaga-consensus v0.2.0 (*)
+      │       ├── mozaga-crypto v0.2.0 (*)
+      │       ├── mozaga-ledger v0.2.0 (*)
+      │       ├── mozaga-mempool v0.2.0 (*)
+      │       ├── mozaga-node v0.2.0 (*)
+      │       ├── mozaga-p2p v0.2.0 (*)
+      │       ├── mozaga-primitives v0.2.0 (*)
+      │       ├── mozaga-rpc v0.2.0 (*)
+      │       ├── mozaga-storage v0.2.0 (*)
+      │       ├── mozaga-wallet v0.2.0 (*)
+      │       ├── mozaga-zaga v0.2.0 (*)
+      │       ├── mozaga-zk v0.2.0 (*)
+      │       ├── p3-air v0.9.0-rc.2 (*)
+      │       ├── p3-batch-stark v0.9.0-rc.2 (*)
+      │       ├── p3-challenger v0.9.0-rc.2 (*)
+      │       ├── p3-commit v0.9.0-rc.2 (*)
+      │       ├── p3-fri v0.9.0-rc.2 (*)
+      │       ├── p3-lookup v0.9.0-rc.2 (*)
+      │       ├── p3-merkle-tree v0.9.0-rc.2 (*)
+      │       ├── p3-poseidon2 v0.9.0-rc.2 (*)
+      │       ├── p3-security v0.9.0-rc.2 (*)
+      │       ├── p3-symmetric v0.9.0-rc.2 (*)
+      │       └── p3-uni-stark v0.9.0-rc.2 (*)
+      └── tokio-macros v2.7.2
+          └── tokio v1.54.1
+              ├── axum v0.8.9
+              │   ├── mozaga-node v0.2.0 (*)
+              │   └── mozaga-rpc v0.2.0 (*)
+              ├── hyper v1.13.0
+              │   ├── axum v0.8.9 (*)
+              │   ├── hyper-util v0.1.21
+              │   │   ├── axum v0.8.9 (*)
+              │   │   └── mozaga-rpc v0.2.0 (*)
+              │   └── mozaga-rpc v0.2.0 (*)
+              ├── hyper-util v0.1.21 (*)
+              ├── mozaga-node v0.2.0 (*)
+              ├── mozaga-p2p v0.2.0 (*)
+              ├── mozaga-rpc v0.2.0 (*)
+              ├── mozaga-wallet v0.2.0 (*)
+              ├── mozaga-wallet-cli v0.2.0 (*)
+              ├── mozagad v0.2.0 (*)
+              ├── tokio-util v0.7.20
+              │   └── tower v0.5.3
+              │       ├── axum v0.8.9 (*)
+              │       └── mozaga-rpc v0.2.0 (*)
+              └── tower v0.5.3 (*)
+
+advisories ok, bans ok, licenses ok, sources ok
+real 0.93
+user 0.26
+sys 0.23

@@ -1,0 +1,70 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  scale=0.92, transform shape,
+  node distance=4mm and 3.5mm,
+  stage/.style={draw=mzblue, rounded corners=2.5pt, fill=mzblue!8, align=center,
+                font=\footnotesize, inner sep=3.5pt, minimum height=11mm},
+  ext/.style={stage, draw=mzblue, fill=mzblue!12},
+  int/.style={stage, draw=mzorange, fill=mzorange!11},
+  io/.style={draw=mzgrey!80!black, rounded corners=2pt, fill=mzgrey!10, align=center,
+             font=\footnotesize, inner sep=3pt, minimum height=9mm},
+  tag/.style={font=\footnotesize, text=mzgreen!85!black, align=center},
+  lane/.style={draw=mzblue!70!black, fill=mzblue!6, minimum width=1.22cm, minimum height=7.5mm,
+               font=\footnotesize, align=center, inner sep=1pt},
+  caplane/.style={draw=mzorange!80!black, fill=mzorange!12, minimum width=1.22cm, minimum height=7.5mm,
+              font=\footnotesize, align=center, inner sep=1pt},
+  arr/.style={-{Stealth[length=1.8mm]}, thick, draw=black!75}
+]
+  % Top panel: 68-round permutation pipeline
+  \node[io] (in) {Input\\$s \in \Fp^{12}$};
+  \node[ext, right=3.5mm of in] (init) {Initial $M_E$\\$\mathrm{diag}(3..14)\!\cdot\!C$\\Exact MDS};
+  \node[ext, right=3.5mm of init] (rf1) {6 Ext.\ Full\\$+\mathrm{RC}_r$, $x^7$\\$\times M_E$};
+  \node[int, right=3.5mm of rf1] (rp) {56 Int.\ Partial\\$+\mathrm{RC}_{r,0}$, $x^7$ (0)\\$\times M_I$};
+  \node[ext, right=3.5mm of rp] (rf2) {6 Term.\ Full\\$+\mathrm{RC}_r$, $x^7$\\$\times M_E$};
+  \node[io, right=3.5mm of rf2] (out) {Output\\$s' \in \Fp^{12}$};
+
+  \draw[arr] (in) -- (init);
+  \draw[arr] (init) -- (rf1);
+  \draw[arr] (rf1) -- (rp);
+  \draw[arr] (rp) -- (rf2);
+  \draw[arr] (rf2) -- (out);
+
+  % Defense annotations above stages
+  \node[tag, above=2mm of init] {Anti-V1/V2\\$\mathcal{B}=13$};
+  \node[tag, above=2mm of rf1] {Deg $7^6$};
+  \node[tag, above=2mm of rp] {Anti-V3/V4/V5\\SHAKE256 RC-V2};
+  \node[tag, above=2mm of rf2] {Res.\ $7^{55}>2^{154}$};
+
+  % Panel title labels
+  \node[font=\small\bfseries, anchor=west, text=mzblue] at ([yshift=19.5mm]in.west)
+    {(a) Hardened Armored Poseidon Permutation ($p = 2^{64}-2^{32}+1$, $t=12$, $\alpha=7$, $R_F=12$, $R_P=56$, 68 rounds)};
+
+  % Bottom panel: SAFE capacity-6 state layout
+  \coordinate (rowstart) at ([yshift=-18mm]in.south west);
+  \node[font=\small\bfseries, anchor=west, text=mzblue] at ([yshift=7mm]rowstart)
+    {(b) SAFE Capacity-6 Initial State ($r=6$ rate / $c=6$ capacity, $E_c = 0$, anti-GHSA-3g92 \& CVE-2026-32129)};
+
+  \foreach \i/\lbl in {0/$s_0$,1/$s_1$,2/$s_2$,3/$s_3$,4/$s_4$,5/$s_5$} {
+    \node[lane, anchor=west] (r\i) at ([xshift=\i*1.26cm]rowstart) {\lbl\\$0$};
+  }
+  \node[caplane, anchor=west] (c6)  at ([xshift=6*1.26cm+0.20cm]rowstart) {$s_6$\\\code{tag\_lo}};
+  \node[caplane, anchor=west] (c7)  at ([xshift=7*1.26cm+0.20cm]rowstart) {$s_7$\\\code{tag\_hi}};
+  \node[caplane, anchor=west] (c8)  at ([xshift=8*1.26cm+0.20cm]rowstart) {$s_8$\\\code{mode}};
+  \node[caplane, anchor=west] (c9)  at ([xshift=9*1.26cm+0.20cm]rowstart) {$s_9$\\\code{len}};
+  \node[caplane, anchor=west] (c10) at ([xshift=10*1.26cm+0.20cm]rowstart) {$s_{10}$\\$0$};
+  \node[caplane, anchor=west] (c11) at ([xshift=11*1.26cm+0.20cm]rowstart) {$s_{11}$\\$0$};
+
+  \draw[decorate, decoration={brace, amplitude=3pt, mirror}, draw=mzblue]
+    ([yshift=-1.5mm]r0.south west) -- ([yshift=-1.5mm]r5.south east)
+    node[midway, below=2pt, font=\footnotesize, text=mzblue]
+    {Rate $r=6$ (384 bits): $10^*$ padding; $d=6$ digest};
+
+  \draw[decorate, decoration={brace, amplitude=3pt, mirror}, draw=mzorange]
+    ([yshift=-1.5mm]c6.south west) -- ([yshift=-1.5mm]c11.south east)
+    node[midway, below=2pt, font=\footnotesize, text=mzorange]
+    {Capacity $c=6$ (384 bits): 192b classical / 128b PQ};
+\end{tikzpicture}
+\caption{Hardened Armored Poseidon permutation pipeline (68 rounds: $R_F=12, R_P=56$; full distinct row-scaled MDS $M_E = \mathrm{diag}(3,\dots,14)\cdot C$) and SAFE capacity-6 state layout. Every structural defense maps directly to a 2026 attack class (V1--V8) and is verified in \code{vulnerabilities\_2026.rs} and \code{ArmoredPoseidon.lean}.}
+\label{fig:permutation}
+\end{figure}

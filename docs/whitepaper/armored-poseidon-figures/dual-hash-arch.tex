@@ -1,0 +1,45 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  node distance=4mm and 6mm,
+  ap/.style={draw=mzblue, rounded corners=2pt, fill=mzblue!10, align=center,
+              font=\footnotesize, inner sep=4pt, minimum width=5.7cm, minimum height=9mm},
+  std/.style={draw=mzorange, rounded corners=2pt, fill=mzorange!11, align=center,
+              font=\footnotesize, inner sep=4pt, minimum width=5.7cm, minimum height=9mm},
+  arr/.style={-{Stealth[length=1.8mm]}, thick, draw=black!70},
+  darr/.style={-{Stealth[length=1.8mm]}, thick, dashed, draw=mzgreen!75!black}
+]
+  % Left column: Armored Poseidon Algebraic Domain
+  \node[ap] (notes) {\small\textbf{Shielded Note Crypto}\\\footnotesize \code{MZ4-AK/PK/NI/CM/NF/BIND}};
+  \node[ap, below=of notes] (trees) {\small\textbf{Trees \& Nullifier SMT}\\\footnotesize Depth-32 CM (\code{MZ4-ND}), SMT (\code{SMTL/N})};
+  \node[ap, below=of trees] (spend) {\small\textbf{Spend STARK (\code{SpendAir})}\\\footnotesize 521 cols, deg 3, 0-pow, 129\,b class.\ (128\,b BHT)};
+  \node[ap, below=of spend] (rec) {\small\textbf{Succinct Block State}\\\footnotesize \code{BlockStateAir} (809 cols, 159\,b class.\ / 128\,b BHT)};
+
+  % Right column: Classical NIST / Standard Hash & PQ Boundary
+  \node[std, right=2.3cm of notes] (kdf) {\small\textbf{Wallet KDF \& Keys}\\\footnotesize SHAKE256 KDF, Argon2id, SHA-384};
+  \node[std, below=of kdf] (kem) {\small\textbf{Hybrid PQ Note KEM}\\\footnotesize ML-KEM-1024 + Classic McEliece};
+  \node[std, below=of kem] (hdr) {\small\textbf{Headers, TxIDs \& Tx Merkle}\\\footnotesize Tagged SHA-384 (\code{MZ2-HEADER/TXID})};
+  \node[std, below=of hdr] (pow) {\small\textbf{Zaga PoW \& Node Auth}\\\footnotesize SHA3-384/512 PoW, ML-DSA + SLH-DSA};
+
+  % Surrounding domain boxes
+  \node[draw=mzblue!70, dashed, rounded corners=4pt, inner sep=6pt, fit=(notes)(trees)(spend)(rec),
+        label={[font=\small\bfseries, text=mzblue]above:Armored Poseidon Domain (In-Circuit \& FRI)}] (boxL) {};
+  \node[draw=mzorange!75, dashed, rounded corners=4pt, inner sep=6pt, fit=(kdf)(kem)(hdr)(pow),
+        label={[font=\small\bfseries, text=mzorange]above:SHA-384 / SHAKE256 / PQ Hybrid Domain}] (boxR) {};
+
+  % Internal flows
+  \draw[arr] (notes) -- (trees);
+  \draw[arr] (trees) -- (spend);
+  \draw[arr] (spend) -- (rec);
+  \draw[arr] (kdf) -- (kem);
+  \draw[arr] (kem) -- (hdr);
+  \draw[arr] (hdr) -- (pow);
+
+  % Cross-domain links
+  \draw[darr] (kdf.west) -- node[above, font=\footnotesize, text=mzgreen!75!black] {\code{ask} seed} (notes.east);
+  \draw[darr] (spend.east) -- node[above, font=\footnotesize, text=mzgreen!75!black] {proof hash} (hdr.west);
+  \draw[darr] (rec.east) -- node[sloped, above, font=\footnotesize, text=mzgreen!75!black] {hdr digest} (hdr.south west);
+\end{tikzpicture}
+\caption{Mozaga v2 dual-hash architecture. Hardened Armored Poseidon ($R_P=56$, zero-grinding FRI) governs all algebraic-circuit, commitment-tree, nullifier-SMT, FRI-MMCS, and block-state STARK transitions (classical proven Johnson-bound soundness 129/159\,b; single-target quantum BHT Merkle cap 128\,b), while FIPS-standardized SHA-384, SHAKE256, and SHA-3 remain on block headers, transaction identifiers, wallet KDF, hybrid PQ KEMs, composite signatures, and Zaga PoW.}
+\label{fig:dual-hash}
+\end{figure}

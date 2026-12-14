@@ -1,0 +1,47 @@
+[graph]
+all-features = true
+
+[advisories]
+version = 2
+yanked = "deny"
+# Keep in step with .cargo/audit.toml; review each release.
+ignore = []
+
+[licenses]
+version = 2
+confidence-threshold = 0.9
+allow = [
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "MIT",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "Unicode-3.0",
+    "Zlib",
+    "CC0-1.0",
+]
+
+[bans]
+multiple-versions = "warn"
+wildcards = "deny"
+# Workspace crates use path deps; none is published.
+allow-wildcard-paths = true
+highlight = "all"
+deny = [
+    # No pairing or elliptic-curve crypto in consensus code.
+    { crate = "bls12_381" },
+    { crate = "blst" },
+    { crate = "ark-bls12-381" },
+    { crate = "ark-bn254" },
+    { crate = "ed25519-dalek" },
+    { crate = "secp256k1" },
+    { crate = "k256" },
+    { crate = "openssl" },
+    { crate = "openssl-sys" },
+]
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
+allow-git = []

@@ -1,0 +1,6 @@
+# Unmaintained, not vulnerable; review each release. Keep in step with deny.toml.
+[advisories]
+ignore = [
+    # paste: build-time proc-macro under Plonky3's p3-field (cargo-deny skips it).
+    "RUSTSEC-2024-0436",
+]

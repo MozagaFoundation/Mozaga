@@ -1,0 +1,33 @@
+    Finished `release` profile [optimized] target(s) in 0.05s
+     Running unittests src/lib.rs (<target>/release/deps/mozaga_storage-67aacd0ea68d2d7b)
+
+running 1 test
+| Nullifiers | SMT entries | File bytes per nullifier | Insert one full block (110 nullifiers, committed): mean / max |
+|---|---|---|---|
+| 105500 | 257915 | 461 | 17.2 ms / 26.1 ms |
+| 1005500 | 2455027 | 516 | 35.2 ms / 46.5 ms |
+test growth::chain_growth has been running for over 60 seconds
+error: test failed, to rerun pass `-p mozaga-storage --lib`
+
+Caused by:
+  process didn't exit successfully: `<target>/release/deps/mozaga_storage-67aacd0ea68d2d7b --ignored --nocapture chain_growth` (signal: 15, SIGTERM: termination signal)
+real 454.04
+user 289.58
+sys 146.72
+          1839710208  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              118502  page reclaims
+                   1  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   1  signals received
+              605534  voluntary context switches
+              120260  involuntary context switches
+           867651517  instructions retired
+           251972849  cycles elapsed
+            48398816  peak memory footprint

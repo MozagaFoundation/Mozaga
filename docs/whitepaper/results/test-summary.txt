@@ -1,0 +1,20 @@
+cargo test --workspace --locked --release, archived pre-migration Keccak-k3 baseline, Apple M5, 2026-12-10
+mozaga_consensus (src/lib.rs)                    passed= 21 failed=0 ignored=1 time=0.07s
+pow_overlap_bench (tests/pow_overlap_bench.rs)   passed=  0 failed=0 ignored=1 time=0.00s
+vectors (tests/vectors.rs)                       passed=  2 failed=0 ignored=0 time=0.05s
+mozaga_crypto (src/lib.rs)                       passed= 30 failed=0 ignored=1 time=0.46s
+mozaga_keygen (src/main.rs)                      passed=  2 failed=0 ignored=1 time=0.24s
+mozaga_ledger (src/lib.rs)                       passed= 13 failed=0 ignored=0 time=0.03s
+mozaga_mempool (src/lib.rs)                      passed=  7 failed=0 ignored=0 time=0.01s
+mozaga_node (src/lib.rs)                         passed=  9 failed=0 ignored=0 time=6.22s
+mozaga_p2p (src/lib.rs)                          passed= 52 failed=0 ignored=0 time=49.56s
+mozaga_primitives (src/lib.rs)                   passed= 15 failed=0 ignored=0 time=0.00s
+mozaga_rpc (src/lib.rs)                          passed= 29 failed=0 ignored=0 time=1.51s
+mozaga_storage (src/lib.rs)                      passed= 24 failed=0 ignored=1 time=0.56s
+mozaga_wallet (src/lib.rs)                       passed= 42 failed=0 ignored=0 time=15.80s
+mozaga_wallet (src/main.rs)                      passed=  4 failed=0 ignored=0 time=0.00s
+mozaga_zaga (src/lib.rs)                         passed=  4 failed=0 ignored=0 time=0.00s
+vectors (tests/vectors.rs)                       passed=  3 failed=0 ignored=1 time=0.01s
+mozaga_zk (src/lib.rs)                           passed= 39 failed=0 ignored=0 time=30.62s
+mozagad (src/main.rs)                            passed=  1 failed=0 ignored=0 time=0.00s
+TOTAL passed=297 failed=0 ignored=6

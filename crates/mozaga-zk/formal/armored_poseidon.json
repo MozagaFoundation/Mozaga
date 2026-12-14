@@ -1,0 +1,16 @@
+{
+  "primitive": "ArmoredPoseidon",
+  "field_modulus": "18446744069414584321",
+  "width": 12,
+  "rate": 6,
+  "capacity": 6,
+  "digest_words": 6,
+  "alpha": 7,
+  "full_rounds": 12,
+  "partial_rounds": 56,
+  "perm_air_width": 412,
+  "spend_air_width": 521,
+  "max_degree": 3,
+  "rc_transcript_hash": "5eca1cb05006042572981cc6c859fc61375fe8b584668f1c7e9c70e8c41591d3",
+  "rc_internal_0": "6760563359850933861"
+}

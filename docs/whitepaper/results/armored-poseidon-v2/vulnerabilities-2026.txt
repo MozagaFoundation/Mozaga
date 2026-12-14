@@ -1,0 +1,18 @@
+
+running 13 tests
+test test_v2_top_gun_degree_annihilation_remedied ... ok
+test test_v2_empirical_univariate_degree_growth_no_annihilation ... ok
+test test_cross_isa_determinism_pinned_vectors ... ok
+test test_v4_v5_subspace_restriction_and_nonlinear_trails_b6 ... ok
+test test_v1_v3_full_krylov_spread_and_no_constant_eigenvector ... ok
+test test_v6_2026_algebraic_security_bounds_exceed_floors ... ok
+test test_v7_cve_2026_32129_padding_collision_reproduced_and_eliminated ... ok
+test test_v8_duplex_challenger_isolation_and_anti_cve_2026_32129 ... ok
+test test_v3_slipway_grs_irreducibility_and_matrix_constant_binding ... ok
+test test_v7_v8_randomized_cve_2026_32129_and_duplex_isolation ... ok
+test test_air_perm_and_round_exact_equivalence_and_tamper_rejection ... ok
+test test_packed_simd_equivalence_and_pure_armored_poseidon_field_stark ... ok
+test test_v1_skipping_class_baseline_exploitable_and_v4_immune ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.11s
+

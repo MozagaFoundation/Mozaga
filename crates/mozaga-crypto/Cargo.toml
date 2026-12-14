@@ -1,0 +1,35 @@
+[package]
+name = "mozaga-crypto"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+armored-poseidon.workspace = true
+p3-field.workspace = true
+p3-goldilocks.workspace = true
+sha2.workspace = true
+sha3.workspace = true
+shake.workspace = true
+hkdf.workspace = true
+hmac.workspace = true
+aes-gcm.workspace = true
+argon2.workspace = true
+ml-kem.workspace = true
+ml-dsa.workspace = true
+slh-dsa.workspace = true
+frodo-kem.workspace = true
+classic-mceliece-rust.workspace = true
+rand_core_06.workspace = true
+lms-signature.workspace = true
+zeroize.workspace = true
+rand_core.workspace = true
+rand_chacha.workspace = true
+getrandom.workspace = true
+thiserror.workspace = true
+hex.workspace = true

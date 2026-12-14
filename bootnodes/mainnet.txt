@@ -1,0 +1,2 @@
+# Mozaga v2 mainnet bootnodes: one public TCP host:port (or .onion:port) per line.
+# No mainnet yet; add the genesis seed nodes here before launch.

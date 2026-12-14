@@ -1,0 +1,7 @@
+=== Exact Peak RSS Memory via /usr/bin/time -l (macOS bytes -> MiB) ===
+--- zk_bench ---
+zk_bench: wall=13.36s, peak_rss_bytes=329666560 (314.4 MiB)
+--- block_verify_bench ---
+block_verify_bench: wall=31.80s, peak_rss_bytes=168800256 (161.0 MiB)
+--- block_state_bench ---
+block_state_bench: wall=147.30s, peak_rss_bytes=3884634112 (3704.7 MiB)

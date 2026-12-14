@@ -1,0 +1,22 @@
+   Compiling mozaga-ledger v0.2.0 (<repo>/crates/mozaga-ledger)
+   Compiling mozaga-zk v0.2.0 (<repo>/crates/mozaga-zk)
+   Compiling mozaga-storage v0.2.0 (<repo>/crates/mozaga-storage)
+   Compiling mozaga-wallet v0.2.0 (<repo>/crates/mozaga-wallet)
+   Compiling mozaga-node v0.2.0 (<repo>/crates/mozaga-node)
+   Compiling mozaga-keygen v0.2.0 (<repo>/bin/mozaga-keygen)
+   Compiling mozaga-wallet-cli v0.2.0 (<repo>/bin/mozaga-wallet)
+   Compiling mozagad v0.2.0 (<repo>/bin/mozagad)
+    Finished `release` profile [optimized] target(s) in 25.28s
+deriving all 20 key cards...
+deriving all 20 key cards...
+warning: --node-api-key is visible to other users in the process list; use --node-api-key-file
+proving (this takes seconds and up to ~4 GB of memory)...
+sent 1.50000000 EXO, fee 0.00920015 EXO, txid 6b29c096c0a72d33b42e7ed22515f30f7045e9c3bc8ce6109e5df1c3d494595de167b4fd80795785f5094e9ff844cb52
+warning: --node-api-key is visible to other users in the process list; use --node-api-key-file
+proving (this takes seconds and up to ~4 GB of memory)...
+sent 0.50000000 EXO, fee 0.00920015 EXO, txid 0e9250f6c26db3d2e8e5218099ddb5a2ab66f8223c1913c74b45b81a5af8ec080dd255ea83fc3e6a5ca991471df41d08
+deriving all 20 key cards...
+devnet smoke test passed
+real 404.02
+user 1760.21
+sys 14.84

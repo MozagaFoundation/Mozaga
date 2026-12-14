@@ -1,0 +1,19 @@
+[package]
+name = "mozaga-keygen"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+mozaga-crypto.workspace = true
+mozaga-p2p.workspace = true
+mozaga-wallet.workspace = true
+clap.workspace = true
+anyhow.workspace = true
+hex.workspace = true
+zeroize.workspace = true
